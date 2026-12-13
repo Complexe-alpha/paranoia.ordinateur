@@ -408,7 +408,7 @@
   "PORD.Demande.Verdict": "Verdict secret",
   "PORD.Demande.VerdictTexte": "{nom} · {titre} : <b>{verdict}</b> (difficulté {d}, bilan {bilan}, avant tout dé retourné)",
   "PORD.Demande.QuiVoit": "Qui voit le résultat ?",
-  "PORD.Demande.Public": "Toute la table (chacun peut dépenser de la Réserve)",
+  "PORD.Demande.Public": "Toute la table (chacun peut retourner un dé : −1 {champ})",
   "PORD.Demande.Secret": "Secret : le joueur et le MJ seulement",
   "PORD.Carte.Regle": "Un dé de 5 ou 6 est une réussite (en vert) ; les autres sont des échecs. Le dé rouge est celui de l'Ordinateur : il compte aussi.",
   "PORD.Carte.Retourner": "retourner un dé",

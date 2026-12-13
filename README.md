@@ -14,6 +14,11 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.11.4
+
+- Demander un jet : choix de l'**objet** du Clarificateur (son niveau s'ajoute au NODE affiché dans la grille ; le nom de l'objet figure sur la carte envoyée au joueur).
+- Le texte « Toute la table (…) » reprend le nom de la jauge choisi dans vos Libellés du jeu.
+
 ## Version 0.11.3
 
 - Carte de jet : le bouton **Réserve −1 · retourner un dé** est de retour (rouge, bien visible) et fait ce qu'il dit : il ouvre le choix du dé à retourner et de qui paie. Cliquer sur un dé marche toujours.
@@ -27,6 +32,7 @@ Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, 
 
 - **🎲 Jet du personnage**, côté MJ : fenêtre **Demander un jet** (grille des attributs et compétences comme sur la fiche, difficulté, modificateur). Le joueur reçoit dans son tchat une carte privée avec un bouton **Lancer les dés** ; difficulté facultativement cachée, avec verdict secret envoyé au MJ ; la demande est marquée « Jet lancé » après le jet. Bouton **Lancer moi-même** pour le MJ. Côté joueur, la macro ouvre toujours sa fenêtre de jet.
 - Résultat du jet demandé : **toute la table** (par défaut, chacun peut y dépenser de la Réserve) ou **secret** (joueur et MJ seulement).
+- Demander un jet : choix de l'**objet** de l'équipement du Clarificateur (son niveau s'ajoute au NODE).
 - `game.system.api.outils.demanderJet()` pour vos propres macros.
 - Les jets de compétence sont toujours **publics** (sauf case « Jet discret » de la fenêtre du joueur), quel que soit le mode de jet de Foundry : chacun peut y dépenser de la Réserve.
 

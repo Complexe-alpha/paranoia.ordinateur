@@ -17,7 +17,7 @@ export function titreJet(attribut, competence, L = libelles()) {
 }
 
 /** Grille des attributs et compétences, comme l'onglet Compétences de la fiche (sans champs modifiables). */
-function grille(actor, choix) {
+function grille(actor, choix) {  // choix.objetId : l'objet choisi s'ajoute au NODE affiché
   const L = libelles(), s = actor.system;
   return `<div class="pord-grille-attributs pord-demande-grille">${Object.entries(STRUCTURE).map(([a, comps]) => `
     <article class="pord-attribut ${choix.arme === a ? "arme" : ""}">
@@ -25,7 +25,7 @@ function grille(actor, choix) {
         <a class="pord-attribut-nom" data-demande-attribut="${a}">${esc(L.attributs[a])}</a>
         <span class="pord-attribut-valeur">${s.abilities[a].value}</span></header>
       <ol>${comps.map(c => {
-        const node = paramsJet(actor, { attribut: choix.arme ?? a, competence: c }).node;
+        const node = paramsJet(actor, { attribut: choix.arme ?? a, competence: c, objetId: choix.objetId }).node;
         return `<li class="${choix.competence === c ? "choisi" : ""}" data-demande-attribut="${a}" data-demande-competence="${c}">
           <a class="pord-comp-nom">${esc(L.competences[c])}</a>
           <span class="pord-demande-valeur">${s.abilities[a].skills[c].value}</span>
@@ -33,6 +33,10 @@ function grille(actor, choix) {
       }).join("")}</ol>
     </article>`).join("")}</div>`;
 }
+
+/** Équipement du Clarificateur, avec le niveau de chaque objet (celui qui s'ajoute au NODE). */
+const optionsObjets = actor => `<option value="">${loc("PORD.Jet.SansObjet")}</option>`
+  + actor.items.filter(i => i.type === "equipement").map(i => `<option value="${i.id}">${esc(i.name)} (${i.system.level})</option>`).join("");
 
 const choixDifficulte = () => `<fieldset class="pord-difficulte"><legend>${loc("PORD.Jet.Difficulte")}</legend>
   ${DIFFICULTES.map(n => `<label><input type="radio" name="difficulte" value="${n}" ${n === 0 ? "checked" : ""}><span>${n || "?"}</span></label>`).join("")}</fieldset>`;
@@ -47,13 +51,14 @@ export async function demanderJet() {
   const content = `
     <label class="pord-bloc"><span>${loc("PORD.Corrections.Clarificateur")}</span><select name="acteur">
       ${liste.map(a => `<option value="${a.id}" ${a.id === actor.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
+    <label class="pord-bloc"><span>${loc("PORD.Jet.Objet")}</span><select name="objetId">${optionsObjets(actor)}</select></label>
     <p class="pord-aide">${loc("PORD.Demande.Aide")}</p>
     <div data-demande="grille">${grille(actor, choix)}</div>
     <input type="hidden" name="attribut" value="${choix.attribut}"><input type="hidden" name="competence" value="">
     <div class="pord-demande-resume" data-demande="resume"></div>
     ${choixDifficulte()}
     <div class="pord-bloc"><span>${loc("PORD.Demande.QuiVoit")}</span><div class="pord-outil-ligne">
-      <label class="pord-outil-radio"><input type="radio" name="visibilite" value="public" checked> ${loc("PORD.Demande.Public")}</label>
+      <label class="pord-outil-radio"><input type="radio" name="visibilite" value="public" checked> ${fmt("PORD.Demande.Public", { champ: libelles().champs.moxie })}</label>
       <label class="pord-outil-radio"><input type="radio" name="visibilite" value="secret"> ${loc("PORD.Demande.Secret")}</label></div></div>
     <div class="pord-outil-ligne">
       <label class="pord-outil-radio"><input type="checkbox" name="annoncee"> ${loc("PORD.Demande.Annoncer")}</label>
@@ -66,11 +71,12 @@ export async function demanderJet() {
       const el = elementDe(dialog);
       const champ = n => el.querySelector(`[name="${n}"]`);
       const resume = () => {
-        const node = paramsJet(actor, { attribut: choix.attribut, competence: choix.competence, modificateur: Number(champ("modificateur").value) || 0 }).node;
+        const node = paramsJet(actor, { attribut: choix.attribut, competence: choix.competence, objetId: champ("objetId").value, modificateur: Number(champ("modificateur").value) || 0 }).node;
         el.querySelector("[data-demande=resume]").innerHTML = `<b>${esc(titreJet(choix.attribut, choix.competence))}</b> · NODE <b>${node}</b>`
           + (choix.arme ? ` · <i>${loc("PORD.Demande.Arme")}</i>` : "");
       };
       const dessiner = () => {
+        choix.objetId = champ("objetId").value;
         el.querySelector("[data-demande=grille]").innerHTML = grille(actor, choix);
         champ("attribut").value = choix.attribut; champ("competence").value = choix.competence;
         resume();
@@ -86,7 +92,12 @@ export async function demanderJet() {
         } else Object.assign(choix, { attribut: choix.arme ?? a, competence: c, arme: null });
         dessiner();
       });
-      champ("acteur").addEventListener("change", () => { actor = game.actors.get(champ("acteur").value) ?? actor; dessiner(); });
+      champ("acteur").addEventListener("change", () => {
+        actor = game.actors.get(champ("acteur").value) ?? actor;
+        champ("objetId").innerHTML = optionsObjets(actor);
+        dessiner();
+      });
+      champ("objetId").addEventListener("change", dessiner);
       champ("modificateur").addEventListener("input", resume);
       resume();
     },
@@ -95,6 +106,7 @@ export async function demanderJet() {
   actor = game.actors.get(res.acteur) ?? actor;
   const demande = {
     attribut: res.attribut || "brains", competence: res.competence || "",
+    objetId: actor.items.get(res.objetId) ? res.objetId : "",
     difficulte: Number(res.difficulte) || 0, annoncee: !!res.annoncee,
     modificateur: Number(res.modificateur) || 0, discret: res.visibilite === "secret",
   };
@@ -107,6 +119,8 @@ async function envoyerDemande(actor, d) {
   const joueurs = proprietaires(actor);
   if (!joueurs.length) ui.notifications.warn(fmt("PORD.Outils.PasDeJoueur", { nom: actor.name }));
   const infos = [esc(titreJet(d.attribut, d.competence))];
+  const objet = d.objetId ? actor.items.get(d.objetId) : null;
+  if (objet) infos.push(esc(objet.name));
   if (d.difficulte && d.annoncee) infos.push(`${loc("PORD.Jet.Difficulte")} ${d.difficulte}`);
   if (d.modificateur) infos.push(`${loc("PORD.Jet.Modificateur")} ${d.modificateur > 0 ? "+" : ""}${d.modificateur}`);
   return ChatMessage.create({

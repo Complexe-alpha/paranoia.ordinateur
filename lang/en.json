@@ -408,7 +408,7 @@
   "PORD.Demande.Verdict": "Secret verdict",
   "PORD.Demande.VerdictTexte": "{nom} · {titre}: <b>{verdict}</b> (difficulty {d}, result {bilan}, before any die was flipped)",
   "PORD.Demande.QuiVoit": "Who sees the result?",
-  "PORD.Demande.Public": "The whole table (anyone can spend Reserve)",
+  "PORD.Demande.Public": "The whole table (anyone can flip a die: −1 {champ})",
   "PORD.Demande.Secret": "Secret: the player and the GM only",
   "PORD.Carte.Regle": "A die showing 5 or 6 is a success (green); the others are failures. The red die is the Computer's: it counts too.",
   "PORD.Carte.Retourner": "flip a die",
