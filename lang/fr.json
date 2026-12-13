@@ -274,6 +274,7 @@
   "PORD.Voix.Ecoute": "Entendre la voix de l'Ordinateur",
   "PORD.Voix.EcouteAide": "Décochez pour ne plus entendre les messages lus à voix haute sur cet ordinateur.",
   "PORD.Perso.Voix": "voix",
+  "PORD.Effet.Couper": "Clic ou Échap : couper",
   "PORD.Macros.Bilan": "{dossier} : {crees} macro(s) ajoutée(s), {maj} mise(s) à jour",
   "PORD.Pdf.Titre": "Importer des prétirés depuis un PDF",
   "PORD.Pdf.Bouton": "Importer un PDF",

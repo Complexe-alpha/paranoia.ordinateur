@@ -274,6 +274,7 @@
   "PORD.Voix.Ecoute": "Hear the Computer's voice",
   "PORD.Voix.EcouteAide": "Untick to stop hearing messages read aloud on this computer.",
   "PORD.Perso.Voix": "voice",
+  "PORD.Effet.Couper": "Click or Escape: stop",
   "PORD.Macros.Bilan": "{dossier}: {crees} macro(s) added, {maj} updated",
   "PORD.Pdf.Titre": "Import pre-generated characters from a PDF",
   "PORD.Pdf.Bouton": "Import a PDF",

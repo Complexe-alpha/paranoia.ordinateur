@@ -10,6 +10,12 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.5
+
+- Correctif : en 0.7.4, l'enregistrement du menu « Voix de l'Ordinateur » échouait au démarrage et les macros du système ne trouvaient plus leurs outils. L'API est maintenant posée en premier.
+- Notifications de Foundry lisibles (fond sombre, texte blanc, police plus grande, bord coloré selon le type).
+- Effets plein écran : un message du tchat portant `flags["paranoia-ordinateur"].effet = { src, duree }` affiche l'image (SVG animé, etc.) au-dessus de toute l'interface chez chaque destinataire ; clic ou Échap pour couper. API : `game.system.api.montrerEffet({ src, duree })`.
+
 ## Version 0.7.4
 
 - « Message de l'Ordinateur » : l'Ordinateur lit le texte tapé à voix haute, chez toute la table ou seulement chez les joueurs cochés (et le MJ), après un carillon (option). Voix de synthèse du navigateur ; choix de la voix, vitesse et hauteur dans Paramètres du système > « Voix de l'Ordinateur ». Chaque participant peut couper la voix chez lui.

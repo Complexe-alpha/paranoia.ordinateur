@@ -781,3 +781,29 @@ body.pord-theme .window-header .header-control {
   box-shadow: none;
 }
 body.pord-theme .window-header .header-control:hover { color: #ffd27a; text-shadow: 0 0 6px rgba(255,210,122,.6); }
+
+/* 0.7.5 : notifications lisibles (fond sombre, texte blanc, police de titre plus grande),
+   identiques en palette claire ou sombre. Bord gauche coloré selon le type. */
+body.pord-theme #notifications > .notification {
+  --pord-notif: #5a9cf0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pord-notif) 22%, #12161b) 0%, #12161b 45%);
+  color: #f4f6f8;
+  border: 1px solid #3a4652;
+  border-left: 6px solid var(--pord-notif);
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,.55);
+  font-family: var(--ca-titre);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  line-height: 1.35;
+  padding: 8px 14px;
+  text-shadow: 0 1px 1px #000;
+}
+body.pord-theme #notifications > .notification.warning { --pord-notif: #f2b01e; }
+body.pord-theme #notifications > .notification.error { --pord-notif: #e0262e; }
+body.pord-theme #notifications > .notification.success { --pord-notif: #46c37a; }
+body.pord-theme #notifications > .notification > i:first-child,
+body.pord-theme #notifications > .notification .fa-solid,
+body.pord-theme #notifications > .notification .fas { color: var(--pord-notif); text-shadow: none; }
+body.pord-theme #notifications > .notification .close { color: #f4f6f8; opacity: .8; }

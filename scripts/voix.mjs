@@ -65,9 +65,14 @@ export function annonceVocale({ texte, carillon: avecCarillon = true, voix = tru
   if (voix) setTimeout(() => parler(texte), avecCarillon ? DELAI_CARILLON : 0);
 }
 
-/** Fenêtre de réglage : choix de la voix, vitesse, hauteur, essai. */
-export class FenetreVoix {
-  async render() {
+/** Fenêtre de réglage : choix de la voix, vitesse, hauteur, essai.
+ *  registerMenu exige une sous-classe d'ApplicationV2 : on garde la classe, mais render ouvre un DialogV2. */
+export class FenetreVoix extends foundry.applications.api.ApplicationV2 {
+  render() { ouvrirFenetreVoix(); return this; }
+}
+
+export async function ouvrirFenetreVoix() {
+  {
     const r = reglages();
     const voix = await voixDisponibles();
     const fr = voix.filter(v => /^fr/i.test(v.lang)), autres = voix.filter(v => !/^fr/i.test(v.lang));

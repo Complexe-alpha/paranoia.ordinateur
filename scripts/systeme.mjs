@@ -16,9 +16,19 @@ import { outils, nettoyerNotes } from "./outils-mj.mjs";
 import { enregistrerMacros, installerMacros } from "./macros.mjs";
 import { ouvrirImportPdf } from "./import-pdf.mjs";
 import { enregistrerVoix, parler } from "./voix.mjs";
+import { enregistrerEffets, montrerEffet } from "./effets.mjs";
 import { enregistrerSons, ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur } from "./sons.mjs";
 
 Hooks.once("init", () => {
+  // L'API d'abord : les macros en dépendent, même si un réglage plus bas échouait.
+  game.system.api = {
+    ouvrirJet, lancerJet, libelles, FenetreLibelles, ACCREDITATIONS,
+    annoncer, dialogueXP, dialogueClone, dialogueAccreditation,
+    migrerMonde, schema: SCHEMA, schemaDuMonde, regles,
+    ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur,
+    outils, installerMacros, parler, montrerEffet, importerPdf: ouvrirImportPdf,
+  };
+
   // Classe d'acteur maison : toutes les règles mécaniques passent par elle
   CONFIG.Actor.documentClass = ActeurParanoia;
   CONFIG.Actor.dataModels.clarificateur = ClarificateurData;
@@ -54,7 +64,8 @@ Hooks.once("init", () => {
   });
   brancherTchat();
   enregistrerSons();
-  enregistrerVoix();
+  try { enregistrerVoix(); } catch (e) { console.error(`${ID} | voix`, e); }
+  try { enregistrerEffets(); } catch (e) { console.error(`${ID} | effets`, e); }
   enregistrerMacros();
   // Bouton « Importer un PDF » dans l'onglet Acteurs (MJ)
   Hooks.on("renderActorDirectory", (app, html) => {
@@ -91,13 +102,6 @@ Hooks.once("init", () => {
     });
   });
 
-  game.system.api = {
-    ouvrirJet, lancerJet, libelles, FenetreLibelles, ACCREDITATIONS,
-    annoncer, dialogueXP, dialogueClone, dialogueAccreditation,
-    migrerMonde, schema: SCHEMA, schemaDuMonde, regles,
-    ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur,
-    outils, installerMacros, parler, importerPdf: ouvrirImportPdf,
-  };
 });
 
 Hooks.once("ready", async () => {
