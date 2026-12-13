@@ -10,6 +10,10 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.6
+
+- Macros personnelles retirées : leur sous-dossier, devenu vide, est supprimé aussi.
+
 ## Version 0.7.5
 
 - Correctif : en 0.7.4, l'enregistrement du menu « Voix de l'Ordinateur » échouait au démarrage et les macros du système ne trouvaient plus leurs outils. L'API est maintenant posée en premier.

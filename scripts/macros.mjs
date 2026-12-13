@@ -74,6 +74,10 @@ async function retirer(cles, prefixeCle) {
     installees.add(cle);
   }
   await game.settings.set(ID, "macrosInstallees", [...installees]);
+  // Sous-dossiers devenus vides (créés par nous) : retirés aussi.
+  for (const f of game.folders.filter(x => x.type === "Macro" && String(x.flags?.[ID]?.dossier ?? "").startsWith(`${prefixeCle}/`))) {
+    if (!f.contents.length && !f.children?.length) { try { await f.delete(); } catch (e) { console.warn(`${ID} | dossier ${f.name}`, e); } }
+  }
   return n;
 }
 
