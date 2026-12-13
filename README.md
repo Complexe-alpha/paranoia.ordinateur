@@ -10,6 +10,12 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.9 (revue du code)
+
+- Petits outils communs (traduction, échappement, lecture de formulaire, empreinte) regroupés dans `commun.mjs` au lieu d'être recopiés dans chaque fichier.
+- Imports, variables et clés de traduction inutilisés retirés ; règles CSS en double fusionnées.
+- Revue automatique avant chaque version : `sources/revue.sh` (lint, JSON, traductions, code mort, tests, neutralité) — hors dépôt.
+
 ## Version 0.7.8
 
 - Voix du « Message de l'Ordinateur » : le nom de voix accepte une liste de préférences (« Eloise, Denise ») ; la première trouvée sur l'ordinateur est utilisée.

@@ -1,10 +1,9 @@
 // Sons de l'Ordinateur : un ou plusieurs fichiers par événement (choisis par le MJ),
 // joués chez toute la table, et une console (pupitre) qui diffuse les sons d'un dossier.
 // Le système ne fournit aucun son à part le carillon : chaque MJ branche ses propres fichiers.
-import { ID, CHEMIN, DING } from "./commun.mjs";
+import { ID, CHEMIN, DING, loc } from "./commun.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const loc = k => game.i18n.localize(k);
 
 /** Événements sonores, dans l'ordre d'affichage. grave = carillon par défaut. */
 export const EVENEMENTS_SON = {

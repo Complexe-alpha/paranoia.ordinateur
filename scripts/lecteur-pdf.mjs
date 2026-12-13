@@ -3,19 +3,12 @@
 // empreinte (hachage du texte normalisé), et tous les textes importés (noms, attributs,
 // compétences, équipement…) sont lus dans le PDF du MJ, sur son ordinateur. Rien n'est envoyé.
 // Partie pure (sans Foundry) : lignesDePage, analyserPages — testables sous Node.
+import { empreinte } from "./commun.mjs";
 
 /** Texte normalisé : majuscules, sans accents, apostrophes droites, espaces simples. */
 export function normaliser(s) {
   return String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim().toUpperCase();
-}
-
-/** Empreinte courte (djb2, base 36). */
-export function empreinte(txt) {
-  let h = 5381;
-  const s = String(txt ?? "");
-  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-  return (h >>> 0).toString(36);
 }
 
 // Empreintes des titres de la feuille de personnage (voir sources/ancres-pdf.mjs pour les recalculer)
@@ -259,3 +252,4 @@ export function analyserPages(pages, STRUCTURE) {
   }
   return { personnages, libelles };
 }
+export { empreinte };

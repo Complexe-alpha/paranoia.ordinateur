@@ -1,5 +1,5 @@
 // Jet de compétence natif : fenêtre de préparation, lancer, carte de tchat.
-import { ID, CHEMIN, DING, OEIL, texteSeuil, borne } from "./commun.mjs";
+import { ID, CHEMIN, OEIL, texteSeuil, borne } from "./commun.mjs";
 import { libelles, STRUCTURE } from "./libelles.mjs";
 import { sonPour } from "./sons.mjs";
 import { calculerNode, formule, evaluer, verdict } from "./logique-jet.mjs";

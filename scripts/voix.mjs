@@ -1,10 +1,9 @@
 // Voix de l'Ordinateur : synthèse vocale du navigateur de chaque participant.
 // Un « Message de l'Ordinateur » marqué voix est lu à voix haute chez ceux qui le voient
 // (toute la table, ou seulement les joueurs visés et le MJ), après le carillon si demandé.
-import { ID, DING } from "./commun.mjs";
+import { ID, DING, loc, esc } from "./commun.mjs";
+import { jouer } from "./sons.mjs";
 
-const loc = k => game.i18n.localize(k);
-const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 export const DELAI_CARILLON = 1300;
 
 /** Réglages de voix bornés (pur, testable). */
@@ -54,16 +53,10 @@ export async function parler(texte, r = reglages()) {
   s.speak(u);
 }
 
-function carillon() {
-  const AH = foundry.audio?.AudioHelper ?? globalThis.AudioHelper;
-  try { AH.play({ src: DING, volume: game.settings.get(ID, "sons")?.volume ?? 0.8, autoplay: true, loop: false }, false); }
-  catch (e) { console.warn(`${ID} | carillon`, e); }
-}
-
 /** Carillon (option) puis lecture, chez ce participant. */
 export function annonceVocale({ texte, carillon: avecCarillon = true, voix = true }) {
   if (!game.settings.get(ID, "voixEcoute")) return;
-  if (avecCarillon) carillon();
+  if (avecCarillon) jouer(DING, { tous: false });
   if (voix) setTimeout(() => parler(texte), avecCarillon ? DELAI_CARILLON : 0);
 }
 

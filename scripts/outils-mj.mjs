@@ -1,15 +1,11 @@
 // Outils du MJ (l'Ordinateur), appelés par les macros du compendium « Macros de l'Ordinateur ».
 // Tout passe par la classe d'acteur : mêmes bornes, mêmes droits, mêmes annonces que la fiche.
-import { ID, ACCREDITATIONS, texteSeuil } from "./commun.mjs";
+import { ID, ACCREDITATIONS, texteSeuil, loc, fmt, esc, lireFormulaire as lire } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
-import { reglagesSons, jouer, ouvrirConsole } from "./sons.mjs";
+import { ouvrirConsole } from "./sons.mjs";
 import { dialogueClone } from "./dialogues.mjs";
 
 const { DialogV2 } = foundry.applications.api;
-const loc = k => game.i18n.localize(k);
-const fmt = (k, d) => game.i18n.format(k, d);
-const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
-const lire = form => new foundry.applications.ux.FormDataExtended(form).object;
 const L = () => game.system.api.libelles();
 const ORDI = () => ({ alias: loc("PORD.Evt.Ordinateur") });
 

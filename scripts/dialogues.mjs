@@ -1,11 +1,8 @@
 // Petites fenêtres partagées par la fiche, les cartes de tchat et les macros.
+import { loc, fmt, esc, lireFormulaire as lire } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
 
 const { DialogV2 } = foundry.applications.api;
-const loc = k => game.i18n.localize(k);
-const fmt = (k, d) => game.i18n.format(k, d);
-const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
-const lire = form => new foundry.applications.ux.FormDataExtended(form).object;
 
 /** Créditer des XP (ou infliger une amende) avec un motif. */
 export async function dialogueXP(actor, { raison = "", n = "" } = {}) {

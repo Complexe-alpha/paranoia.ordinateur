@@ -1,11 +1,9 @@
 // Annonces de l'Ordinateur dans le tchat (Réserve, étoiles, XP, accréditation, clones)
 // et boutons d'action sur les cartes (jets et annonces).
-import { ID, CHEMIN, DING, ACCREDITATIONS } from "./commun.mjs";
+import { ID, CHEMIN, ACCREDITATIONS, loc, fmt } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
 import { evenementSonore, sonPour, jouer } from "./sons.mjs";
 
-const loc = k => game.i18n.localize(k);
-const fmt = (k, d) => game.i18n.format(k, d);
 const signe = n => (n > 0 ? `+${n}` : `${n}`.replace("-", "−"));
 
 /** Texte court d'un événement, pour le dossier de surveillance. */
@@ -131,7 +129,6 @@ function acteurDuMessage(message) {
 async function agir(message, bouton) {
   const actor = acteurDuMessage(message);
   if (!actor) return ui.notifications.warn(loc("PORD.Evt.ActeurIntrouvable"));
-  const f = message.flags[ID] ?? {};
   const { dialogueXP, dialogueClone } = await import("./dialogues.mjs");
   const titre = message.content ? (new DOMParser().parseFromString(message.content, "text/html").querySelector(".pord-carte-titre")?.textContent ?? "") : "";
   bouton.disabled = true;

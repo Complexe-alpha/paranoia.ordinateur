@@ -4,18 +4,9 @@
 //     (hors du système, jamais distribué) : ses propres macros, rangées en sous-dossiers.
 // Règles : une macro supprimée par le MJ n'est jamais recréée ; une macro modifiée à la main
 // n'est jamais écrasée ; une macro intacte est mise à jour quand sa source change.
-import { ID } from "./commun.mjs";
+import { ID, loc, empreinte } from "./commun.mjs";
 
 export const DOSSIER_PERSO = "paranoia-ordinateur-perso/macros";
-const loc = k => game.i18n.localize(k);
-
-/** Empreinte courte d'un texte (pour savoir si une macro a été modifiée à la main). */
-export function empreinte(txt) {
-  let h = 5381;
-  const s = String(txt ?? "");
-  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-  return (h >>> 0).toString(36);
-}
 
 /**
  * Décide quoi faire d'une macro source (pur, testable).

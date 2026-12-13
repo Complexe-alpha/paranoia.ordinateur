@@ -134,7 +134,7 @@ export class FenetreLibelles extends HandlebarsApplicationMixin(ApplicationV2) {
         this._brouillon = nettoyer(JSON.parse(await f.text()));
         this.render();
         ui.notifications.info(game.i18n.localize("PORD.Libelles.Importes"));
-      } catch (e) {
+      } catch {
         ui.notifications.error(game.i18n.localize("PORD.Libelles.FichierInvalide"));
       }
     });

@@ -1,12 +1,9 @@
 // Import des Clarificateurs prétirés depuis un PDF que le MJ possède (lu sur son ordinateur, jamais envoyé).
-import { ID, CHEMIN } from "./commun.mjs";
+import { ID, CHEMIN, loc, fmt, esc } from "./commun.mjs";
 import { lignesDePage, analyserPages, normaliser } from "./lecteur-pdf.mjs";
 import { STRUCTURE, libellesNeutres, libelles } from "./libelles.mjs";
 
 const { DialogV2 } = foundry.applications.api;
-const loc = k => game.i18n.localize(k);
-const fmt = (k, d) => game.i18n.format(k, d);
-const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 
 let pdfjs = null;
 async function chargerPdfjs() {

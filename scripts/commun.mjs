@@ -44,3 +44,18 @@ export function texteSeuil(seuil) {
 }
 
 export const borne = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
+
+/* ---- Petits outils partagés ---- */
+export const loc = k => game.i18n.localize(k);
+export const fmt = (k, d) => game.i18n.format(k, d);
+export const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
+/** Valeurs d'un formulaire (DialogV2, ApplicationV2). */
+export const lireFormulaire = form => new foundry.applications.ux.FormDataExtended(form).object;
+
+/** Empreinte courte d'un texte (djb2, base 36) : macro modifiée à la main, titres du PDF. */
+export function empreinte(txt) {
+  let h = 5381;
+  const s = String(txt ?? "");
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}

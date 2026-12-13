@@ -317,8 +317,8 @@ body.pord-clair #pord-bandeau {
 .pord .pord-max input { width: 40px; height: 20px; font-size: 11px; padding: 0 2px; }
 
 .pord .pord-xp input {
-  width: 100%; height: 42px; text-align: center; background: var(--ca-noir); border-color: var(--ca-line2);
-  font-family: var(--ca-chiffre); font-size: 24px; font-weight: 700; color: var(--ca-amber); text-shadow: 0 0 8px rgba(255,191,77,.5);
+  width: 100%; height: 34px; text-align: center; background: var(--ca-noir); border-color: var(--ca-line2);
+  font-family: var(--ca-chiffre); font-size: 20px; font-weight: 700; color: var(--ca-amber); text-shadow: 0 0 8px rgba(255,191,77,.5);
 }
 
 /* Onglets */
@@ -518,7 +518,6 @@ body.pord-clair #pord-bandeau {
 }
 @keyframes pord-pulse-bouton { 50% { box-shadow: 0 0 12px var(--ca-glow); } }
 .pord button.pord-xp-bouton { margin-top: 4px; width: 100%; height: 22px; padding: 0; font-size: 10px; }
-.pord .pord-xp input { height: 34px; font-size: 20px; }
 .pord-aplomb.a-zero { border-color: var(--ca-red); box-shadow: inset 0 0 14px var(--ca-glow); }
 .pord-etoiles.predecede .pord-statut b { color: var(--ca-red); letter-spacing: 2px; }
 .pord .pord-etoiles-ligne button:disabled.active { opacity: 1; }
@@ -546,7 +545,7 @@ body.pord-clair #pord-bandeau {
 .pord .pord-raccourcis button.plus { color: var(--ca-green); }
 .pord .pord-raccourcis button.moins { color: var(--ca-red); }
 .pord-case-ligne { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ca-ink); }
-.pord-case-ligne input { accent-color: var(--ca-red); margin: 0; }
+.pord-case-ligne input { margin: 0; }
 .pord-clone-annonce { text-align: center; padding: 8px; border: 1px solid var(--ca-line2); background: var(--ca-voile); }
 .pord-clone-annonce b { display: block; font-family: var(--ca-gros); font-size: 24px; letter-spacing: 2px; color: var(--ca-ink2); font-weight: 400; }
 .pord-clone-annonce small { color: var(--ca-muted); }
