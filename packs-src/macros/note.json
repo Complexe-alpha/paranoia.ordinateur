@@ -2,7 +2,7 @@
  "_id": "pordMacroNote000",
  "name": "🔒 Note privée",
  "type": "script",
- "img": "icons/svg/padlock.svg",
+ "img": "systems/paranoia-ordinateur/images/macros/note.webp",
  "command": "// 🔒 Note privée — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.notePrivee();\n",
  "scope": "global",
  "sort": 500000,

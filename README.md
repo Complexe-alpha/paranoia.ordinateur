@@ -10,6 +10,11 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.8.0 (icônes des macros)
+
+- Nouvelles icônes en couleur pour les macros du compendium (style clinique : tuile blanche, trait graphite, œil rouge, bande de couleur d'accréditation par famille). Dessins originaux, dans `images/macros/`.
+- Les macros déjà copiées dans le monde et jamais modifiées à la main reçoivent la nouvelle icône à l'ouverture suivante (relancer le monde, pas F5).
+
 ## Version 0.7.9 (revue du code)
 
 - Petits outils communs (traduction, échappement, lecture de formulaire, empreinte) regroupés dans `commun.mjs` au lieu d'être recopiés dans chaque fichier.
