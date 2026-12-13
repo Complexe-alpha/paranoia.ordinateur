@@ -205,7 +205,7 @@
   "PORD.Fiche.AttributCalcule": "Calculé : nombre de Compétences positives de la colonne",
   "PORD.Jet.Changer": "Changer d'Attribut ou de Compétence",
   "PORD.Carte.RetournerAide": "Cliquer : dépenser 1 point de {champ} pour retourner ce dé (réussite ↔ échec)",
-  "PORD.Carte.Astuce": "Un dé vous déplaît ? Cliquez dessus pour le retourner : cela coûte 1 point de {champ} (réussite ↔ échec).",
+  "PORD.Carte.Astuce": "Un dé vous déplaît ? Cliquez sur le dé, ou sur le bouton ci-dessus, pour le retourner : cela coûte 1 point de {champ} (réussite ↔ échec).",
   "PORD.Retour.Aucun": "Aucun de vos personnages n'a de point de {champ} à dépenser.",
   "PORD.Retour.Titre": "Retourner un dé ({champ} −1)",
   "PORD.Retour.Question": "Retourner ce dé ({v}) : une réussite devient un échec, un échec devient une réussite. Coût : 1 point de {champ}.",
@@ -410,5 +410,12 @@
   "PORD.Demande.QuiVoit": "Qui voit le résultat ?",
   "PORD.Demande.Public": "Toute la table (chacun peut dépenser de la Réserve)",
   "PORD.Demande.Secret": "Secret : le joueur et le MJ seulement",
-  "PORD.Carte.Regle": "Un dé de 5 ou 6 est une réussite (en vert) ; les autres sont des échecs. Le dé rouge est celui de l'Ordinateur : il compte aussi."
+  "PORD.Carte.Regle": "Un dé de 5 ou 6 est une réussite (en vert) ; les autres sont des échecs. Le dé rouge est celui de l'Ordinateur : il compte aussi.",
+  "PORD.Carte.Retourner": "retourner un dé",
+  "PORD.Retour.Quel": "Quel dé ?",
+  "PORD.Retour.DeN": "Dé {n}",
+  "PORD.Retour.DeOrdi": "Dé de l'Ordinateur",
+  "PORD.Retour.Reussite": "réussite",
+  "PORD.Retour.Echec": "échec",
+  "PORD.Retour.QuestionChoix": "Choisissez le dé à retourner : une réussite devient un échec, un échec devient une réussite. Coût : 1 point de {champ}."
 }

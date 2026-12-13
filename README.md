@@ -14,10 +14,14 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.11.3
+
+- Carte de jet : le bouton **Réserve −1 · retourner un dé** est de retour (rouge, bien visible) et fait ce qu'il dit : il ouvre le choix du dé à retourner et de qui paie. Cliquer sur un dé marche toujours.
+
 ## Version 0.11.2
 
 - Carte de jet plus claire : dés plus grands, **réussites (5 ou 6) en vert**, rappel de la règle sous le total, phrase d'aide sur le retournement d'un dé.
-- Plus de boutons sur la carte de jet (Réserve −1, +1 Réserve, +1 étoile, XP) : la Réserve se dépense uniquement en retournant un dé ; XP, Réserve et étoiles se donnent avec la macro Récompense / sanction.
+- Carte de jet : les boutons +1 Réserve, +1 étoile et XP disparaissent ; le seul bouton, **Réserve −1 · retourner un dé**, ouvre le choix du dé et du payeur (cliquer sur un dé marche toujours). XP, Réserve et étoiles se donnent avec la macro Récompense / sanction.
 
 ## Version 0.11.0
 

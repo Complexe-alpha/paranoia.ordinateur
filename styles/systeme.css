@@ -911,3 +911,9 @@ body.pord-theme .pord-carte.pord-outil-demande .pord-actions button.pord-demande
 .pord-demande-fait { padding: 4px 8px 6px; font-size: 12px; color: var(--ca-green); }
 .pord-outil-verdict.reussi .pord-outil-texte b { color: var(--ca-green); }
 .pord-outil-verdict.echec .pord-outil-texte b { color: var(--ca-red); }
+/* 0.11.3 : bouton « Réserve −1 · retourner un dé » de la carte de jet */
+body.pord-theme .pord-carte .pord-actions button.pord-retourner, body.pord-theme #sidebar .pord-carte .pord-actions button.pord-retourner {
+  flex: 1 1 100%; height: 34px; font-weight: 700; letter-spacing: .5px; background: #c8141c; color: #fff; border: 1px solid #8f0e15; cursor: pointer;
+}
+body.pord-theme .pord-carte .pord-actions button.pord-retourner small, body.pord-theme #sidebar .pord-carte .pord-actions button.pord-retourner small { color: #ffd84a; font-size: 12px; }
+body.pord-theme .pord-carte .pord-actions button.pord-retourner:hover, body.pord-theme #sidebar .pord-carte .pord-actions button.pord-retourner:hover { background: #a10f16; color: #fff; }

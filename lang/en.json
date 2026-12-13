@@ -410,5 +410,12 @@
   "PORD.Demande.QuiVoit": "Who sees the result?",
   "PORD.Demande.Public": "The whole table (anyone can spend Reserve)",
   "PORD.Demande.Secret": "Secret: the player and the GM only",
-  "PORD.Carte.Regle": "A die showing 5 or 6 is a success (green); the others are failures. The red die is the Computer's: it counts too."
+  "PORD.Carte.Regle": "A die showing 5 or 6 is a success (green); the others are failures. The red die is the Computer's: it counts too.",
+  "PORD.Carte.Retourner": "flip a die",
+  "PORD.Retour.Quel": "Which die?",
+  "PORD.Retour.DeN": "Die {n}",
+  "PORD.Retour.DeOrdi": "Computer's die",
+  "PORD.Retour.Reussite": "success",
+  "PORD.Retour.Echec": "failure",
+  "PORD.Retour.QuestionChoix": "Choose the die to flip: a success becomes a failure, a failure becomes a success. Cost: 1 point of {champ}."
 }

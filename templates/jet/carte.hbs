@@ -27,5 +27,6 @@
     <span class="pord-evt-pastilles">{{#each reserve}}<span class="{{#if plein}}plein{{/if}}"></span>{{/each}}</span>
     <span class="pord-reserve-n">{{actor.system.moxie.value}}/{{actor.system.moxie.max}}</span>
   </div>
+  <div class="pord-actions"><button type="button" class="pord-retourner" data-pord-action="retourner" data-pord-qui="tous" title="{{localize 'PORD.Carte.RetournerAide' champ=L.champs.moxie}}"><i class="fa-solid fa-circle-minus"></i> {{L.champs.moxie}} <small>−1</small> · {{localize "PORD.Carte.Retourner"}}</button></div>
   <div class="pord-jet-astuce"><i class="fa-solid fa-hand-pointer"></i> {{localize "PORD.Carte.Astuce" champ=L.champs.moxie}}</div>
 </div>
