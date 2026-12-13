@@ -257,6 +257,7 @@
   "PORD.Macros.Perso": "My macros",
   "PORD.Macros.Reglage": "Install macros automatically",
   "PORD.Macros.ReglageAide": "When the world opens, the GM gets the “Computer macros” folder and, if present, a personal folder (Data/paranoia-ordinateur-perso/macros). A deleted macro is not recreated; a macro edited by hand is never overwritten.",
+  "PORD.Macros.Retirees": "{n} macro(s) removed",
   "PORD.Macros.Bilan": "{dossier}: {crees} macro(s) added, {maj} updated",
   "PORD.Pdf.Titre": "Import pre-generated characters from a PDF",
   "PORD.Pdf.Bouton": "Import a PDF",

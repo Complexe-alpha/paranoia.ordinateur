@@ -257,6 +257,7 @@
   "PORD.Macros.Perso": "Mes macros",
   "PORD.Macros.Reglage": "Installer les macros automatiquement",
   "PORD.Macros.ReglageAide": "À l'ouverture du monde, le MJ reçoit le dossier « Macros de l'Ordinateur » et, s'il existe, son dossier personnel (Data/paranoia-ordinateur-perso/macros). Une macro supprimée n'est pas recréée, une macro modifiée à la main n'est jamais écrasée.",
+  "PORD.Macros.Retirees": "{n} macro(s) retirée(s)",
   "PORD.Macros.Bilan": "{dossier} : {crees} macro(s) ajoutée(s), {maj} mise(s) à jour",
   "PORD.Pdf.Titre": "Importer des prétirés depuis un PDF",
   "PORD.Pdf.Bouton": "Importer un PDF",

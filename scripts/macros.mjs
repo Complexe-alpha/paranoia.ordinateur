@@ -62,6 +62,21 @@ async function installer(sources, racine, prefixeCle) {
   return bilan;
 }
 
+/** Supprime les macros dont la clé est retirée et note qu'elles ne doivent pas revenir. */
+async function retirer(cles, prefixeCle) {
+  const installees = new Set(game.settings.get(ID, "macrosInstallees") ?? []);
+  let n = 0;
+  for (const c of cles) {
+    const cle = `${prefixeCle}:${c}`;
+    for (const m of game.macros.filter(x => x.flags?.[ID]?.cle === cle)) {
+      try { await m.delete(); n++; } catch (e) { console.error(`${ID} | retrait ${m.name}`, e); }
+    }
+    installees.add(cle);
+  }
+  await game.settings.set(ID, "macrosInstallees", [...installees]);
+  return n;
+}
+
 /** Macros du compendium du système. */
 async function sourcesSysteme() {
   const pack = game.packs.get(`${ID}.macros`);
@@ -90,7 +105,8 @@ export async function sourcesPerso() {
       out.push({ cle: m.cle ?? m.fichier, name: m.nom, img, command: await r.text(), sousDossier: m.dossier ?? "" });
     } catch (e) { console.warn(`${ID} | macro perso`, m.fichier, e); }
   }
-  return { nom: index.dossier || loc("PORD.Macros.Perso"), macros: out };
+  const retirees = (index.retirees ?? []).filter(c => typeof c === "string" && c);
+  return { nom: index.dossier || loc("PORD.Macros.Perso"), macros: out, retirees };
 }
 
 export function enregistrerMacros() {
@@ -113,10 +129,15 @@ export async function installerMacros({ forcer = false } = {}) {
     if (b.crees || b.maj) faits.push(game.i18n.format("PORD.Macros.Bilan", { dossier: racine.name, crees: b.crees, maj: b.maj }));
   }
   const perso = await sourcesPerso();
-  if (perso?.macros.length) {
+  if (perso?.macros?.length) {
     const racine = await dossier(perso.nom, null, "perso");
     const b = await installer(perso.macros, racine, "perso");
     if (b.crees || b.maj) faits.push(game.i18n.format("PORD.Macros.Bilan", { dossier: racine.name, crees: b.crees, maj: b.maj }));
+  }
+  // 0.7.3 : macros retirées par le MJ (index.json « retirees ») : supprimées une fois, jamais recréées.
+  if (perso?.retirees?.length) {
+    const n = await retirer(perso.retirees, "perso");
+    if (n) faits.push(game.i18n.format("PORD.Macros.Retirees", { n }));
   }
   if (faits.length) ui.notifications.info(faits.join(" · "));
 }
