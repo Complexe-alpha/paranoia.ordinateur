@@ -10,6 +10,11 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.0 (interface claire)
+
+- Avec la palette claire, toute l'interface passe en gris-bleu clair et froid (barre latérale, joueurs, barre de macros, fenêtres à bandeau rouge). Le tchat reste sombre, cartes du système comprises.
+- Le thème « Complexe Alpha » est réactivé une fois s'il avait été coupé.
+
 ## Version 0.6.0 (import de PDF)
 
 - Bouton « Importer un PDF » dans l'onglet Acteurs (MJ) et macro du compendium : choisissez un PDF que vous possédez, contenant des feuilles de Clarificateur prétirés. Le fichier est lu sur votre ordinateur (pdf.js, licence Apache 2.0, dans lib/pdfjs), rien n'est envoyé.

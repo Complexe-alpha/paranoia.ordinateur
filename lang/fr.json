@@ -273,5 +273,6 @@
   "PORD.Pdf.Libelles": "Reprendre les noms des attributs et compétences du PDF (seulement ceux encore neutres)",
   "PORD.Pdf.Importer": "Importer",
   "PORD.Pdf.LibellesFaits": "{n} libellé(s) du jeu repris du PDF.",
-  "PORD.Pdf.Fini": "Import terminé : {crees} fiche(s) créée(s), {maj} mise(s) à jour."
+  "PORD.Pdf.Fini": "Import terminé : {crees} fiche(s) créée(s), {maj} mise(s) à jour.",
+  "PORD.Theme.Rallume": "Interface « Complexe Alpha » réactivée : barre latérale et fenêtres en clair, tchat en sombre. Réglage : Paramètres > Paranoia : l'Ordinateur."
 }

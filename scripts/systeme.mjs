@@ -5,7 +5,7 @@ import { enregistrerReglageLibelles, libelles, FenetreLibelles } from "./libelle
 import { FicheClarificateur } from "./fiche-clarificateur.mjs";
 import { FicheEquipement } from "./fiche-objet.mjs";
 import { ouvrirJet, lancerJet } from "./jet.mjs";
-import { enregistrerTheme, appliquerTheme } from "./theme.mjs";
+import { enregistrerTheme, appliquerTheme, activerThemeUneFois } from "./theme.mjs";
 import { ActeurParanoia } from "./acteur.mjs";
 import { annoncer, brancherTchat, brancherSocket } from "./evenements.mjs";
 import { dialogueXP, dialogueClone, dialogueAccreditation } from "./dialogues.mjs";
@@ -99,6 +99,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
+  await activerThemeUneFois();
   appliquerTheme();
   brancherSocket();
   // Migration des données (un seul MJ, le MJ actif)

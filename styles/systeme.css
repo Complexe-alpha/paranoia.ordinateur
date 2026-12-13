@@ -710,3 +710,56 @@ body.pord-clair .pord-fiche { --acc-ligne: var(--acc-fonce, var(--ca-red)); }
 .pord-fiche .pord-attribut { border-left: 4px solid var(--acc-ligne); }
 .pord-fiche .pord-attribut > header { background: linear-gradient(90deg, color-mix(in srgb, var(--acc-vif, #e0262e) 30%, var(--ca-panel2)), transparent); border-bottom-color: var(--acc-ligne); }
 .pord-fiche .pord-portrait { border-color: var(--acc-ligne); }
+
+/* 0.7.0 : dans le tchat, les cartes restent sombres même en palette claire */
+body.pord-clair #chat .pord-carte,
+body.pord-clair #chat-notifications .pord-carte,
+body.pord-clair .chat-popout .pord-carte,
+body.pord-clair #sidebar .chat-sidebar .pord-carte {
+  --ca-bg: #0d0f12;
+  --ca-panel: #15181c;
+  --ca-panel2: #1d2126;
+  --ca-panel3: #2b1416;
+  --ca-field: #08090b;
+  --ca-line: #343a42;
+  --ca-line2: #6b1d22;
+  --ca-ink: #e8e4da;
+  --ca-ink2: #ffffff;
+  --ca-muted: #a8a293;
+  --ca-faint: #6e6a62;
+  --ca-red: #e0262e;
+  --ca-red2: #7d1015;
+  --ca-orange: #f28c1e;
+  --ca-amber: #ffbf4d;
+  --ca-green: #46c37a;
+  --ca-blue: #3a86e8;
+  --ca-glow: rgba(224, 38, 46, .55);
+  --ca-titre: "CA Oswald", "Oswald", "Arial Narrow", sans-serif;
+  --ca-gros: "CA Bebas", "Bebas Neue", "Impact", sans-serif;
+  --ca-chiffre: "CA Orbitron", "Orbitron", "Consolas", monospace;
+  --ca-mono: "CA Mono", "Share Tech Mono", "Consolas", monospace;
+  --ca-scan: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+  --ca-coupe: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+  --ca-coupe-petit: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);
+  /* 0.2.0 : couleurs secondaires en variables, pour la palette claire */
+  --ca-case: #101215;
+  --ca-case-bord: #2a2e34;
+  --ca-case-ink: #3b3f45;
+  --ca-noir: #000;
+  --ca-voile: rgba(0,0,0,.42);
+  --ca-creux: rgba(0,0,0,.6);
+  --ca-de: #22262b;
+  --ca-de-bord: #3a3f46;
+  --ca-de-ink: #8b8f96;
+  --ca-carte1: #181b20;
+  --ca-carte2: #0d0f12;
+  --ca-node-bg: #08140d;
+  --ca-node-bord: #1e4a30;
+  --ca-neg-bg: #1a0709;
+  --ca-bouton1: #23272d;
+  --ca-bouton2: #15181c;
+  --ca-halo: #1a1012;
+  --ca-rayure: rgba(255,255,255,.02);
+  --ca-entete-fin: #15181c;
+  --ca-attr-tete: #7d1015;
+}

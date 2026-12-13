@@ -53,3 +53,16 @@ export function enregistrerTheme() {
   if (lire("theme") !== false) document.body.classList.add("pord-theme");
   setInterval(() => { if (document.getElementById("pord-bandeau")) majBandeau(); }, 60_000);
 }
+
+/** 0.7.0 : l'interface claire suit le thème « Complexe Alpha ». S'il avait été coupé, on le rallume une seule fois. */
+export async function activerThemeUneFois() {
+  const cle = `${ID}.theme070`;
+  try {
+    if (localStorage.getItem(cle)) return;
+    localStorage.setItem(cle, "1");
+    if (lire("theme") === false) {
+      await game.settings.set(ID, "theme", true);
+      ui.notifications.info(game.i18n.localize("PORD.Theme.Rallume"));
+    }
+  } catch { /* stockage indisponible */ }
+}

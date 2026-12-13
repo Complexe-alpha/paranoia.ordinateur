@@ -273,5 +273,6 @@
   "PORD.Pdf.Libelles": "Copy attribute and skill names from the PDF (only those still neutral)",
   "PORD.Pdf.Importer": "Import",
   "PORD.Pdf.LibellesFaits": "{n} game label(s) copied from the PDF.",
-  "PORD.Pdf.Fini": "Import done: {crees} actor(s) created, {maj} updated."
+  "PORD.Pdf.Fini": "Import done: {crees} actor(s) created, {maj} updated.",
+  "PORD.Theme.Rallume": "“Alpha Complex” interface turned back on: light sidebar and windows, dark chat. Setting: Configure Settings > Paranoia: the Computer."
 }
