@@ -135,10 +135,6 @@
   "PORD.Acc.Titre": "Accréditation : {nom}",
   "PORD.Acc.Promouvoir": "Promouvoir d'un niveau",
   "PORD.Acc.Retrograder": "Rétrograder d'un niveau",
-  "PORD.Carte.DepenserAide": "Dépense 1 point de {champ} (le MJ dit pourquoi).",
-  "PORD.Carte.GagnerAide": "MJ : rend 1 point de {champ}.",
-  "PORD.Carte.EtoileAide": "MJ : ajoute 1 étoile.",
-  "PORD.Carte.XPAide": "MJ : créditer des XP ou infliger une amende.",
   "PORD.Reglage.Annonces": "Annonces de l'Ordinateur dans le tchat",
   "PORD.Reglage.AnnoncesAide": "Une carte est publiée quand la jauge de réserve, les étoiles, les XP, l'accréditation ou le clone changent.",
   "PORD.Reglage.AnnoncesTous": "Visibles de tous",
@@ -209,7 +205,7 @@
   "PORD.Fiche.AttributCalcule": "Calculé : nombre de Compétences positives de la colonne",
   "PORD.Jet.Changer": "Changer d'Attribut ou de Compétence",
   "PORD.Carte.RetournerAide": "Cliquer : dépenser 1 point de {champ} pour retourner ce dé (réussite ↔ échec)",
-  "PORD.Carte.Astuce": "Cliquez sur un dé pour le retourner (−1 {champ})",
+  "PORD.Carte.Astuce": "Un dé vous déplaît ? Cliquez dessus pour le retourner : cela coûte 1 point de {champ} (réussite ↔ échec).",
   "PORD.Retour.Aucun": "Aucun de vos personnages n'a de point de {champ} à dépenser.",
   "PORD.Retour.Titre": "Retourner un dé ({champ} −1)",
   "PORD.Retour.Question": "Retourner ce dé ({v}) : une réussite devient un échec, un échec devient une réussite. Coût : 1 point de {champ}.",
@@ -413,5 +409,6 @@
   "PORD.Demande.VerdictTexte": "{nom} · {titre} : <b>{verdict}</b> (difficulté {d}, bilan {bilan}, avant tout dé retourné)",
   "PORD.Demande.QuiVoit": "Qui voit le résultat ?",
   "PORD.Demande.Public": "Toute la table (chacun peut dépenser de la Réserve)",
-  "PORD.Demande.Secret": "Secret : le joueur et le MJ seulement"
+  "PORD.Demande.Secret": "Secret : le joueur et le MJ seulement",
+  "PORD.Carte.Regle": "Un dé de 5 ou 6 est une réussite (en vert) ; les autres sont des échecs. Le dé rouge est celui de l'Ordinateur : il compte aussi."
 }

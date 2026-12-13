@@ -135,10 +135,6 @@
   "PORD.Acc.Titre": "Clearance: {nom}",
   "PORD.Acc.Promouvoir": "Promote one level",
   "PORD.Acc.Retrograder": "Demote one level",
-  "PORD.Carte.DepenserAide": "Spend 1 point of {champ} (the GM says why).",
-  "PORD.Carte.GagnerAide": "GM: give back 1 point of {champ}.",
-  "PORD.Carte.EtoileAide": "GM: add 1 star.",
-  "PORD.Carte.XPAide": "GM: credit XP or fine.",
   "PORD.Reglage.Annonces": "Computer announcements in chat",
   "PORD.Reglage.AnnoncesAide": "A card is posted when Reserve, stars, XP, clearance or clone change.",
   "PORD.Reglage.AnnoncesTous": "Visible to everyone",
@@ -413,5 +409,6 @@
   "PORD.Demande.VerdictTexte": "{nom} · {titre}: <b>{verdict}</b> (difficulty {d}, result {bilan}, before any die was flipped)",
   "PORD.Demande.QuiVoit": "Who sees the result?",
   "PORD.Demande.Public": "The whole table (anyone can spend Reserve)",
-  "PORD.Demande.Secret": "Secret: the player and the GM only"
+  "PORD.Demande.Secret": "Secret: the player and the GM only",
+  "PORD.Carte.Regle": "A die showing 5 or 6 is a success (green); the others are failures. The red die is the Computer's: it counts too."
 }

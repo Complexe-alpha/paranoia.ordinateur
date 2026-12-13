@@ -14,6 +14,11 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.11.2
+
+- Carte de jet plus claire : dés plus grands, **réussites (5 ou 6) en vert**, rappel de la règle sous le total, phrase d'aide sur le retournement d'un dé.
+- Plus de boutons sur la carte de jet (Réserve −1, +1 Réserve, +1 étoile, XP) : la Réserve se dépense uniquement en retournant un dé ; XP, Réserve et étoiles se donnent avec la macro Récompense / sanction.
+
 ## Version 0.11.0
 
 - **🎲 Jet du personnage**, côté MJ : fenêtre **Demander un jet** (grille des attributs et compétences comme sur la fiche, difficulté, modificateur). Le joueur reçoit dans son tchat une carte privée avec un bouton **Lancer les dés** ; difficulté facultativement cachée, avec verdict secret envoyé au MJ ; la demande est marquée « Jet lancé » après le jet. Bouton **Lancer moi-même** pour le MJ. Côté joueur, la macro ouvre toujours sa fenêtre de jet.

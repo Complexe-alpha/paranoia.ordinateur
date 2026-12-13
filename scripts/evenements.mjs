@@ -130,17 +130,10 @@ function acteurDuMessage(message) {
 async function agir(message, bouton) {
   const actor = acteurDuMessage(message);
   if (!actor) return ui.notifications.warn(loc("PORD.Evt.ActeurIntrouvable"));
-  const { dialogueXP, dialogueClone } = await import("./dialogues.mjs");
-  const titre = message.content ? (new DOMParser().parseFromString(message.content, "text/html").querySelector(".pord-carte-titre")?.textContent ?? "") : "";
+  const { dialogueClone } = await import("./dialogues.mjs");
   bouton.disabled = true;
   try {
     switch (bouton.dataset.pordAction) {
-      case "depenser":
-        await actor.depenserAplomb(1, { raison: titre });
-        break;
-      case "gagner": await actor.gagnerAplomb(1, { raison: titre }); break;
-      case "etoile": await actor.ajouterEtoile(1, { raison: titre }); break;
-      case "xp": await dialogueXP(actor, { raison: titre }); break;
       case "clone": await dialogueClone(actor); break;
       case "lancer-demande": await (await import("./outils-jet.mjs")).lancerDemande(message, actor); break;
     }

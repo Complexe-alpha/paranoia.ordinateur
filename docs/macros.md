@@ -289,7 +289,9 @@ Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel
 
 **Comment la lancer :** sélectionnez le jeton du Clarificateur, ou laissez la macro prendre le personnage attribué au joueur. Sinon : « Sélectionnez le jeton d'un Clarificateur. »
 
-![Fenêtre de jet et carte de résultat](../images/aide/macro-jet.webp)
+![Fenêtre de jet](../images/aide/macro-jet.webp)
+
+![Carte de résultat : dés verts = réussites, dé rouge = dé de l'Ordinateur, un dé retourné](../images/aide/macro-jet-carte.webp)
 
 **Options de la fenêtre :**
 
@@ -304,8 +306,8 @@ Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel
 
 - le dé de l'Ordinateur est encadré en rouge ; s'il atteint le seuil, la carte affiche « L'Ordinateur vous a vu » ;
 - **cliquer sur un dé** le retourne (réussite ↔ échec) contre 1 point de Réserve, choisi par celui qui paie (un MJ doit être connecté) ;
-- bouton *Réserve −1* pour le propriétaire du Clarificateur (dépenser un point) ;
-- boutons du MJ : *+1 Réserve*, *+1 étoile*, *XP*.
+- les dés de 5 ou 6 sont en **vert** (réussites) ; les autres sont des échecs ; le grand nombre sous les dés est le total de réussites ;
+- il n'y a plus de boutons sur la carte : la Réserve se dépense **uniquement en retournant un dé**, et le MJ donne XP, Réserve et étoiles avec la macro ⚖️ Récompense / sanction.
 
 **Bon à savoir :** sur la fiche, le jet se lance en deux clics : un clic sur un Attribut, puis sur n'importe quelle Compétence. Les macros que vous écrivez peuvent présélectionner un choix : `game.system.api.ouvrirJet(actor, { attribut: "violence", competence: "guns" })`.
 

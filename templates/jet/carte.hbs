@@ -13,6 +13,7 @@
   <div class="pord-bilan">
     <span class="pord-bilan-n">{{res.bilan}}</span>
     <span class="pord-bilan-texte">{{#if res.negatif}}{{localize "PORD.Carte.BilanNegatif"}}{{else}}{{localize "PORD.Carte.Reussites"}}{{/if}}</span>
+    <span class="pord-bilan-regle">{{localize "PORD.Carte.Regle"}}</span>
     {{#if verdict}}<span class="pord-verdict {{verdict}}">{{#if reussi}}{{localize "PORD.Carte.Reussi"}}{{else}}{{localize "PORD.Carte.Echec"}}{{/if}} <small>({{localize "PORD.Jet.Difficulte"}} {{params.difficulte}})</small></span>{{/if}}
   </div>
   {{#if retours.length}}<ul class="pord-retours">{{#each retours}}<li>↻ {{this}}</li>{{/each}}</ul>{{/if}}
@@ -26,11 +27,5 @@
     <span class="pord-evt-pastilles">{{#each reserve}}<span class="{{#if plein}}plein{{/if}}"></span>{{/each}}</span>
     <span class="pord-reserve-n">{{actor.system.moxie.value}}/{{actor.system.moxie.max}}</span>
   </div>
-  <div class="pord-actions">
-    <span class="pord-astuce"><i class="fa-solid fa-hand-pointer"></i> {{localize "PORD.Carte.Astuce" champ=L.champs.moxie}}</span>
-    <button type="button" data-pord-action="depenser" data-pord-qui="proprio" title="{{localize 'PORD.Carte.DepenserAide' champ=L.champs.moxie}}"><i class="fa-solid fa-circle-minus"></i> {{L.champs.moxie}} <small>−1</small></button>
-    <button type="button" class="mj" data-pord-action="gagner" data-pord-qui="mj" title="{{localize 'PORD.Carte.GagnerAide' champ=L.champs.moxie}}"><i class="fa-solid fa-circle-plus"></i> <small>+1</small></button>
-    <button type="button" class="mj" data-pord-action="etoile" data-pord-qui="mj" title="{{localize 'PORD.Carte.EtoileAide'}}"><i class="fa-solid fa-star"></i> <small>+1</small></button>
-    <button type="button" class="mj" data-pord-action="xp" data-pord-qui="mj" title="{{localize 'PORD.Carte.XPAide'}}"><i class="fa-solid fa-coins"></i> {{L.champs.xp}}</button>
-  </div>
+  <div class="pord-jet-astuce"><i class="fa-solid fa-hand-pointer"></i> {{localize "PORD.Carte.Astuce" champ=L.champs.moxie}}</div>
 </div>
