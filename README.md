@@ -10,6 +10,10 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.1
+
+- Un ancien thème d'interface sombre laissé actif par un autre module (classe dv-theme) est écarté quand le thème du système est allumé.
+
 ## Version 0.7.0 (interface claire)
 
 - Avec la palette claire, toute l'interface passe en gris-bleu clair et froid (barre latérale, joueurs, barre de macros, fenêtres à bandeau rouge). Le tchat reste sombre, cartes du système comprises.

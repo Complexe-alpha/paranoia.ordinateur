@@ -28,7 +28,25 @@ export function paletteEffective() {
   return schema === "light" ? "clair" : "sombre";
 }
 
+/** Un ancien thème d'interface (classe dv-theme, bandeau #dv-bandeau, d'un module privé) peut être resté actif :
+ *  quand notre thème est allumé, on l'écarte pour qu'il ne repeigne pas l'interface en sombre. */
+function ecarterAncienTheme() {
+  if (lire("theme") === false) return;
+  const b = document.body;
+  if (b.classList.contains("dv-theme")) b.classList.remove("dv-theme");
+  if (b.classList.contains("dv-masquer")) b.classList.remove("dv-masquer");
+  document.getElementById("dv-bandeau")?.remove();
+}
+let surveillance = null;
+function surveillerAncienTheme() {
+  if (surveillance || typeof MutationObserver === "undefined") return;
+  surveillance = new MutationObserver(() => ecarterAncienTheme());
+  surveillance.observe(document.body, { attributes: true, attributeFilter: ["class"], childList: true });
+}
+
 export function appliquerTheme() {
+  ecarterAncienTheme();
+  surveillerAncienTheme();
   document.body.classList.toggle("pord-theme", lire("theme") !== false);
   document.body.classList.toggle("pord-clair", paletteEffective() === "clair");
   majBandeau();
