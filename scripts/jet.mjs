@@ -164,9 +164,10 @@ export async function lancerJet(actor, params) {
   };
   if (res.attention) { const son = sonPour("vu"); if (son) data.sound = son; }
   if (params.discret) {
-    data.whisper = game.users.filter(u => u.isGM || u.id === game.user.id).map(u => u.id);
-  } else {
-    try { ChatMessage.applyRollMode?.(data, game.settings.get("core", "rollMode")); } catch { /* v14 : mode par défaut */ }
+    // Jet demandé par le MJ en secret : le joueur (propriétaire du Clarificateur) le voit aussi
+    data.whisper = game.users.filter(u => u.isGM || u.id === game.user.id || (params.demande && actor.testUserPermission(u, "OWNER"))).map(u => u.id);
   }
+  // Sinon le jet est PUBLIC, quel que soit le mode de jet de Foundry : à la table, tous voient les dés
+  // et chacun peut dépenser de l'Aplomb pour en retourner un. Le secret est un choix explicite (discret).
   return ChatMessage.create(data);
 }

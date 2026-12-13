@@ -1,6 +1,8 @@
 // 🎲 Demander un jet : le MJ choisit un Clarificateur, une compétence (grille présentée comme sur la fiche)
 // et une difficulté ; le joueur reçoit dans le tchat une carte avec un bouton « Lancer les dés ».
-// Difficulté secrète : la carte du jet n'affiche pas de verdict, le MJ le reçoit en privé.
+// Le jet est public par défaut (chacun peut y dépenser de l'Aplomb) ; « secret » = le joueur et le MJ seulement.
+// Difficulté secrète : la carte du jet
+// n'affiche pas de verdict, le MJ le reçoit en privé.
 import { ID, loc, fmt, esc } from "./commun.mjs";
 import { libelles, STRUCTURE } from "./libelles.mjs";
 import { paramsJet, lancerJet } from "./jet.mjs";
@@ -50,9 +52,11 @@ export async function demanderJet() {
     <input type="hidden" name="attribut" value="${choix.attribut}"><input type="hidden" name="competence" value="">
     <div class="pord-demande-resume" data-demande="resume"></div>
     ${choixDifficulte()}
+    <div class="pord-bloc"><span>${loc("PORD.Demande.QuiVoit")}</span><div class="pord-outil-ligne">
+      <label class="pord-outil-radio"><input type="radio" name="visibilite" value="public" checked> ${loc("PORD.Demande.Public")}</label>
+      <label class="pord-outil-radio"><input type="radio" name="visibilite" value="secret"> ${loc("PORD.Demande.Secret")}</label></div></div>
     <div class="pord-outil-ligne">
       <label class="pord-outil-radio"><input type="checkbox" name="annoncee"> ${loc("PORD.Demande.Annoncer")}</label>
-      <label class="pord-outil-radio"><input type="checkbox" name="discret"> ${loc("PORD.Jet.Discret")}</label>
       <label class="pord-outil-effet"><span>${loc("PORD.Jet.Modificateur")}</span><input type="number" name="modificateur" value="0" min="-10" max="10" step="1"></label>
     </div>`;
   const res = await fenetre({
@@ -92,7 +96,7 @@ export async function demanderJet() {
   const demande = {
     attribut: res.attribut || "brains", competence: res.competence || "",
     difficulte: Number(res.difficulte) || 0, annoncee: !!res.annoncee,
-    modificateur: Number(res.modificateur) || 0, discret: !!res.discret,
+    modificateur: Number(res.modificateur) || 0, discret: res.visibilite === "secret",
   };
   if (res._action === "moi") return lancerAvecDemande(actor, demande, null);
   return envoyerDemande(actor, demande);

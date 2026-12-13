@@ -410,5 +410,8 @@
   "PORD.Demande.Fait": "Jet lancé",
   "PORD.Demande.DejaFait": "Ce jet a déjà été lancé.",
   "PORD.Demande.Verdict": "Verdict secret",
-  "PORD.Demande.VerdictTexte": "{nom} · {titre} : <b>{verdict}</b> (difficulté {d}, bilan {bilan}, avant tout dé retourné)"
+  "PORD.Demande.VerdictTexte": "{nom} · {titre} : <b>{verdict}</b> (difficulté {d}, bilan {bilan}, avant tout dé retourné)",
+  "PORD.Demande.QuiVoit": "Qui voit le résultat ?",
+  "PORD.Demande.Public": "Toute la table (chacun peut dépenser de la Réserve)",
+  "PORD.Demande.Secret": "Secret : le joueur et le MJ seulement"
 }

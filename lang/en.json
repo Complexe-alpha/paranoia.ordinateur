@@ -410,5 +410,8 @@
   "PORD.Demande.Fait": "Roll made",
   "PORD.Demande.DejaFait": "This roll has already been made.",
   "PORD.Demande.Verdict": "Secret verdict",
-  "PORD.Demande.VerdictTexte": "{nom} · {titre}: <b>{verdict}</b> (difficulty {d}, result {bilan}, before any die was flipped)"
+  "PORD.Demande.VerdictTexte": "{nom} · {titre}: <b>{verdict}</b> (difficulty {d}, result {bilan}, before any die was flipped)",
+  "PORD.Demande.QuiVoit": "Who sees the result?",
+  "PORD.Demande.Public": "The whole table (anyone can spend Reserve)",
+  "PORD.Demande.Secret": "Secret: the player and the GM only"
 }

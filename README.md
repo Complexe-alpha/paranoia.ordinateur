@@ -17,7 +17,9 @@ Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, 
 ## Version 0.11.0
 
 - **🎲 Jet du personnage**, côté MJ : fenêtre **Demander un jet** (grille des attributs et compétences comme sur la fiche, difficulté, modificateur). Le joueur reçoit dans son tchat une carte privée avec un bouton **Lancer les dés** ; difficulté facultativement cachée, avec verdict secret envoyé au MJ ; la demande est marquée « Jet lancé » après le jet. Bouton **Lancer moi-même** pour le MJ. Côté joueur, la macro ouvre toujours sa fenêtre de jet.
+- Résultat du jet demandé : **toute la table** (par défaut, chacun peut y dépenser de la Réserve) ou **secret** (joueur et MJ seulement).
 - `game.system.api.outils.demanderJet()` pour vos propres macros.
+- Les jets de compétence sont toujours **publics** (sauf case « Jet discret » de la fenêtre du joueur), quel que soit le mode de jet de Foundry : chacun peut y dépenser de la Réserve.
 
 ## Version 0.10.4
 

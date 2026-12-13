@@ -280,10 +280,10 @@ Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel
 
 1. Choisissez le **Clarificateur** (le jeton sélectionné est proposé d'abord).
 2. Cliquez sur une **compétence** dans la grille, présentée comme l'onglet Compétences de la fiche (le NODE de chaque compétence est affiché). Comme sur la fiche : un clic sur un **Attribut** l'arme, la compétence cliquée ensuite l'utilise ; un re-clic sur l'Attribut = jet sur l'Attribut seul.
-3. Réglez la **Difficulté** (*?* si aucune), le **Modificateur**, et cochez si besoin **Montrer la difficulté au joueur** et **Jet discret**.
+3. Réglez la **Difficulté** (*?* si aucune), le **Modificateur**, et choisissez **Qui voit le résultat** : *toute la table* (par défaut) ou *secret* (le joueur et le MJ seulement), et cochez si besoin **Montrer la difficulté au joueur**.
 4. **Demander au joueur** : une carte privée (au joueur et au MJ) apparaît dans son tchat, avec le bouton **Lancer les dés**. Le joueur n'a rien d'autre à faire : un clic, les dés partent, la carte de résultat s'affiche et la demande est marquée « Jet lancé ». **Lancer moi-même** lance le jet tout de suite à sa place.
 
-**Difficulté non montrée :** la carte du joueur n'annonce aucun résultat ; le MJ reçoit en privé un **Verdict secret** (réussi ou échec, calculé avant tout dé retourné par la Réserve).
+**Résultat public (par défaut) :** la carte du jet est vue de toute la table, et chaque joueur peut y retourner un dé contre 1 point de Réserve. En mode secret, seuls le joueur et le MJ la voient (donc eux seuls peuvent y dépenser de la Réserve). **Difficulté non montrée :** la carte n'annonce aucun verdict ; le MJ reçoit en privé un **Verdict secret** (réussi ou échec, calculé avant tout dé retourné par la Réserve).
 
 ### Le joueur lance un jet lui-même
 
