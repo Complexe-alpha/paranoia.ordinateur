@@ -8,6 +8,17 @@ import {
 } from "./outils-ui.mjs";
 
 const br = s => esc(s).replace(/\n/g, "<br>");
+const pareil = (a, b) => String(a ?? "").replace(/\s+/g, " ").trim() === String(b ?? "").replace(/\s+/g, " ").trim();
+
+/** Drapeaux de lecture d'un texte de la banque. Si sa ligne porte un enregistrement (« | son: … ») et que
+ *  le texte n'a pas été modifié, l'enregistrement est joué (son du message) au lieu de la voix du navigateur. */
+function lecture(choix, cat, idx, texteEnvoye, texteLu = texteEnvoye) {
+  const ligne = cat && idx !== "" && idx != null ? lireLigne(lignes(cat)[Number(idx)]) : null;
+  if (choix === "voix" && ligne?.son && pareil(ligne.texte, texteEnvoye)) {
+    return { sound: ligne.son, drapeaux: drapeauxVoix("silence", texteLu) };
+  }
+  return { sound: null, drapeaux: drapeauxVoix(choix, texteLu) };
+}
 const hasard = l => l[Math.floor(Math.random() * l.length)];
 const q = (el, nom) => el.querySelector(`[name="${nom}"]`);
 
@@ -51,12 +62,12 @@ export async function bulletin() {
       const recharger = brancherNavigation(el, {
         textes: () => {
           const g = q(el, "genre").value;
-          return (g ? [g] : Object.keys(GENRES)).flatMap(x => lignes(catGenre(x)).map((t, i) => [catGenre(x), i, apercu(t)]));
+          return (g ? [g] : Object.keys(GENRES)).flatMap(x => lignes(catGenre(x)).map((t, i) => [catGenre(x), i, apercu(lireLigne(t).texte)]));
         },
         afficher: (cat, i) => {
           const g = cat.split(".")[1];
           q(el, "titre").value = loc(`PORD.Bulletin.Genre.${g}`).toUpperCase();
-          q(el, "texte").value = lignes(cat)[i];
+          q(el, "texte").value = lireLigne(lignes(cat)[i]).texte;
           q(el, "cat").value = cat; q(el, "idx").value = i;
         },
         aModifier: () => q(el, "cat").value || catGenre(q(el, "genre").value || "decret"),
@@ -70,6 +81,7 @@ export async function bulletin() {
   if (!texte) return ui.notifications.warn(loc("PORD.Outils.TexteVide"));
   const genre = String(res.cat ?? "").split(".")[1];
   const moi = res.pour === "moi";
+  const lu = lecture(res.voix, res.cat, res.idx, texte);
   const heure = new Date().toLocaleTimeString(game.i18n.lang, { hour: "2-digit", minute: "2-digit" });
   const data = {
     speaker: ORDI(),
@@ -79,8 +91,9 @@ export async function bulletin() {
       sous: fmt("PORD.Bulletin.Sous", { cycle: 100 + Math.floor(Math.random() * 900), heure }) + (moi ? ` · ${loc("PORD.Outils.Apercu")}` : ""),
       corps: br(texte),
     }),
-    flags: { [ID]: { outil: "bulletin", ...drapeauxVoix(res.voix, texte) } },
+    flags: { [ID]: { outil: "bulletin", ...lu.drapeaux } },
   };
+  if (lu.sound) data.sound = lu.sound;
   if (moi) data.whisper = idsMJ();
   if (res.cat) await noterVu(res.cat, Number(res.idx), 12);
   return ChatMessage.create(data);
@@ -114,7 +127,7 @@ export async function corrections() {
       ${champ("xp", l.champs.xp)}${champ("reserve", l.champs.moxie)}${champ("etoiles", l.champs.flag)}</div>
       <label class="pord-outil-radio"><input type="checkbox" name="appliquer" checked> ${loc("PORD.Corrections.Appliquer")}</label></div>
     ${choixPour(POUR_PRIVE)}
-    ${choixVoix("silence")}`;
+    ${choixVoix("voix")}`;
   const res = await fenetre({
     titre: loc("PORD.Corrections.Nom"), icone: "fa-solid fa-medal", content, ok: "PORD.Corrections.Annoncer", largeur: 620,
     render: (event, dialog) => {
@@ -145,6 +158,7 @@ export async function corrections() {
   const effet = acteur ? { xp: Number(res.xp) || 0, reserve: Number(res.reserve) || 0, etoiles: Number(res.etoiles) || 0 } : {};
   const resume = texteEffet(effet, l.champs);
   const titre = loc(`PORD.Corrections.Titre.${mode}`);
+  const lu = lecture(res.voix, mode, res.idx, texte, acteur ? `${titre} : ${acteur.name}. ${texte}` : texte);
 
   const data = {
     speaker: ORDI(),
@@ -153,8 +167,9 @@ export async function corrections() {
       sous: (acteur?.name ?? loc("PORD.Corrections.Salle")) + (res.pour === "moi" ? ` · ${loc("PORD.Outils.Apercu")}` : ""),
       corps: br(texte) + (resume ? `<div class="pord-outil-effet-resume">${esc(resume)}</div>` : ""),
     }),
-    flags: { [ID]: { outil: "debriefing", ...drapeauxVoix(res.voix, acteur ? `${titre} : ${acteur.name}. ${texte}` : texte) } },
+    flags: { [ID]: { outil: "debriefing", ...lu.drapeaux } },
   };
+  if (lu.sound) data.sound = lu.sound;
   if (res.pour === "moi") data.whisper = idsMJ();
   else if (res.pour === "prive" && acteur) {
     const joueurs = proprietaires(acteur);
@@ -164,7 +179,8 @@ export async function corrections() {
   if (res.idx !== "") await noterVu(mode, Number(res.idx), 6);
   const msg = await ChatMessage.create(data);
   // Effet appliqué après la carte : l'annonce de la fiche (XP, étoiles…) suit dans le tchat
-  if (acteur && res.appliquer && res.pour !== "moi") await appliquerEffets(acteur, effet, `${titre} : ${texte}`);
+  // Si l'Ordinateur vient de parler, l'annonce de la fiche reste muette (pas deux voix l'une sur l'autre)
+  if (acteur && res.appliquer && res.pour !== "moi") await appliquerEffets(acteur, effet, `${titre} : ${texte}`, { muet: res.voix === "voix" });
   return msg;
 }
 

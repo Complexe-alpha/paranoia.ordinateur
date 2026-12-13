@@ -102,6 +102,8 @@ export function nettoyerBanque(b) {
     const propre = l.map(x => String(x ?? "").replace(/\s+/g, " ").trim()).filter(Boolean);
     if (propre.length) out[cat] = propre;
   }
+  // Version facultative (fichier perso) : une version plus récente remplace la banque du monde
+  if (Number(b?.version) > 0) out.version = Number(b.version);
   return out;
 }
 
@@ -129,9 +131,12 @@ function motsEffets(champs = {}) {
   };
 }
 
-/** Sépare le texte et l'effet d'une ligne (pur, testable). */
+/** Sépare le texte, l'effet et l'éventuel enregistrement d'une ligne (pur, testable). */
 export function lireLigne(ligne, champs) {
-  const [texte, effet = ""] = String(ligne ?? "").split("|");
+  const [texte, ...suite] = String(ligne ?? "").split("|");
+  // « son: dossier/fichier.mp3 » : enregistrement joué à la place de la voix du navigateur
+  const son = suite.map(x => /^\s*son\s*[:=]\s*(\S.*?)\s*$/i.exec(x)?.[1]).find(Boolean) ?? null;
+  const effet = suite.filter(x => !/^\s*son\s*[:=]/i.test(x)).join(",");
   const e = { xp: 0, reserve: 0, etoiles: 0 };
   const mots = Object.entries(motsEffets(champs)).map(([k, l]) => [k, l.filter(Boolean).map(sansAccent)]);
   for (const morceau of effet.split(",")) {
@@ -142,7 +147,7 @@ export function lireLigne(ligne, champs) {
     const cle = mots.find(([, l]) => l.some(x => x === mot || (x.length > 2 && mot.startsWith(x))))?.[0];
     if (cle && Number.isFinite(n)) e[cle] += n;
   }
-  return { texte: texte.trim(), effet: e };
+  return { texte: texte.trim(), effet: e, son };
 }
 
 /** « +25 XP, −1 Réserve » avec les noms des Libellés du jeu (pur, testable). */

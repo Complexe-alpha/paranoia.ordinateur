@@ -31,7 +31,8 @@ export function aAppliquer(perso, etat) {
   const out = {};
   if (perso?.libelles && !etat.libelles) out.libelles = nettoyer(perso.libelles);
   if (perso?.sons && !etat.sons) out.sons = nettoyerSons(perso.sons);
-  if (perso?.banque && !etat.banque) out.banque = nettoyerBanque(perso.banque);
+  // banque : comme la voix, réappliquée si le fichier perso porte une version plus récente
+  if (perso?.banque && (!etat.banque || (Number(perso.banque.version) || 0) > (Number(etat.versionBanque) || 0))) out.banque = nettoyerBanque(perso.banque);
   if (typeof perso?.videos?.dossier === "string" && perso.videos.dossier.trim() && !etat.videos) out.videos = { dossier: perso.videos.dossier.trim() };
   // voix : appliquée si le monde n'a rien, ou si le fichier perso porte une version plus récente
   if (perso?.voix && (!etat.voix || (Number(perso.voix.version) || 0) > (Number(etat.versionVoix) || 0))) out.voix = nettoyerVoix(perso.voix);
@@ -51,6 +52,7 @@ export async function appliquerReglagesPerso() {
     libelles: dejaRegle("libelles", game.settings.get(ID, "libelles")),
     sons: dejaRegle("sons", game.settings.get(ID, "sons")),
     banque: dejaRegle("banque", game.settings.get(ID, "banque")),
+    versionBanque: game.settings.get(ID, "banque")?.version ?? 0,
     videos: dejaRegle("videos", game.settings.get(ID, "videos")),
     voix: dejaRegle("voix", null),
     versionVoix: game.settings.get(ID, "voix")?.version ?? 0,

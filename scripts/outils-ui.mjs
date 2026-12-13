@@ -97,14 +97,14 @@ export async function fenetre({ titre, icone, content, ok, largeur = 460, render
 export const elementDe = dialog => dialog?.element ?? dialog;
 
 /** Applique des gains et pertes { xp, reserve, etoiles, sante } à un Clarificateur.
- *  La classe d'acteur borne les valeurs, vérifie les droits et publie l'annonce. */
-export async function appliquerEffets(acteur, d, raison = "") {
+ *  La classe d'acteur borne les valeurs, vérifie les droits et publie l'annonce (sans son si `muet`). */
+export async function appliquerEffets(acteur, d, raison = "", { muet = false } = {}) {
   const s = acteur.system, ch = {};
   if (d.xp) ch["system.xp"] = Math.max(0, s.xp + d.xp);
   if (d.reserve) ch["system.moxie.value"] = s.moxie.value + d.reserve;
   if (d.etoiles) ch["system.flag.value"] = s.flag.value + d.etoiles;
   if (d.sante) ch["system.health.value"] = s.health.value + d.sante;
   if (!Object.keys(ch).length) return false;
-  await acteur.update(ch, { pord: { raison } });
+  await acteur.update(ch, { pord: { raison, muet } });
   return true;
 }

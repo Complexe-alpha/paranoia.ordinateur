@@ -226,9 +226,10 @@ Le crayon à côté de chaque liste ouvre la fenêtre **Modifier la liste** :
 - **un texte par ligne** ; les lignes vides sont ignorées ;
 - corrections et félicitations : l'effet se met après une barre verticale, par exemple `Amende pour bavardage. | -10 xp, +1 étoile` (mots reconnus : *xp*, *réserve*, *étoile*, et les noms de vos Libellés du jeu) ;
 - notes : `{X}` et `{Y}` comme ci-dessus ;
+- bulletins, corrections, félicitations : un **enregistrement** à vous peut remplacer la voix du navigateur, après une autre barre : `Amende pour bavardage. | -10 xp | son: mes-sons/amende.mp3` (chemin dans Data). Il est joué quand la voix est sur « L'Ordinateur le lit à voix haute » et que le texte n'a pas été modifié ; l'annonce de la fiche reste alors muette, pour ne pas entendre deux voix ;
 - **Enregistrer** : votre liste remplace celle du système, dans ce monde seulement ; **Textes d'origine** remet celle du système.
 
-Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel `Data/paranoia-ordinateur-perso/reglages.json` sous la clé `"banque"` (voir le README) : elles sont reprises à l'ouverture de tout monde qui n'a pas encore ses propres listes.
+Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel `Data/paranoia-ordinateur-perso/reglages.json` sous la clé `"banque"` (voir le README) : elles sont reprises à l'ouverture de tout monde qui n'a pas encore ses propres listes. Avec `"version": 2` (puis 3…) dans `"banque"`, une nouvelle version du fichier remplace aussi les listes déjà enregistrées.
 
 ## 📺 Messages vidéo de l'Ordinateur
 

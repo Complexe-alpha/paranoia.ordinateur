@@ -384,7 +384,7 @@ body.pord-clair #pord-bandeau {
 /* Blocs de texte */
 .pord .pord-bloc { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
 .pord .pord-bloc > span { font-family: var(--ca-titre); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ca-orange); }
-.pord .pord-bloc input { height: 28px; }
+.pord .pord-bloc input:not([type="checkbox"], [type="radio"]) { height: 28px; }
 .pord-plombs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pord-grille-secrets { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 
@@ -676,7 +676,10 @@ body.pord-clair #pord-bandeau {
 .pord-outil .pord-outil-cible img { width: 24px; height: 24px; object-fit: cover; border: 1px solid var(--ca-line); }
 .pord-outil .pord-outil-cible small { opacity: .75; }
 .pord-outil .pord-outil-pastille { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ca-line); flex: none; }
-.pord-outil .pord-outil-radio { display: flex; align-items: center; gap: 6px; margin: 2px 0; color: var(--ca-ink); }
+/* Choix d'un outil : toute l'étiquette est cliquable, le choix coché est surligné */
+.pord-outil .pord-outil-radio { display: flex; align-items: center; gap: 6px; margin: 2px 0; padding: 4px 8px; color: var(--ca-ink); border: 1px solid transparent; cursor: pointer; user-select: none; }
+.pord-outil .pord-outil-radio:hover { border-color: var(--ca-line); }
+.pord-outil .pord-outil-radio:has(input:checked) { background: var(--ca-case); border-color: #c8141c; }
 .pord-outil .pord-outil-champ .pord-raccourcis { display: flex; gap: 3px; flex-wrap: wrap; }
 .pord-outil .pord-outil-champ small { color: var(--ca-muted); }
 .pord-outil-texte { padding: 6px 8px; font-size: 14px; line-height: 1.35; color: var(--ca-ink); }
@@ -845,7 +848,7 @@ body.pord-clair #sidebar .chat-sidebar .pord-carte {
 .pord-effet.video { background: rgba(0, 0, 0, .9); display: flex; align-items: center; justify-content: center; }
 .pord-effet video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border: 0; pointer-events: none; }
 
-/* 0.7.7 : cases à cocher et boutons radio dessinés par nous : fond BLANC quand ce n'est pas coché,
+/* 0.7.7 : cases à cocher et boutons radio dessinés par nous, tous CARRÉS (0.10.2) : fond BLANC quand ce n'est pas coché,
    rouge avec une coche blanche quand c'est coché. Même rendu en palette claire ou sombre.
    :where() garde une spécificité faible ; aucune propriété display (les cases masquées restent masquées). */
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]) {
@@ -856,16 +859,12 @@ body.pord-clair #sidebar .chat-sidebar .pord-carte {
   box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
   cursor: pointer; vertical-align: middle; font-size: 0; color: transparent;
 }
-:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="radio"] { border-radius: 50%; }
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"])::before,
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"])::after { content: none; }
-:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="checkbox"]:checked { background: #c8141c; border-color: #8f0e15; }
-:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="checkbox"]:checked::after {
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):checked { background: #c8141c; border-color: #8f0e15; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):checked::after {
   content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 10px;
   border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); background: none;
-}
-:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="radio"]:checked {
-  background: #fff; border-color: #c8141c; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px #c8141c;
 }
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) { border-color: #c8141c; }
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid #f2b01e; outline-offset: 1px; }

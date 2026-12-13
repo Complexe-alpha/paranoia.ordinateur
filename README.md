@@ -14,6 +14,12 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.10.2
+
+- Boutons de choix **carrés** (comme les cases à cocher), plus faciles à viser : toute l'étiquette est cliquable et le choix coché est surligné.
+- Bulletin, Corrections / Félicitations : une ligne de la banque peut porter son enregistrement (`| son: dossier/fichier.mp3`), joué à la place de la voix du navigateur si le texte n'est pas modifié. Corrections / Félicitations lit le texte à voix haute par défaut, et l'annonce de la fiche qui suit reste muette quand l'Ordinateur vient de parler.
+- `"banque"` du fichier perso : `"version"` pour remplacer les listes déjà enregistrées.
+
 ## Version 0.10.1
 
 - 💥 Désintégration plus marquée : rayon laser vertical sur toute la hauteur qui balaie l'écran, la page rougit derrière lui, deux éclairs, nom en grand et titre qui clignote.

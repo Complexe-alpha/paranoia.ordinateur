@@ -77,10 +77,11 @@ function ligne(e, actor, L) {
 }
 
 /** Publie la carte d'annonce de l'Ordinateur pour une liste d'événements. */
-export async function annoncer(actor, evs, raison = "") {
+export async function annoncer(actor, evs, raison = "", { muet = false } = {}) {
   const mode = (() => { try { return game.settings.get(ID, "annonces"); } catch { return "tous"; } })();
   if (!evs?.length) return null;
-  const son = sonPour(evenementSonore(evs));
+  // muet : la carte sans son (un outil vient déjà de faire parler l'Ordinateur)
+  const son = muet ? null : sonPour(evenementSonore(evs));
   if (mode === "aucune") { jouer(son, { tous: true }); return null; }
   const L = game.system.api.libelles();
   // Un changement de clone englobe la remise à zéro de la Réserve
