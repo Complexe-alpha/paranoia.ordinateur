@@ -821,3 +821,29 @@ body.pord-clair #sidebar .chat-sidebar .pord-carte {
 }
 .pord-effet::backdrop { background: transparent; }
 .pord-effet img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; pointer-events: none; max-width: none; }
+
+/* 0.7.7 : cases à cocher et boutons radio dessinés par nous : fond BLANC quand ce n'est pas coché,
+   rouge avec une coche blanche quand c'est coché. Même rendu en palette claire ou sombre.
+   :where() garde une spécificité faible ; aucune propriété display (les cases masquées restent masquées). */
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]) {
+  appearance: none; -webkit-appearance: none;
+  position: relative; flex: none; box-sizing: border-box;
+  width: 18px; height: 18px; min-width: 18px; margin: 0 4px 0 0; padding: 0;
+  background: #fff; border: 2px solid #6b7a88; border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
+  cursor: pointer; vertical-align: middle; font-size: 0; color: transparent;
+}
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="radio"] { border-radius: 50%; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"])::before,
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"])::after { content: none; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="checkbox"]:checked { background: #c8141c; border-color: #8f0e15; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 10px;
+  border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); background: none;
+}
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) input[type="radio"]:checked {
+  background: #fff; border-color: #c8141c; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px #c8141c;
+}
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) { border-color: #c8141c; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid #f2b01e; outline-offset: 1px; }
+:where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):disabled { opacity: .5; cursor: default; }

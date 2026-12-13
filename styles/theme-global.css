@@ -596,9 +596,6 @@ body.pord-theme .application:not(.sheet) string-tags {
 }
 body.pord-theme .application:not(.sheet) input::placeholder,
 body.pord-theme #sidebar input::placeholder { color: var(--ca-faint); }
-body.pord-theme .application:not(.sheet) input[type="checkbox"] { accent-color: var(--ca-red); }
-body.pord-theme .application:not(.sheet) input[type="checkbox"]::before { color: var(--ca-ink); }
-body.pord-theme .application:not(.sheet) input[type="checkbox"]:checked::after { color: var(--ca-amber); }
 
 /* Barre latérale : texte de chaque onglet */
 body.pord-theme #sidebar,
