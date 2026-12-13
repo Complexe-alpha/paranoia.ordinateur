@@ -14,9 +14,13 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.10.1
+
+- 💥 Désintégration plus marquée : rayon laser vertical sur toute la hauteur qui balaie l'écran, la page rougit derrière lui, deux éclairs, nom en grand et titre qui clignote.
+
 ## Version 0.10.0 (désintégration, vidéos)
 
-- **💥 Désintégration** : animation plein écran originale (éclair, rayon, « CITOYEN DÉSINTÉGRÉ » et le nom du Clarificateur) chez les destinataires pendant 4 secondes, bruit de laser original (`sounds/zap.ogg`), carte dans le tchat, puis fenêtre du clone suivant (facultative).
+- **💥 Désintégration** : animation plein écran originale (rayon, éclairs, nom du Clarificateur et « CITOYEN DÉSINTÉGRÉ ») chez les destinataires pendant 4 secondes, bruit de laser original (`sounds/zap.ogg`), carte dans le tchat, puis fenêtre du clone suivant (facultative).
 - **📺 Messages vidéo de l'Ordinateur** : vos vidéos .mp4 / .webm en plein écran chez les joueurs, avec leur son ; elles se ferment toutes seules à la fin (ou d'un clic, Échap, au plus tard 2 minutes). Dossier choisi une fois par monde (ou `"videos": { "dossier": "…" }` dans `reglages.json`), vignette = image de même nom. Aucune vidéo fournie.
 - Les effets plein écran (`api.montrerEffet`, drapeau `effet`) acceptent maintenant une vidéo en plus d'une image.
 

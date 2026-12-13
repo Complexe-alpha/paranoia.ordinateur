@@ -15,30 +15,49 @@ const FP = () => foundry.applications.apps.FilePicker.implementation;
    💥 Désintégration
    ----------------------------------------------------------------------- */
 
-/** Animation SVG (dessin original) : éclair, faisceau qui balaie l'écran, poussière, nom du citoyen. Pur, testable. */
+/** Animation SVG (dessin original) : la page rougit derrière un rayon laser vertical qui balaie tout l'écran,
+ *  deux éclairs, puis le nom du citoyen et le titre qui clignote. Animée en CSS (fonctionne dans une <img>). Pur, testable. */
 export function svgDesintegration(nom, titre) {
   // Échappement XML propre au SVG (il doit rester valide hors de Foundry, dans une URL data:)
   const t = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  const grains = Array.from({ length: 36 }, (_, i) => {
-    const x = 520 + ((i * 97) % 560), y = 260 + ((i * 53) % 380), dx = ((i * 37) % 200) - 100, r = 3 + (i % 4);
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 3 ? "#ff3b2f" : "#ffd84a"}" opacity="0">
-      <animate attributeName="opacity" values="0;1;0" keyTimes="0;.3;1" begin="${(1.1 + (i % 9) * 0.05).toFixed(2)}s" dur="1.4s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="${dx} ${-120 - (i % 5) * 30}" begin="1.1s" dur="1.6s" fill="freeze"/></circle>`;
-  }).join("");
+  const ligne1 = String(nom ?? "").toUpperCase();
+  // Taille du nom selon sa longueur ; au-delà de la largeur de l'écran, on comprime
+  const taille = Math.round(Math.max(56, Math.min(140, 1450 / (Math.max(1, ligne1.length) * 0.55))));
+  const serrer = ligne1.length * taille * 0.62 > 1480 ? ' textLength="1480" lengthAdjust="spacingAndGlyphs"' : "";
+  const T = DUREE_DESINTEGRATION / 1000;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-<rect width="1600" height="900" fill="#000" opacity="0"><animate attributeName="opacity" values="0;.55;.55;0" keyTimes="0;.1;.85;1" dur="4.2s" fill="freeze"/></rect>
-<rect width="1600" height="900" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;.9;0" keyTimes="0;.15;1" begin=".05s" dur=".45s" fill="freeze"/></rect>
-<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.8;1" begin=".1s" dur="1.5s" fill="freeze"/>
-  <rect x="-200" y="405" width="420" height="90" fill="#ff1a1a" opacity=".85"><animate attributeName="x" from="-420" to="1600" begin=".1s" dur="1.3s" fill="freeze"/></rect>
-  <rect x="-200" y="438" width="420" height="24" fill="#fff"><animate attributeName="x" from="-420" to="1600" begin=".1s" dur="1.3s" fill="freeze"/></rect></g>
-<g fill="#ffd84a" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;.2;1" begin=".9s" dur="1s" fill="freeze"/>
-  <polygon points="800,330 830,420 920,450 830,480 800,570 770,480 680,450 770,420"/></g>
-${grains}
-<g opacity="0" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle">
-  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" begin="1.4s" dur="2.8s" fill="freeze"/>
-  <rect x="300" y="380" width="1000" height="150" fill="#8f0e15" stroke="#fff" stroke-width="6"/>
-  <text x="800" y="445" font-size="44" fill="#fff">${t(titre)}</text>
-  <text x="800" y="505" font-size="52" fill="#ffd84a">${t(nom)}</text></g></svg>`;
+<defs>
+<filter id="h" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="22"/></filter>
+<pattern id="l" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="3" fill="#000" opacity=".35"/></pattern>
+</defs>
+<style>
+*{animation-duration:${T}s;animation-fill-mode:both;animation-timing-function:linear}
+.tout{animation-name:tout}@keyframes tout{0%,82%{opacity:1}100%{opacity:0}}
+.f1{animation-name:f1}@keyframes f1{0%{opacity:0}2%{opacity:.95}9%,100%{opacity:0}}
+.f2{animation-name:f2}@keyframes f2{0%,29%{opacity:0}31%{opacity:.85}38%,100%{opacity:0}}
+.ray{animation-name:ray;animation-timing-function:cubic-bezier(.55,0,.45,1)}@keyframes ray{0%,6%{transform:translateX(-250px)}30%,100%{transform:translateX(1850px)}}
+.tr{transform-origin:0 0;animation-name:tr;animation-timing-function:cubic-bezier(.55,0,.45,1)}@keyframes tr{0%,6%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.tx{transform-box:fill-box;transform-origin:center;animation-name:tx}
+@keyframes tx{0%,30%{opacity:0;transform:scale(1.7)}34%{opacity:1;transform:scale(1)}36%{transform:translate(-14px,4px)}38%{transform:translate(10px,-3px)}40%{transform:translate(-5px,0)}42%,100%{opacity:1;transform:none}}
+.cl{animation-name:cl;animation-timing-function:steps(1)}@keyframes cl{0%,45%{opacity:1}48%{opacity:.25}51%,60%{opacity:1}62%{opacity:.4}64%,100%{opacity:1}}
+</style>
+<g class="tout">
+<g class="tr"><rect width="1600" height="900" fill="#b00000" opacity=".42"/><rect width="1600" height="900" fill="url(#l)"/></g>
+<g class="ray">
+<rect x="-90" y="-40" width="180" height="980" fill="#ff0000" filter="url(#h)"/>
+<rect x="-34" y="-40" width="68" height="980" fill="#ff2a2a"/>
+<rect x="-11" y="-40" width="22" height="980" fill="#fff"/>
+<rect x="-400" y="430" width="400" height="6" fill="#ff5050" opacity=".8"/><rect x="-260" y="210" width="260" height="3" fill="#fff" opacity=".7"/><rect x="-320" y="690" width="320" height="4" fill="#ff8080" opacity=".7"/>
+</g>
+<rect class="f1" width="1600" height="900" fill="#fff"/>
+<rect class="f2" width="1600" height="900" fill="#ff1010"/>
+<g class="tx">
+<rect x="-60" y="290" width="1720" height="330" fill="#000" opacity=".78"/>
+<rect x="-60" y="290" width="1720" height="8" fill="#ffd400"/><rect x="-60" y="612" width="1720" height="8" fill="#ffd400"/>
+<text x="800" y="${420 + Math.round(taille / 3)}" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="${taille}" fill="#ffe600" stroke="#000" stroke-width="4" letter-spacing="4"${serrer}>${t(ligne1)}</text>
+<text class="cl" x="800" y="585" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="120" fill="#ff2020" stroke="#fff" stroke-width="3" letter-spacing="10" textLength="1400" lengthAdjust="spacingAndGlyphs">${t(titre)}</text>
+</g>
+</g></svg>`;
 }
 
 const srcSvg = svg => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;

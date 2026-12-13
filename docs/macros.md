@@ -143,7 +143,7 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 
 ## 💥 Désintégration
 
-**À quoi elle sert :** marquer le coup quand l'Ordinateur élimine un Clarificateur : une animation plein écran (éclair, rayon, étoile, « CITOYEN DÉSINTÉGRÉ » et le nom du Clarificateur) s'affiche chez les destinataires pendant quatre secondes, avec un bruit de laser, et une carte reste dans le tchat.
+**À quoi elle sert :** marquer le coup quand l'Ordinateur élimine un Clarificateur : une animation plein écran (un rayon laser rouge balaie tout l'écran, qui rougit derrière lui, puis le nom du Clarificateur et « CITOYEN DÉSINTÉGRÉ » clignotent) s'affiche chez les destinataires pendant quatre secondes, avec un bruit de laser, et une carte reste dans le tchat.
 
 **Pour qui :** MJ seul.
 
