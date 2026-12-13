@@ -83,7 +83,7 @@
     }
   ],
   "url": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur",
-  "manifest": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/latest/download/system.json",
-  "download": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/download/v0.6.0/paranoia-ordinateur.zip",
+  "manifest": "https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/system.json",
+  "download": "https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/dist/paranoia-ordinateur.zip",
   "bugs": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/issues"
 }

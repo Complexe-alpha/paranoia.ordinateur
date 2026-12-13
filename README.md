@@ -6,7 +6,7 @@
 
 Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer un système > champ « URL du manifeste » :
 
-`https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/latest/download/system.json`
+`https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/system.json`
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
