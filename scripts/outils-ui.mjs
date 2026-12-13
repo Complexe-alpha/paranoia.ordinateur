@@ -64,12 +64,19 @@ export function choixVoix(defaut = "voix") {
     <select name="voix">${o("voix")}${o("carillon")}${o("silence")}</select></label>`;
 }
 
+/** Choix « Pour qui » : toute la table / moi seul (aperçu), ou avec « en privé » (POUR_PRIVE). */
+export const POUR_SIMPLE = [["tous", "PORD.Outils.PourTous"], ["moi", "PORD.Outils.PourMoiApercu"]];
+export const POUR_PRIVE = [["tous", "PORD.Outils.PourTous"], ["prive", "PORD.Corrections.PourPrive"], ["moi", "PORD.Outils.PourMoiApercu"]];
+export const choixPour = (options = POUR_SIMPLE, defaut = "tous") => `<div class="pord-bloc"><span>${loc("PORD.Outils.Pour")}</span>
+  <div class="pord-outil-ligne">${options.map(([v, cle]) => `<label class="pord-outil-radio"><input type="radio" name="pour" value="${v}" ${v === defaut ? "checked" : ""}> ${loc(cle)}</label>`).join("")}</div></div>`;
+
 /** Drapeaux d'un message pour la voix (lue chez chaque destinataire par voix.mjs). */
 export const drapeauxVoix = (choix, texte) => ({ texte: String(texte ?? "").trim(), voix: choix === "voix", carillon: choix !== "silence" });
 
 /** Fenêtre standard d'outil : renvoie les valeurs du formulaire, ou null si annulée.
- *  `boutons` : boutons supplémentaires { action, label, icon } ; leur action est rendue dans `_action`. */
-export async function fenetre({ titre, icone, content, ok, largeur = 460, render, boutons = [] }) {
+ *  `boutons` : boutons supplémentaires { action, label, icon } ; leur action est rendue dans `_action`.
+ *  `annuler: false` retire le bouton Annuler (fenêtre qui agit à chaque clic, avec un seul bouton Fermer). */
+export async function fenetre({ titre, icone, content, ok, largeur = 460, render, boutons = [], annuler = true }) {
   const lire = action => (e, b) => ({ ...lireFormulaire(b.form), _action: action });
   return DialogV2.wait({
     window: { title: titre, icon: icone },
@@ -81,7 +88,7 @@ export async function fenetre({ titre, icone, content, ok, largeur = 460, render
     buttons: [
       { action: "ok", label: ok, icon: "fa-solid fa-check", default: true, callback: lire("ok") },
       ...boutons.map(b => ({ ...b, callback: lire(b.action) })),
-      { action: "annuler", label: "PORD.Annuler", icon: "fa-solid fa-xmark" },
+      ...(annuler ? [{ action: "annuler", label: "PORD.Annuler", icon: "fa-solid fa-xmark" }] : []),
     ],
   }).then(r => (r && typeof r === "object" ? r : null));
 }

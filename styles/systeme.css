@@ -687,6 +687,12 @@ body.pord-clair #pord-bandeau {
 .pord-outil-sous { padding: 2px 8px 0; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ca-muted); }
 .pord-outil-effet-resume { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--ca-line); font-weight: bold; }
 .pord-outil-debriefing.correction { border-left-color: var(--ca-red); }
+/* 0.10.0 : désintégration, vignettes des vidéos */
+.pord-outil-desintegration .pord-outil-texte b { font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.pord-outil .pord-outil-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin: 4px 0; max-height: 360px; overflow-y: auto; }
+.pord-outil .pord-outil-vignette { display: flex; flex-direction: column; gap: 3px; height: auto; padding: 4px; width: auto; line-height: 1.2; }
+.pord-outil .pord-outil-vignette img, .pord-outil .pord-outil-vignette video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--ca-line); background: #000; pointer-events: none; }
+.pord-outil .pord-outil-vignette span { font-size: 12px; white-space: normal; }
 /* Fenêtres : navigation ◀ menu ▶, effets sur une ligne, éditeur de liste */
 .pord-outil .pord-outil-nav { display: flex; gap: 4px; align-items: center; }
 .pord-outil .pord-outil-nav select, .pord-outil .pord-outil-nav input[type="text"] { flex: 1 1 auto; min-width: 0; }
@@ -835,6 +841,9 @@ body.pord-clair #sidebar .chat-sidebar .pord-carte {
 }
 .pord-effet::backdrop { background: transparent; }
 .pord-effet img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; pointer-events: none; max-width: none; }
+/* 0.10.0 : vidéo plein écran (fond noir, image entière) */
+.pord-effet.video { background: rgba(0, 0, 0, .9); display: flex; align-items: center; justify-content: center; }
+.pord-effet video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border: 0; pointer-events: none; }
 
 /* 0.7.7 : cases à cocher et boutons radio dessinés par nous : fond BLANC quand ce n'est pas coché,
    rouge avec une coche blanche quand c'est coché. Même rendu en palette claire ou sombre.

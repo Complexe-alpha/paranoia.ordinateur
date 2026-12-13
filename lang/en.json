@@ -377,5 +377,22 @@
   "PORD.Outils.PourMoiApercu": "Only me (preview before playing it)",
   "PORD.Outils.SansJoueur": "no player",
   "PORD.Outils.TexteVide": "Empty text: nothing is sent.",
-  "PORD.Perso.Banque": "text bank"
+  "PORD.Perso.Banque": "text bank",
+  "PORD.Desintegration.Nom": "Disintegration",
+  "PORD.Desintegration.Titre": "CITIZEN DISINTEGRATED",
+  "PORD.Desintegration.Feu": "Disintegrate",
+  "PORD.Desintegration.MotifAide": "Blatant treason, excess curiosity…",
+  "PORD.Desintegration.Bruit": "Laser sound for the recipients",
+  "PORD.Desintegration.Clone": "Then open the next clone window",
+  "PORD.Videos.Nom": "Computer video messages",
+  "PORD.Videos.Dossier": "Video folder",
+  "PORD.Videos.Choisir": "Choose…",
+  "PORD.Videos.ChoisirDossier": "Choose the folder (in Data) holding your .mp4 or .webm videos.",
+  "PORD.Videos.Aucune": "No .mp4, .webm, .m4v or .ogv video in this folder.",
+  "PORD.Videos.DossierIntrouvable": "Video folder not found: {dossier}",
+  "PORD.Videos.Legende": "Chat card text (optional)",
+  "PORD.Videos.LegendeAide": "What the video says, for those without sound",
+  "PORD.Videos.Aide": "Click a thumbnail to play the video full screen for the recipients, with its own sound. It closes by itself at the end (or with a click, or Escape). The window stays open for the next one. Thumbnail: an image with the same name as the video (smile.webp for smile.mp4).",
+  "PORD.Videos.Fermer": "Close",
+  "PORD.Perso.Videos": "video folder"
 }

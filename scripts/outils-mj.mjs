@@ -6,9 +6,10 @@ import { ouvrirConsole } from "./sons.mjs";
 import { dialogueClone } from "./dialogues.mjs";
 import {
   L, ORDI, idsMJ, clarificateurs, proprietaires, selection, mjSeul, casesClarificateurs, ciblesDe,
-  casesJoueurs, joueursDe, fenetre, elementDe, appliquerEffets,
+  casesJoueurs, joueursDe, fenetre, elementDe, appliquerEffets, choixPour,
 } from "./outils-ui.mjs";
 import { bulletin, corrections, notePrivee } from "./outils-textes.mjs";
+import { desintegration, messagesVideo } from "./outils-spectacle.mjs";
 
 /* -------------------------------------------------------------------------
    🔔 Message de l'Ordinateur
@@ -123,10 +124,7 @@ export function carteRapport(liste) {
 export async function rapport() {
   if (!mjSeul()) return null;
   const content = `${casesClarificateurs(selection().length ? selection() : clarificateurs())}
-    <div class="pord-bloc"><span>${loc("PORD.Outils.Pour")}</span>
-      <label class="pord-outil-radio"><input type="radio" name="pour" value="moi" checked> ${loc("PORD.Outils.PourMoi")}</label>
-      <label class="pord-outil-radio"><input type="radio" name="pour" value="tous"> ${loc("PORD.Outils.PourTous")}</label>
-      <label class="pord-outil-radio"><input type="radio" name="pour" value="chacun"> ${loc("PORD.Outils.PourChacun")}</label></div>`;
+    ${choixPour([["moi", "PORD.Outils.PourMoi"], ["tous", "PORD.Outils.PourTous"], ["chacun", "PORD.Outils.PourChacun"]], "moi")}`;
   const res = await fenetre({ titre: loc("PORD.Outils.Rapport"), icone: "fa-solid fa-chart-column", content, ok: "PORD.Outils.Envoyer" });
   if (!res) return null;
   const cibles = ciblesDe(res);
@@ -144,4 +142,4 @@ export async function rapport() {
   return cibles;
 }
 
-export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, bulletin, corrections, ouvrirConsole, clarificateurs };
+export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, bulletin, corrections, desintegration, messagesVideo, ouvrirConsole, clarificateurs };

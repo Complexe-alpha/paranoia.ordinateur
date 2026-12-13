@@ -4,7 +4,7 @@ import { ID, loc, fmt, esc } from "./commun.mjs";
 import { lignes, lireLigne, texteEffet, apercu, NAV_HTML, brancherNavigation, noterVu, modifierListe } from "./banque.mjs";
 import {
   L, ORDI, idsMJ, clarificateurs, proprietaires, selection, mjSeul, casesClarificateurs, ciblesDe,
-  choixVoix, drapeauxVoix, fenetre, elementDe, appliquerEffets,
+  choixVoix, drapeauxVoix, fenetre, elementDe, appliquerEffets, choixPour, POUR_PRIVE,
 } from "./outils-ui.mjs";
 
 const br = s => esc(s).replace(/\n/g, "<br>");
@@ -19,10 +19,6 @@ function carte({ classe = "", icone, titre, sous = "", corps, pied = "" }) {
     <div class="pord-outil-texte">${corps}</div>
     ${pied ? `<div class="pord-outil-auto">${pied}</div>` : ""}</div>`;
 }
-
-/** Bloc « Pour qui » : boutons radio. */
-const choixPour = (options, defaut) => `<div class="pord-bloc"><span>${loc("PORD.Outils.Pour")}</span>
-  <div class="pord-outil-ligne">${options.map(([v, cle]) => `<label class="pord-outil-radio"><input type="radio" name="pour" value="${v}" ${v === defaut ? "checked" : ""}> ${loc(cle)}</label>`).join("")}</div></div>`;
 
 /* -------------------------------------------------------------------------
    📢 Bulletin de l'Ordinateur
@@ -46,7 +42,7 @@ export async function bulletin() {
     <label class="pord-bloc"><span>${loc("PORD.Bulletin.Titre")}</span><input type="text" name="titre"></label>
     <label class="pord-bloc"><span>${loc("PORD.Banque.TexteModifiable")}</span><textarea name="texte" rows="4"></textarea></label>
     <input type="hidden" name="cat"><input type="hidden" name="idx">
-    ${choixPour([["tous", "PORD.Outils.PourTous"], ["moi", "PORD.Outils.PourMoiApercu"]], "tous")}
+    ${choixPour()}
     ${choixVoix("voix")}`;
   const res = await fenetre({
     titre: loc("PORD.Bulletin.Nom"), icone: "fa-solid fa-bullhorn", content, ok: "PORD.Bulletin.Diffuser", largeur: 620,
@@ -117,7 +113,7 @@ export async function corrections() {
     <div class="pord-bloc" data-si-effet><span>${loc("PORD.Corrections.Effet")}</span><div class="pord-outil-ligne">
       ${champ("xp", l.champs.xp)}${champ("reserve", l.champs.moxie)}${champ("etoiles", l.champs.flag)}</div>
       <label class="pord-outil-radio"><input type="checkbox" name="appliquer" checked> ${loc("PORD.Corrections.Appliquer")}</label></div>
-    ${choixPour([["tous", "PORD.Outils.PourTous"], ["prive", "PORD.Corrections.PourPrive"], ["moi", "PORD.Outils.PourMoiApercu"]], "tous")}
+    ${choixPour(POUR_PRIVE)}
     ${choixVoix("silence")}`;
   const res = await fenetre({
     titre: loc("PORD.Corrections.Nom"), icone: "fa-solid fa-medal", content, ok: "PORD.Corrections.Annoncer", largeur: 620,

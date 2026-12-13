@@ -1,6 +1,6 @@
 # Les macros de l'Ordinateur
 
-Guide des 10 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
+Guide des 12 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
 
 > Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les **Libellés du jeu**.
 
@@ -38,7 +38,7 @@ Les macros installées sont visibles du MJ seul. Trois d'entre elles servent aus
 2. Vérifiez dans **Paramètres du jeu > Configurer les permissions** que les joueurs ont le droit **« Utiliser les macros de script »**.
 3. Le joueur glisse la macro dans sa propre barre.
 
-Les sept autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
+Les neuf autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
 
 ## Tableau récapitulatif
 
@@ -48,9 +48,11 @@ Les sept autres sont réservées au MJ : lancées par un joueur, elles affichent
 | 📢 Bulletin de l'Ordinateur | MJ | Décret, avis de recherche, alerte… choisi dans une liste ou tiré au hasard, lu à voix haute |
 | ⚖️ Récompense / sanction | MJ | XP, Réserve, étoiles et Santé de plusieurs Clarificateurs d'un coup, avec un motif |
 | 🎖️ Corrections / Félicitations | MJ | Débriefing : décor de la salle, correction ou félicitation pour un Clarificateur, avec son effet sur la fiche |
+| 💥 Désintégration | MJ | Animation plein écran « citoyen désintégré » avec bruit de laser, puis clone suivant |
 | ☠️ Clone suivant | MJ et joueurs | Active le clone suivant d'un Clarificateur |
 | 📊 Rapport rapide | MJ | Carte récapitulative des Clarificateurs (étoiles, Réserve, Santé, XP, clones) |
 | 🔒 Note privée | MJ et joueurs | Message secret à certains Clarificateurs (modèles, cercle de surveillance), avec autodestruction |
+| 📺 Messages vidéo de l'Ordinateur | MJ | Joue une de vos vidéos en plein écran chez les joueurs, puis la referme toute seule |
 | 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
 | 🎲 Jet du personnage | MJ et joueurs | Ouvre la fenêtre de jet du Clarificateur choisi |
 | 📄 Importer des prétirés (PDF) | MJ | Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez |
@@ -139,6 +141,24 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 
 **Bon à savoir :** si personne ne possède la fiche, la carte privée n'est visible que du MJ, et une notification le signale.
 
+## 💥 Désintégration
+
+**À quoi elle sert :** marquer le coup quand l'Ordinateur élimine un Clarificateur : une animation plein écran (éclair, rayon, étoile, « CITOYEN DÉSINTÉGRÉ » et le nom du Clarificateur) s'affiche chez les destinataires pendant quatre secondes, avec un bruit de laser, et une carte reste dans le tchat.
+
+**Pour qui :** MJ seul.
+
+![Fenêtre Désintégration et animation plein écran](../images/aide/macro-desintegration.webp)
+
+**Options de la fenêtre :**
+
+- **Clarificateur** : celui qui est désintégré (le jeton sélectionné est proposé d'abord).
+- **Motif** : facultatif, écrit sous le nom sur la carte.
+- **Pour** : toute la table, ou vous seul pour un essai.
+- **Bruit de laser chez les destinataires** (coché d'office).
+- **Ensuite, ouvrir la fenêtre du clone suivant** (coché d'office) : une fois l'animation passée, la fenêtre de ☠️ Clone suivant s'ouvre pour ce Clarificateur. Vous pouvez encore l'annuler.
+
+**Bon à savoir :** l'animation se ferme d'un clic ou avec Échap. La macro ne touche pas à la fiche : seul le clone suivant, si vous le validez, la change.
+
 ## ☠️ Clone suivant
 
 **À quoi elle sert :** quand un Clarificateur meurt, activer son clone suivant : numéro de clone +1, jauges remises à neuf, nom mis à jour, carte « Clone n° X activé » dans le tchat.
@@ -209,6 +229,24 @@ Le crayon à côté de chaque liste ouvre la fenêtre **Modifier la liste** :
 - **Enregistrer** : votre liste remplace celle du système, dans ce monde seulement ; **Textes d'origine** remet celle du système.
 
 Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel `Data/paranoia-ordinateur-perso/reglages.json` sous la clé `"banque"` (voir le README) : elles sont reprises à l'ouverture de tout monde qui n'a pas encore ses propres listes.
+
+## 📺 Messages vidéo de l'Ordinateur
+
+**À quoi elle sert :** projeter vos propres courtes vidéos (annonce, alerte, propagande…) en plein écran chez les joueurs, avec leur son. La vidéo se ferme toute seule à la fin.
+
+**Pour qui :** MJ seul.
+
+![Fenêtre Messages vidéo de l'Ordinateur](../images/aide/macro-videos.webp)
+
+**La première fois :** cliquez sur **Choisir…** et indiquez le dossier (dans Data) où sont rangées vos vidéos .mp4 ou .webm. Le choix est gardé pour ce monde. Pour une vignette, déposez à côté une image de même nom (souriez.webp pour souriez.mp4) ; sinon, le nom du fichier s'affiche.
+
+**Ensuite :**
+
+- **Texte de la carte du tchat** : facultatif, pour ceux qui n'ont pas le son.
+- **Pour** : toute la table, ou vous seul pour un essai.
+- Un clic sur une vignette lance la vidéo. La fenêtre reste ouverte pour la suivante ; **Fermer** la referme.
+
+**Bon à savoir :** la vidéo se ferme à la fin, d'un clic ou avec Échap, et au plus tard après deux minutes. Son volume suit celui des Sons du jeu. Le système ne fournit aucune vidéo : ce sont les vôtres.
 
 ## 🎛️ Console de l'Ordinateur
 

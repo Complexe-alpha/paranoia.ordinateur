@@ -377,5 +377,22 @@
   "PORD.Outils.PourMoiApercu": "Moi seul (aperçu avant de le jouer)",
   "PORD.Outils.SansJoueur": "sans joueur",
   "PORD.Outils.TexteVide": "Texte vide : rien n'est envoyé.",
-  "PORD.Perso.Banque": "banque de textes"
+  "PORD.Perso.Banque": "banque de textes",
+  "PORD.Desintegration.Nom": "Désintégration",
+  "PORD.Desintegration.Titre": "CITOYEN DÉSINTÉGRÉ",
+  "PORD.Desintegration.Feu": "Désintégrer",
+  "PORD.Desintegration.MotifAide": "Trahison manifeste, excès de curiosité…",
+  "PORD.Desintegration.Bruit": "Bruit de laser chez les destinataires",
+  "PORD.Desintegration.Clone": "Ensuite, ouvrir la fenêtre du clone suivant",
+  "PORD.Videos.Nom": "Messages vidéo de l'Ordinateur",
+  "PORD.Videos.Dossier": "Dossier des vidéos",
+  "PORD.Videos.Choisir": "Choisir…",
+  "PORD.Videos.ChoisirDossier": "Choisissez le dossier (dans Data) où sont rangées vos vidéos .mp4 ou .webm.",
+  "PORD.Videos.Aucune": "Aucune vidéo .mp4, .webm, .m4v ou .ogv dans ce dossier.",
+  "PORD.Videos.DossierIntrouvable": "Dossier de vidéos introuvable : {dossier}",
+  "PORD.Videos.Legende": "Texte de la carte du tchat (facultatif)",
+  "PORD.Videos.LegendeAide": "Ce que dit la vidéo, pour ceux qui n'ont pas le son",
+  "PORD.Videos.Aide": "Un clic sur une vignette joue la vidéo en plein écran chez les destinataires, avec son propre son. Elle se ferme toute seule à la fin (ou d'un clic, ou avec Échap). La fenêtre reste ouverte pour la suivante. Vignette : une image de même nom que la vidéo (souriez.webp pour souriez.mp4).",
+  "PORD.Videos.Fermer": "Fermer",
+  "PORD.Perso.Videos": "dossier de vidéos"
 }
