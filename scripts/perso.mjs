@@ -28,7 +28,8 @@ export function aAppliquer(perso, etat) {
   const out = {};
   if (perso?.libelles && !etat.libelles) out.libelles = nettoyer(perso.libelles);
   if (perso?.sons && !etat.sons) out.sons = nettoyerSons(perso.sons);
-  if (perso?.voix && !etat.voix) out.voix = nettoyerVoix(perso.voix);
+  // voix : appliquée si le monde n'a rien, ou si le fichier perso porte une version plus récente
+  if (perso?.voix && (!etat.voix || (Number(perso.voix.version) || 0) > (Number(etat.versionVoix) || 0))) out.voix = nettoyerVoix(perso.voix);
   return out;
 }
 
@@ -45,6 +46,7 @@ export async function appliquerReglagesPerso() {
     libelles: dejaRegle("libelles", game.settings.get(ID, "libelles")),
     sons: dejaRegle("sons", game.settings.get(ID, "sons")),
     voix: dejaRegle("voix", null),
+    versionVoix: game.settings.get(ID, "voix")?.version ?? 0,
   };
   const maj = aAppliquer(perso, etat);
   const faits = [];

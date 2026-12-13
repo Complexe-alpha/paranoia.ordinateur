@@ -10,14 +10,16 @@ export const DELAI_CARILLON = 1300;
 /** Réglages de voix bornés (pur, testable). */
 export function nettoyerVoix(v = {}) {
   const n = (x, min, max, def) => { const y = Number(x); return Number.isFinite(y) ? Math.min(max, Math.max(min, y)) : def; };
-  return { nom: String(v.nom ?? "").trim(), vitesse: n(v.vitesse, 0.5, 2, 1), hauteur: n(v.hauteur, 0, 2, 1) };
+  const out = { nom: String(v.nom ?? "").trim(), vitesse: n(v.vitesse, 0.5, 2, 1), hauteur: n(v.hauteur, 0, 2, 1) };
+  if (Number.isInteger(v.version)) out.version = v.version;
+  return out;
 }
 
-/** Choisit une voix : celle dont le nom contient `nom`, sinon la première voix française (pur, testable). */
+/** Choisit une voix : la première dont le nom contient un des noms donnés (« Eloise, Denise » = par ordre
+ *  de préférence), sinon la première voix française (pur, testable). */
 export function choisirVoix(voix, nom) {
   const liste = voix ?? [];
-  const cherche = String(nom ?? "").toLowerCase();
-  if (cherche) {
+  for (const cherche of String(nom ?? "").toLowerCase().split(",").map(x => x.trim()).filter(Boolean)) {
     const v = liste.find(x => x.name?.toLowerCase().includes(cherche));
     if (v) return v;
   }
@@ -76,7 +78,8 @@ export async function ouvrirFenetreVoix() {
     const r = reglages();
     const voix = await voixDisponibles();
     const fr = voix.filter(v => /^fr/i.test(v.lang)), autres = voix.filter(v => !/^fr/i.test(v.lang));
-    const opt = v => `<option value="${esc(v.name)}" ${r.nom && v.name.toLowerCase().includes(r.nom.toLowerCase()) ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`;
+    const choisie = r.nom ? choisirVoix(voix, r.nom) : null;
+    const opt = v => `<option value="${esc(v.name)}" ${choisie?.name === v.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`;
     const content = `<div class="pord-mini-form">
       <p class="pord-aide">${loc("PORD.Voix.Aide")}</p>
       <label class="pord-bloc"><span>${loc("PORD.Voix.Voix")}</span><select name="nom">
@@ -87,7 +90,8 @@ export async function ouvrirFenetreVoix() {
       <label class="pord-bloc"><span>${loc("PORD.Voix.Hauteur")}</span><input type="number" name="hauteur" min="0" max="2" step="0.05" value="${r.hauteur}"></label>
       <button type="button" data-pord-essai><i class="fa-solid fa-play"></i> ${loc("PORD.Voix.Essai")}</button>
       ${voix.length ? "" : `<p class="pord-aide">${loc("PORD.Voix.AucuneVoix")}</p>`}</div>`;
-    const lire = form => nettoyerVoix(new foundry.applications.ux.FormDataExtended(form).object);
+    // la version est gardée : un choix fait ici n'est jamais écrasé par le fichier perso
+    const lire = form => nettoyerVoix({ ...new foundry.applications.ux.FormDataExtended(form).object, version: r.version });
     const res = await foundry.applications.api.DialogV2.wait({
       window: { title: loc("PORD.Voix.Titre"), icon: "fa-solid fa-microphone" },
       classes: ["pord", "pord-dialogue-mini", "pord-outil"], position: { width: 460 },
