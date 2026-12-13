@@ -10,6 +10,15 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Mode d'emploi des macros
+
+Le guide des 8 macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Le même guide est dans Foundry, compendium « À lire d'abord ».
+
+## Version 0.8.1 (mode d'emploi des macros)
+
+- Guide des macros : [docs/macros.md](docs/macros.md) sur GitHub, et 10 nouvelles pages dans le journal du compendium « À lire d'abord » (une par macro, avec captures).
+- Page « À lire d'abord » remise à jour (retournement des dés au lieu de l'ancien bouton Relancer).
+
 ## Version 0.8.0 (icônes des macros)
 
 - Nouvelles icônes en couleur pour les macros du compendium (style clinique : tuile blanche, trait graphite, œil rouge, bande de couleur d'accréditation par famille). Dessins originaux, dans `images/macros/`.

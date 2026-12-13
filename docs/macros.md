@@ -1,0 +1,236 @@
+# Les macros de l'Ordinateur
+
+Guide des 8 macros livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
+
+> Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les **Libellés du jeu**.
+
+![Le dossier « Macros de l'Ordinateur » et la barre de macros](../images/aide/macro-dossier.webp)
+
+## Où trouver les macros
+
+- **À l'ouverture du monde**, le MJ reçoit tout seul le dossier **« Macros de l'Ordinateur »** dans l'onglet Macros (barre latérale). Rien à importer.
+- Elles sont aussi dans le compendium **« Paranoia : l'Ordinateur · Macros de l'Ordinateur »**.
+- Pour les lancer : glissez-les dans la barre de macros (en bas de l'écran), puis cliquez dessus ou appuyez sur le chiffre de la case.
+
+Ce que fait l'installation automatique :
+
+- une macro **supprimée** n'est jamais recréée (pour la récupérer, glissez-la depuis le compendium) ;
+- une macro **modifiée à la main** n'est jamais écrasée ;
+- une macro **intacte** suit les mises à jour du système.
+
+Le réglage **Paramètres du jeu > Configurer les paramètres > Paranoia : l'Ordinateur > « Installer les macros automatiquement »** coupe tout cela.
+
+### Donner une macro à un joueur
+
+Les macros installées sont visibles du MJ seul. Trois d'entre elles servent aussi aux joueurs : **Jet du personnage**, **Clone suivant** et **Note privée**. Pour en donner une :
+
+1. Onglet Macros, clic droit sur la macro > **Configurer les droits** > donnez au joueur (ou à « Tous les joueurs ») le niveau **Observateur**.
+2. Vérifiez dans **Paramètres du jeu > Configurer les permissions** que les joueurs ont le droit **« Utiliser les macros de script »**.
+3. Le joueur glisse la macro dans sa propre barre.
+
+Les cinq autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
+
+## Tableau récapitulatif
+
+| Macro | Pour qui | Ce qu'elle fait |
+|---|---|---|
+| 🔔 Message de l'Ordinateur | MJ | Communiqué de l'Ordinateur dans le tchat, lu à voix haute, pour toute la table ou quelques joueurs |
+| ⚖️ Récompense / sanction | MJ | XP, Réserve, étoiles et Santé de plusieurs Clarificateurs d'un coup, avec un motif |
+| ☠️ Clone suivant | MJ et joueurs | Active le clone suivant d'un Clarificateur |
+| 📊 Rapport rapide | MJ | Carte récapitulative des Clarificateurs (étoiles, Réserve, Santé, XP, clones) |
+| 🔒 Note privée | MJ et joueurs | Message secret à certains joueurs, avec autodestruction |
+| 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
+| 🎲 Jet du personnage | MJ et joueurs | Ouvre la fenêtre de jet du Clarificateur choisi |
+| 📄 Importer des prétirés (PDF) | MJ | Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez |
+
+Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les noms neutres des jauges de la fiche. Ils changent si vous les renommez dans les Libellés du jeu.
+
+## 🔔 Message de l'Ordinateur
+
+**À quoi elle sert :** faire parler l'Ordinateur. Le texte apparaît dans le tchat sous la signature « L'Ordinateur », dans un cadre « Communiqué de l'Ordinateur », et peut être lu à voix haute chez chaque destinataire.
+
+**Pour qui :** MJ.
+
+![Fenêtre Message de l'Ordinateur et communiqué publié](../images/aide/macro-message.webp)
+
+**Options de la fenêtre :**
+
+- **Texte** : ce que dit l'Ordinateur. Les retours à la ligne sont gardés. Texte vide = rien n'est envoyé.
+- **Pour qui** : *Toute la table*, ou *Seulement les joueurs cochés* (message privé ; le MJ le reçoit toujours aussi). Il faut cocher au moins un joueur.
+- **L'Ordinateur lit le message à voix haute** : voix de synthèse du navigateur de chaque destinataire.
+- **Carillon avant le message** : le carillon du système retentit avant la lecture.
+- **Message d'alerte (cadre rouge)** : même communiqué, encadré de rouge, pour les annonces graves.
+
+**Exemple :** « Citoyens, le briefing commence dans cinq minutes. Le retard est une forme de trahison. » pour toute la table, avec voix et carillon.
+
+**Bon à savoir :**
+
+- La voix se règle dans **Paramètres > Paranoia : l'Ordinateur > Voix de l'Ordinateur** (voix, vitesse, hauteur, bouton d'essai). Le champ voix accepte une liste de préférences (« Eloise, Denise ») : la première voix trouvée sur l'ordinateur du joueur est utilisée. Dans Edge, les voix « Natural » sont les plus réussies.
+- La voix peut donc varier d'un ordinateur à l'autre. Chaque participant peut la couper chez lui avec le réglage **« Entendre la voix de l'Ordinateur »**.
+
+## ⚖️ Récompense / sanction
+
+**À quoi elle sert :** distribuer des points (ou en retirer) à un ou plusieurs Clarificateurs en une fois, avec un motif. Chaque Clarificateur reçoit une seule carte d'annonce qui résume tous ses changements.
+
+**Pour qui :** MJ.
+
+![Fenêtre Récompense / sanction et annonce dans le tchat](../images/aide/macro-recompense.webp)
+
+**Comment la lancer :** sélectionnez d'abord les jetons concernés sur la scène (ils sont cochés d'office), ou cochez les Clarificateurs dans la fenêtre.
+
+**Options de la fenêtre :**
+
+- **XP**, **Réserve**, **Étoiles**, **Santé** : un nombre positif est un gain, un négatif une perte. Les petits boutons (−50, +10, +1…) ajoutent leur valeur au champ. 0 = pas de changement.
+- **Santé** : −1 = une blessure de plus.
+- **Étoiles** : la 5e étoile clôt le dossier du clone ; la carte propose alors le bouton *Clone suivant*.
+- **Motif** : affiché sur la carte du tchat et noté dans l'onglet Dossier de la fiche.
+
+**Exemple :** +50 XP et +1 étoile pour « Zèle exemplaire, mais question non autorisée ».
+
+**Bon à savoir :** le système garde les valeurs dans leurs bornes (XP jamais négatifs, Réserve plafonnée à son maximum, étoiles de 0 à 5). Les mêmes boutons existent sur les cartes de jet et sur la fiche.
+
+## ☠️ Clone suivant
+
+**À quoi elle sert :** quand un Clarificateur meurt, activer son clone suivant : numéro de clone +1, jauges remises à neuf, nom mis à jour, carte « Clone n° X activé » dans le tchat.
+
+**Pour qui :** MJ et joueurs (un joueur ne peut le faire que pour son propre Clarificateur).
+
+![Fenêtre Clone suivant et annonce du nouveau clone](../images/aide/macro-clone.webp)
+
+**Comment la lancer :**
+
+- avec un ou plusieurs jetons sélectionnés : la fenêtre s'ouvre pour chacun ;
+- sans sélection, le MJ choisit les Clarificateurs dans une liste ;
+- sans sélection, un joueur agit sur son personnage (celui qui lui est attribué dans la configuration du joueur).
+
+**Options de la fenêtre :**
+
+- **Remettre Santé au maximum** et **Remettre Réserve au maximum** (cochées d'office).
+- **Mettre à jour le numéro à la fin du nom** : « …-2 » devient « …-3 ».
+- **Étoiles** (MJ seul) : les garder, ou les remettre à une valeur de 0 à 4.
+- **Motif** : la cause du décès, facultative, notée sur la carte et dans le Dossier.
+
+**Bon à savoir :** quand tous les clones du dossier sont utilisés, la macro le signale et ne fait rien. Le nombre de clones se règle sur la fiche. Le même bouton existe sur la fiche et sur la carte d'un Clarificateur qui vient de recevoir sa 5e étoile.
+
+## 📊 Rapport rapide
+
+**À quoi elle sert :** faire le point en un coup d'œil. Une carte par Clarificateur montre son accréditation, ses étoiles et ce que regarde l'Ordinateur, sa Réserve, sa Santé, ses XP et ses clones.
+
+**Pour qui :** MJ.
+
+![Fenêtre Rapport rapide et carte du rapport](../images/aide/macro-rapport.webp)
+
+**Options de la fenêtre :**
+
+- **Clarificateurs** : les jetons sélectionnés sont cochés ; sans sélection, tous le sont.
+- **Pour qui** :
+  - *Moi seul* : le rapport n'est visible que du MJ (pratique en pleine partie) ;
+  - *Toute la table* : une seule carte publique ;
+  - *Chacun sa carte, en privé* : chaque joueur reçoit seulement la carte de son Clarificateur (le MJ les voit toutes).
+
+**Bon à savoir :** un Clarificateur à 5 étoiles est marqué comme prédécédé sur le rapport.
+
+## 🔒 Note privée
+
+**À quoi elle sert :** envoyer un message secret à un ou plusieurs joueurs, qui peut s'effacer tout seul. Idéal pour les objectifs secrets, les rumeurs et les trahisons.
+
+**Pour qui :** MJ et joueurs.
+
+![Fenêtre Note privée et note reçue dans le tchat](../images/aide/macro-note.webp)
+
+**Options de la fenêtre :**
+
+- **Destinataires** : cochez au moins un joueur. Le MJ reçoit toujours une copie, et l'expéditeur aussi.
+- **Texte** : le message.
+- **Autodestruction** : *Jamais*, ou après 30 s, 60 s (par défaut), 120 s ou 300 s. La note est alors effacée du tchat de tout le monde.
+- **Signé « L'Ordinateur »** : coché d'office pour le MJ. Décoché, la note est signée du nom de l'expéditeur.
+
+**Bon à savoir :** si la page est rechargée pendant le compte à rebours, le MJ efface les notes expirées à la reconnexion suivante. Une note entre joueurs reste lisible par le MJ : l'Ordinateur voit tout.
+
+## 🎛️ Console de l'Ordinateur
+
+**À quoi elle sert :** un pupitre de sons pour le MJ. Il affiche les fichiers audio d'un dossier de votre choix et les diffuse à toute la table d'un clic : répliques de l'Ordinateur, annonces, bruitages.
+
+**Pour qui :** MJ.
+
+![La Console de l'Ordinateur](../images/aide/macro-console.webp)
+
+**Comment la lancer :** la macro, le raccourci **Ctrl+Maj+O**, ou **Paramètres > Paranoia : l'Ordinateur > Console de l'Ordinateur**.
+
+**Dans la console :**
+
+- **Bouton dossier** : choisissez un dossier de vos données Foundry qui contient des fichiers audio (mp3, ogg, wav, flac, webm, m4a, opus). Chaque **sous-dossier** devient un onglet.
+- **Clic sur un son** : diffusé à toute la table.
+- **Casque** : écouté chez vous seul, pour vérifier avant de diffuser.
+- **Flèches** : relire le dossier après y avoir ajouté des fichiers.
+
+**Bon à savoir :** le système ne fournit aucun son à part le carillon : enregistrez ou choisissez les vôtres. Le dossier choisi est gardé pour le monde ; on peut aussi le changer dans **Sons du jeu**, où l'on relie des sons aux événements (étoile gagnée, XP, clone…).
+
+## 🎲 Jet du personnage
+
+**À quoi elle sert :** ouvrir la fenêtre de jet de compétence d'un Clarificateur depuis la barre de macros, sans ouvrir sa fiche.
+
+**Pour qui :** MJ et joueurs.
+
+![Fenêtre de jet et carte de résultat](../images/aide/macro-jet.webp)
+
+**Comment la lancer :** sélectionnez le jeton du Clarificateur, ou, pour un joueur, laissez la macro prendre son personnage attribué. Sinon : « Sélectionnez le jeton d'un Clarificateur. »
+
+**Options de la fenêtre :**
+
+- **Changer d'Attribut ou de Compétence** : la macro ouvre la fenêtre sur le premier attribut ; dépliez cette partie pour choisir l'attribut et la compétence.
+- **Objet utilisé** : un objet de l'équipement ajoute son niveau.
+- **Modificateur** (−10 à +10) et **Saut d'initiative**.
+- **Difficulté** : *?* si elle n'est pas annoncée, sinon 1 à 5 ; la carte dit alors « Réussi » ou « Échec ».
+- **Jet discret** : visible du lanceur et du MJ seulement.
+- L'encadré du bas montre le **NODE** calculé (attribut + compétence + objet + modificateur − blessures − saut d'initiative), le nombre de dés lancés et la valeur à partir de laquelle le dé de l'Ordinateur vous remarque (selon les étoiles).
+
+**Sur la carte de résultat :**
+
+- le dé de l'Ordinateur est encadré en rouge ; s'il atteint le seuil, la carte affiche « L'Ordinateur vous a vu » ;
+- **cliquer sur un dé** le retourne (réussite ↔ échec) contre 1 point de Réserve, choisi par celui qui paie (un MJ doit être connecté) ;
+- bouton *Réserve −1* pour le propriétaire du Clarificateur (dépenser un point) ;
+- boutons du MJ : *+1 Réserve*, *+1 étoile*, *XP*.
+
+**Bon à savoir :** sur la fiche, le jet se lance en deux clics : un clic sur un Attribut, puis sur n'importe quelle Compétence. Les macros que vous écrivez peuvent présélectionner un choix : `game.system.api.ouvrirJet(actor, { attribut: "violence", competence: "guns" })`.
+
+## 📄 Importer des prétirés (PDF)
+
+**À quoi elle sert :** créer les fiches de Clarificateurs prétirés à partir d'un PDF que vous possédez (livre ou supplément contenant des feuilles de personnage remplies).
+
+**Pour qui :** MJ.
+
+![Fenêtre d'import de PDF](../images/aide/macro-pdf.webp)
+
+**Comment la lancer :** la macro, ou le bouton **Importer un PDF** en haut de l'onglet Acteurs.
+
+**Étapes :**
+
+1. **Choisir le PDF…** : le fichier est lu sur votre ordinateur, rien n'est envoyé nulle part.
+2. Le système liste les Clarificateurs trouvés, avec leurs pages. Décochez ceux que vous ne voulez pas.
+3. Options :
+   - **Dossier des acteurs** : « Prétirés » par défaut (vide = aucun dossier) ;
+   - **Mettre à jour les fiches qui existent déjà sous le même nom** ;
+   - **Reprendre les noms des attributs et compétences du PDF** : seulement ceux encore neutres dans vos Libellés du jeu.
+4. **Importer** : nom, compétences, groupe de service, plombs, XP, réserve, équipement attribué, face cachée et notes sont repris.
+
+**Bon à savoir :** le système ne contient aucun texte des livres : il reconnaît les feuilles à leur structure. Si aucune feuille n'est reconnue, un message le dit. Un livre sans feuille remplie (fiche vierge seulement) ne donne rien.
+
+## Pour aller plus loin : écrire vos propres macros
+
+Toutes ces macros sont de courts scripts qui appellent les outils du système. Vous pouvez les recopier et les adapter :
+
+| Appel | Effet |
+|---|---|
+| `game.system.api.outils.messageOrdinateur()` | Fenêtre Message de l'Ordinateur |
+| `game.system.api.outils.recompense()` | Fenêtre Récompense / sanction |
+| `game.system.api.outils.cloneSuivant()` | Clone suivant |
+| `game.system.api.outils.rapport()` | Rapport rapide |
+| `game.system.api.outils.notePrivee()` | Note privée |
+| `game.system.api.outils.ouvrirConsole()` | Console de l'Ordinateur |
+| `game.system.api.ouvrirJet(actor, { attribut, competence })` | Fenêtre de jet |
+| `game.system.api.importerPdf()` | Import de PDF |
+
+Toutes passent par les règles du système (bornes, droits du MJ, annonces dans le tchat), comme la fiche.
+
+**Macros personnelles :** déposez un fichier `Data/paranoia-ordinateur-perso/macros/index.json` (et vos fichiers `.js` à côté) pour recevoir vos propres macros dans un dossier à part à chaque ouverture de monde. Le format est décrit dans le [README](../README.md) (version 0.4.0 et 0.7.3).
