@@ -1,0 +1,12 @@
+<section class="tab pord-tab pord-dossier {{tab.cssClass}}" data-tab="dossier" data-group="primary">
+  <div class="pord-titre-section"><h3>{{localize "PORD.Dossier.Titre"}}</h3><span class="pord-aide">{{localize "PORD.Dossier.Aide"}}</span></div>
+  {{#if historique.length}}
+  <ol class="pord-historique">
+    {{#each historique}}
+    <li class="type-{{type}}"><i class="{{icone}}"></i><span class="pord-h-date">{{date}}</span><span class="pord-h-texte">{{texte}}</span><span class="pord-h-auteur">{{auteur}}</span></li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="pord-vide">{{localize "PORD.Dossier.Vide"}}</p>
+  {{/if}}
+</section>

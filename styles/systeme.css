@@ -1,0 +1,712 @@
+/* ============================================================================
+   Paranoia : l'Ordinateur — fiches, fenêtres de jet et cartes de tchat.
+   Indépendant du thème global (body.pord-theme) : les fiches gardent
+   l'ambiance « terminal du Complexe Alpha » même thème coupé.
+   Polices : Oswald, Share Tech Mono, Bebas Neue, Orbitron (SIL Open Font License).
+   ========================================================================== */
+@font-face { font-family: "CA Oswald"; src: url("../fonts/Oswald.ttf") format("truetype"); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: "CA Mono"; src: url("../fonts/ShareTechMono.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "CA Bebas"; src: url("../fonts/BebasNeue-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "CA Orbitron"; src: url("../fonts/Orbitron.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+
+.pord, .pord-carte, #pord-bandeau {
+  --ca-bg: #0d0f12;
+  --ca-panel: #15181c;
+  --ca-panel2: #1d2126;
+  --ca-panel3: #2b1416;
+  --ca-field: #08090b;
+  --ca-line: #343a42;
+  --ca-line2: #6b1d22;
+  --ca-ink: #e8e4da;
+  --ca-ink2: #ffffff;
+  --ca-muted: #a8a293;
+  --ca-faint: #6e6a62;
+  --ca-red: #e0262e;
+  --ca-red2: #7d1015;
+  --ca-orange: #f28c1e;
+  --ca-amber: #ffbf4d;
+  --ca-green: #46c37a;
+  --ca-blue: #3a86e8;
+  --ca-glow: rgba(224, 38, 46, .55);
+  --ca-titre: "CA Oswald", "Oswald", "Arial Narrow", sans-serif;
+  --ca-gros: "CA Bebas", "Bebas Neue", "Impact", sans-serif;
+  --ca-chiffre: "CA Orbitron", "Orbitron", "Consolas", monospace;
+  --ca-mono: "CA Mono", "Share Tech Mono", "Consolas", monospace;
+  --ca-scan: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+  --ca-coupe: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+  --ca-coupe-petit: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);
+  /* 0.2.0 : couleurs secondaires en variables, pour la palette claire */
+  --ca-case: #101215;
+  --ca-case-bord: #2a2e34;
+  --ca-case-ink: #3b3f45;
+  --ca-noir: #000;
+  --ca-voile: rgba(0,0,0,.42);
+  --ca-creux: rgba(0,0,0,.6);
+  --ca-de: #22262b;
+  --ca-de-bord: #3a3f46;
+  --ca-de-ink: #8b8f96;
+  --ca-carte1: #181b20;
+  --ca-carte2: #0d0f12;
+  --ca-node-bg: #08140d;
+  --ca-node-bord: #1e4a30;
+  --ca-neg-bg: #1a0709;
+  --ca-bouton1: #23272d;
+  --ca-bouton2: #15181c;
+  --ca-halo: #1a1012;
+  --ca-rayure: rgba(255,255,255,.02);
+  --ca-entete-fin: #15181c;
+  --ca-attr-tete: #7d1015;
+}
+
+/* 0.5.0 : palette CLAIRE « clinique » (froide, hygiénique), palette par défaut. 0.2.0 : palette claire (réglage Couleurs des fiches et des cartes).
+   body.pord-clair est posé par scripts/theme.mjs. Toutes les couleurs des fiches passent par ces variables. */
+body.pord-clair .pord,
+body.pord-clair .pord-carte,
+body.pord-clair #pord-bandeau {
+  --ca-bg: #eef2f5;
+  --ca-panel: #e2e8ed;
+  --ca-panel2: #f8fafc;
+  --ca-panel3: #fbe6e7;
+  --ca-field: #ffffff;
+  --ca-line: #9eadb9;
+  --ca-line2: #c4434b;
+  --ca-ink: #111920;
+  --ca-ink2: #000000;
+  --ca-muted: #3f4f5e;
+  --ca-faint: #5a6876;
+  --ca-red: #b0111a;
+  --ca-red2: #8f0e15;
+  --ca-orange: #8f4300;
+  --ca-amber: #7a4c00;
+  --ca-green: #146637;
+  --ca-blue: #1b55a6;
+  --ca-glow: rgba(176, 17, 26, .25);
+  --ca-scan: repeating-linear-gradient(0deg, rgba(20,40,60,.012) 0 1px, transparent 1px 3px);
+  --ca-case: #e4eaef;
+  --ca-case-bord: #aab8c4;
+  --ca-case-ink: #8695a3;
+  --ca-noir: #ffffff;
+  --ca-voile: rgba(30,60,90,.05);
+  --ca-creux: rgba(20,40,60,.08);
+  --ca-de: #e2e8ed;
+  --ca-de-bord: #aab8c4;
+  --ca-de-ink: #4a5866;
+  --ca-carte1: #fbfcfd;
+  --ca-carte2: #e8edf1;
+  --ca-node-bg: #e2f3ea;
+  --ca-node-bord: #7dbd9b;
+  --ca-neg-bg: #fbe3e4;
+  --ca-bouton1: #ffffff;
+  --ca-bouton2: #dde4ea;
+  --ca-halo: #ffffff;
+  --ca-rayure: rgba(20,40,60,.03);
+  --ca-entete-fin: #4a0a0e;
+  --ca-attr-tete: #f3c9cb;
+}
+
+/* 0.1.1 : nos fenêtres restent sombres même si Foundry est en schéma CLAIR
+   (sinon Foundry y met des encres foncées : libellés et boutons illisibles). */
+.application.pord,
+.application.pord .themed {
+  --color-text-emphatic: var(--ca-ink2);
+  --color-text-primary: var(--ca-ink);
+  --color-text-secondary: var(--ca-muted);
+  --color-text-subtle: var(--ca-faint);
+  --color-text-accent: var(--ca-orange);
+  --color-form-label: var(--ca-ink);
+  --color-form-label-hover: var(--ca-ink2);
+  --color-form-hint: var(--ca-muted);
+  --color-form-hint-hover: var(--ca-ink);
+  --color-border: var(--ca-line);
+  --color-fieldset-border: var(--ca-line);
+  --input-background-color: var(--ca-field);
+  --input-border-color: var(--ca-line);
+  --input-text-color: var(--ca-ink);
+  --background: var(--ca-bg);
+  --color-header-background: var(--ca-panel2);
+}
+.application.pord a.button,
+.application.pord button,
+.pord-carte button {
+  --button-background-color: var(--ca-panel2);
+  --button-border-color: var(--ca-line);
+  --button-text-color: var(--ca-ink);
+  --button-hover-background-color: var(--ca-panel3);
+  --button-hover-border-color: var(--ca-red);
+  --button-hover-text-color: var(--ca-ink2);
+}
+
+/* ---------- Cadre des fenêtres du système ---------- */
+.application.pord {
+  background: var(--ca-scan), radial-gradient(ellipse at 20% 0%, var(--ca-halo) 0%, var(--ca-bg) 60%);
+  color: var(--ca-ink);
+  border: 1px solid var(--ca-line2);
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #000, 0 8px 30px rgba(0,0,0,.8), 0 0 18px rgba(224,38,46,.2);
+  font-family: var(--ca-mono);
+}
+.application.pord .window-header {
+  background: linear-gradient(90deg, var(--ca-red2) 0%, #3a0b0e 55%, var(--ca-entete-fin) 100%);
+  border-bottom: 2px solid var(--ca-red);
+  color: #fff;
+  --color-text-primary: #fff;
+  --button-text-color: #fff;
+}
+.application.pord .window-header .window-title {
+  font-family: var(--ca-titre);
+  letter-spacing: 1.5px;
+  font-weight: 500;
+}
+.application.pord .window-content {
+  background: transparent;
+  color: var(--ca-ink);
+  padding: 0;
+}
+.application.pord.pord-dialogue-jet .window-content,
+.application.pord.pord-avertissement .window-content,
+.application.pord.pord-libelles .window-content { padding: 12px 14px; }
+
+/* Champs */
+.pord input[type="text"], .pord input[type="number"], .pord select, .pord textarea {
+  background: var(--ca-field);
+  color: var(--ca-ink);
+  border: 1px solid var(--ca-line);
+  border-radius: 0;
+  font-family: var(--ca-mono);
+  font-size: 14px;
+  box-shadow: inset 0 0 8px var(--ca-creux);
+}
+.pord input:focus, .pord select:focus, .pord textarea:focus {
+  border-color: var(--ca-red);
+  box-shadow: 0 0 6px var(--ca-glow), inset 0 0 8px var(--ca-creux);
+  outline: none;
+}
+.pord input:disabled, .pord select:disabled, .pord textarea:disabled { opacity: .85; cursor: default; }
+.pord select option, .pord select optgroup { background: var(--ca-panel); color: var(--ca-ink); }
+.pord textarea { resize: vertical; line-height: 1.45; padding: 6px 8px; }
+.pord button {
+  font-family: inherit;
+  background: linear-gradient(180deg, var(--ca-bouton1), var(--ca-bouton2));
+  color: var(--ca-ink);
+  border: 1px solid var(--ca-line);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.pord button:hover:not(:disabled) { border-color: var(--ca-red); box-shadow: 0 0 6px var(--ca-glow); color: var(--ca-ink2); }
+.pord .form-footer button[type="submit"], .pord button[data-action="lancer"], .pord button[data-action="ok"] {
+  background: linear-gradient(180deg, #a01419, var(--ca-red2));
+  border-color: var(--ca-red);
+  color: #fff;
+}
+.pord a { color: inherit; }
+.pord .pord-flex { flex: 1; }
+.pord .pord-aide { color: var(--ca-muted); font-size: 12px; margin: 0 0 8px; }
+
+/* Œil miniature (CSS pur) */
+.pord-oeil-mini {
+  display: inline-block; width: 14px; height: 9px; margin-right: 6px; vertical-align: -1px;
+  border: 1.5px solid currentColor; border-radius: 75% 0; transform: rotate(45deg) scale(.8);
+  background: radial-gradient(circle, var(--ca-red, #e0262e) 0 32%, #000 33% 45%, transparent 46%);
+}
+
+/* Ligne « système » façon terminal */
+.pord .pord-ligne-sys {
+  display: flex; gap: 8px; align-items: center;
+  font-family: var(--ca-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ca-red); padding: 5px 14px; background: var(--ca-voile);
+  border-bottom: 1px solid var(--ca-line2);
+}
+.pord .pord-sep { color: var(--ca-faint); }
+.pord .pord-clignote { animation: pord-clignote 1.6s steps(2, start) infinite; color: var(--ca-red); }
+@keyframes pord-clignote { to { visibility: hidden; } }
+
+/* ============================================================================
+   Fiche de Clarificateur
+   ========================================================================== */
+.pord-fiche .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.pord-fiche .window-content > form, .pord-fiche form.window-content { display: flex; flex-direction: column; }
+
+.pord-entete { flex: none; border-bottom: 2px solid var(--ca-red); background: linear-gradient(180deg, rgba(125,16,21,.25), transparent 70%); }
+
+.pord-identite { display: grid; grid-template-columns: 120px 1fr 110px; gap: 14px; padding: 12px 14px 8px; align-items: start; }
+
+.pord-portrait {
+  position: relative; display: block; width: 120px; height: 140px; cursor: pointer;
+  border: 3px solid var(--acc, #e0262e); background: var(--ca-noir);
+  clip-path: var(--ca-coupe); box-shadow: 0 0 14px color-mix(in srgb, var(--acc, #e0262e) 45%, transparent);
+}
+.pord-portrait.petit { width: 72px; height: 72px; border-width: 2px; }
+.pord-portrait img { width: 100%; height: 100%; object-fit: cover; border: 0; filter: contrast(1.05) saturate(.9); }
+.pord-portrait::after { content: ""; position: absolute; inset: 0; background: var(--ca-scan); pointer-events: none; }
+.pord-portrait-bande {
+  position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+  background: var(--acc, #e0262e); color: var(--acc-texte, #fff);
+  font-family: var(--ca-gros); font-size: 16px; letter-spacing: 3px; line-height: 20px;
+}
+
+.pord input.pord-nom, .pord .pord-nom {
+  width: 100%; height: auto; padding: 0 4px; margin: 0 0 8px;
+  background: transparent; border: 0; border-bottom: 1px dashed var(--ca-line); box-shadow: none;
+  font-family: var(--ca-gros); font-size: 44px; line-height: 1.05; letter-spacing: 2px; color: var(--ca-ink2);
+  text-shadow: 0 0 12px rgba(224,38,46,.35);
+}
+.pord input.pord-nom:focus { border-bottom-color: var(--ca-red); box-shadow: none; }
+
+.pord-champs-identite { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; }
+.pord .pord-champ { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pord .pord-champ > span {
+  font-family: var(--ca-titre); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ca-orange);
+}
+.pord .pord-champ input, .pord .pord-champ select { height: 28px; width: 100%; }
+.pord .pord-champ-acc select { border-left: 6px solid var(--acc, #e0262e); }
+
+.pord-clone { text-align: center; border: 1px solid var(--ca-line); background: var(--ca-voile); padding: 6px 4px; clip-path: var(--ca-coupe-petit); }
+.pord-clone-titre { font-family: var(--ca-titre); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--ca-orange); }
+.pord-clone-num { display: flex; justify-content: center; align-items: baseline; font-family: var(--ca-chiffre); color: var(--ca-ink2); }
+.pord .pord-clone-num input {
+  width: 46px; height: 46px; padding: 0; text-align: right; background: transparent; border: 0; box-shadow: none;
+  font-family: var(--ca-chiffre); font-size: 38px; font-weight: 700; color: var(--ca-ink2);
+}
+.pord-clone-num span { font-size: 16px; color: var(--ca-muted); }
+.pord-clone-pastilles { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.pord-clone-pastilles span { width: 10px; height: 10px; border: 1px solid var(--ca-line); background: var(--ca-case); transform: rotate(45deg); }
+.pord-clone-pastilles span.mort { background: var(--ca-faint); border-color: var(--ca-faint); opacity: .5; }
+.pord-clone-pastilles span.actuel { background: var(--ca-green); border-color: var(--ca-green); box-shadow: 0 0 6px var(--ca-green); }
+
+/* Jauges */
+.pord-jauges { display: grid; grid-template-columns: 1.3fr 1.2fr 1.2fr .7fr; gap: 8px; padding: 4px 14px 12px; }
+.pord-jauge {
+  background: linear-gradient(180deg, var(--ca-panel2), var(--ca-panel)); border: 1px solid var(--ca-line);
+  padding: 6px 8px 8px; clip-path: var(--ca-coupe-petit); position: relative;
+}
+.pord-jauge h3 {
+  margin: 0 0 6px; border: 0; padding: 0;
+  font-family: var(--ca-titre); font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--ca-orange);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.pord-jauge h3 small { font-family: var(--ca-chiffre); color: var(--ca-ink); letter-spacing: 0; }
+.pord-statut { font-size: 11px; color: var(--ca-muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; min-height: 14px; }
+.pord-statut b { color: var(--ca-red); }
+
+.pord-segments { display: flex; gap: 3px; }
+.pord .pord-segments button {
+  flex: 1; height: 26px; padding: 0; font-family: var(--ca-chiffre); font-size: 11px; line-height: 1;
+  background: var(--ca-case); color: var(--ca-faint); border-color: var(--ca-case-bord);
+}
+.pord .pord-segments button.rempli { background: linear-gradient(180deg, #2f9d5f, #1d6a3e); color: #d9ffe8; border-color: var(--ca-green); }
+.pord .pord-segments button.rempli:nth-last-child(-n+2) { background: linear-gradient(180deg, #c7801c, #7a4b0c); border-color: var(--ca-orange); color: #fff2dc; }
+.pord .pord-segments button.actif { box-shadow: 0 0 8px currentColor; outline: 1px solid #fff; }
+.pord .pord-segments button[data-valeur="0"].actif { background: var(--ca-red2); color: #fff; border-color: var(--ca-red); }
+
+.pord-etoiles-ligne { display: flex; gap: 4px; }
+.pord .pord-etoiles-ligne button {
+  flex: 1; height: 26px; padding: 0; background: var(--ca-case); border-color: var(--ca-case-bord); color: var(--ca-case-ink); font-size: 14px;
+}
+.pord .pord-etoiles-ligne button.active { color: var(--ca-amber); border-color: var(--ca-red); background: var(--ca-panel3); text-shadow: 0 0 8px var(--ca-orange); }
+.pord-etoiles.predecede { border-color: var(--ca-red); box-shadow: inset 0 0 18px rgba(224,38,46,.45); animation: pord-pulse 1.8s ease-in-out infinite; }
+@keyframes pord-pulse { 50% { box-shadow: inset 0 0 4px rgba(224,38,46,.2); } }
+.pord-seuil { font-size: 11px; color: var(--ca-red); margin-top: 2px; }
+
+.pord-pastilles { display: flex; flex-wrap: wrap; gap: 4px; }
+.pord .pord-pastilles button {
+  width: 18px; height: 18px; padding: 0; border-radius: 50%; background: var(--ca-case); border-color: var(--ca-case-bord);
+}
+.pord .pord-pastilles button.plein { background: radial-gradient(circle at 35% 35%, #9fd1ff, var(--ca-blue) 60%, #18407a); border-color: #8fc3ff; box-shadow: 0 0 6px rgba(58,134,232,.6); }
+.pord .pord-max { display: inline-flex; gap: 4px; align-items: center; font-size: 10px; color: var(--ca-faint); margin-top: 5px; text-transform: uppercase; }
+.pord .pord-max input { width: 40px; height: 20px; font-size: 11px; padding: 0 2px; }
+
+.pord .pord-xp input {
+  width: 100%; height: 42px; text-align: center; background: var(--ca-noir); border-color: var(--ca-line2);
+  font-family: var(--ca-chiffre); font-size: 24px; font-weight: 700; color: var(--ca-amber); text-shadow: 0 0 8px rgba(255,191,77,.5);
+}
+
+/* Onglets */
+.pord-onglets {
+  flex: none; display: flex; gap: 0; margin: 0; padding: 0 14px; border-bottom: 1px solid var(--ca-line);
+  background: var(--ca-voile);
+}
+.pord-onglets a {
+  padding: 7px 14px 6px; font-family: var(--ca-titre); font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ca-muted); border-bottom: 3px solid transparent; text-decoration: none;
+}
+.pord-onglets a:hover { color: var(--ca-ink2); text-shadow: 0 0 6px var(--ca-glow); }
+.pord-onglets a.active { color: var(--ca-ink2); border-bottom-color: var(--ca-red); background: linear-gradient(0deg, rgba(224,38,46,.18), transparent); }
+
+.pord-tab { display: none; padding: 12px 14px 16px; overflow-y: auto; flex: 1; min-height: 0; }
+.pord-tab.active { display: block; }
+
+/* Compétences */
+.pord-grille-attributs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pord-attribut { border: 1px solid var(--ca-line); background: color-mix(in srgb, var(--ca-panel) 85%, transparent); clip-path: var(--ca-coupe); }
+.pord-attribut > header {
+  display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 14px;
+  background: linear-gradient(90deg, var(--ca-attr-tete), transparent); border-bottom: 1px solid var(--ca-line2);
+}
+.pord-attribut-nom { font-family: var(--ca-gros); font-size: 24px; letter-spacing: 2px; color: var(--ca-ink2); cursor: pointer; }
+.pord-attribut-nom:hover { text-shadow: 0 0 8px var(--ca-glow); }
+.pord .pord-attribut > header input {
+  width: 44px; height: 34px; text-align: center; font-family: var(--ca-chiffre); font-size: 20px; font-weight: 700;
+  color: var(--ca-amber); background: var(--ca-noir); border-color: var(--ca-line2);
+}
+.pord-attribut ol { list-style: none; margin: 0; padding: 4px 8px 6px; }
+.pord-attribut li { display: grid; grid-template-columns: 1fr 46px 34px 28px; gap: 6px; align-items: center; padding: 3px 0; border-bottom: 1px dotted var(--ca-case-bord); }
+.pord-attribut li:last-child { border-bottom: 0; }
+.pord-comp-nom { font-family: var(--ca-titre); font-size: 14px; letter-spacing: .5px; cursor: pointer; color: var(--ca-ink); }
+.pord-comp-nom:hover { color: var(--ca-ink2); text-shadow: 0 0 6px var(--ca-glow); }
+.pord .pord-attribut li input { width: 46px; height: 26px; text-align: center; font-family: var(--ca-chiffre); font-size: 13px; }
+.pord-node {
+  font-family: var(--ca-chiffre); font-size: 13px; text-align: center; color: var(--ca-green);
+  border: 1px solid var(--ca-node-bord); background: var(--ca-node-bg); line-height: 24px;
+}
+.pord-node.negatif { color: var(--ca-red); border-color: var(--ca-line2); background: var(--ca-neg-bg); }
+.pord .pord-de { width: 28px; height: 26px; padding: 0; color: var(--ca-red); }
+.pord .pord-de:hover { background: var(--ca-red2); color: #fff; }
+
+/* Équipement */
+.pord-titre-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.pord-titre-section h3 { margin: 0; border: 0; font-family: var(--ca-gros); font-size: 24px; letter-spacing: 2px; color: var(--ca-ink2); }
+.pord-titre-section button { width: auto; height: 28px; padding: 0 10px; font-size: 12px; }
+.pord-objets { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ca-line); }
+.pord-objets li { display: grid; grid-template-columns: 32px 1fr 60px 110px 70px; gap: 8px; align-items: center; padding: 4px 8px; border-bottom: 1px solid var(--ca-case-bord); }
+.pord-objets li:nth-child(odd):not(.pord-objets-entete) { background: var(--ca-rayure); }
+.pord-objets-entete { font-family: var(--ca-titre); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ca-orange); background: var(--ca-voile); }
+.pord-objet-ligne img { width: 32px; height: 32px; border: 1px solid var(--ca-line); object-fit: cover; }
+.pord-objet-ligne a { cursor: pointer; font-family: var(--ca-titre); font-size: 14px; }
+.pord-objet-ligne a:hover { color: var(--ca-ink2); text-shadow: 0 0 6px var(--ca-glow); }
+.pord-assigne { color: var(--ca-blue); font-family: var(--ca-mono); text-transform: uppercase; font-size: 10px; }
+.pord-niveau { font-family: var(--ca-chiffre); text-align: center; color: var(--ca-amber); }
+.pord-pastille-acc { background: var(--acc); color: var(--acc-texte); text-align: center; font-family: var(--ca-gros); letter-spacing: 2px; font-size: 14px; }
+.pord-boutons { display: flex; gap: 4px; justify-content: flex-end; }
+.pord-boutons button { width: 28px; height: 26px; padding: 0; }
+.pord-vide { color: var(--ca-muted); font-style: italic; text-align: center; padding: 30px 0; border: 1px dashed var(--ca-line); }
+
+/* Blocs de texte */
+.pord .pord-bloc { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
+.pord .pord-bloc > span { font-family: var(--ca-titre); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ca-orange); }
+.pord .pord-bloc input { height: 28px; }
+.pord-plombs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pord-grille-secrets { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+.pord-secret { background: repeating-linear-gradient(-45deg, rgba(125,16,21,.06) 0 14px, transparent 14px 28px); }
+.pord-tampon {
+  display: inline-block; margin: 0 0 12px; padding: 3px 12px; transform: rotate(-1.5deg);
+  border: 3px double var(--ca-red); color: var(--ca-red); font-family: var(--ca-gros); font-size: 20px; letter-spacing: 3px;
+  text-shadow: 0 0 6px var(--ca-glow); opacity: .9;
+}
+
+/* Fiche d'objet */
+.pord-objet-corps { padding: 0 0 12px; }
+.pord-objet-corps > :not(.pord-ligne-sys) { margin-left: 14px; margin-right: 14px; }
+.pord-objet-tete { display: flex; gap: 12px; align-items: center; margin-top: 12px; margin-bottom: 10px; }
+.pord-objet-corps .pord-champs-identite { grid-template-columns: 1fr 1.4fr .8fr; margin-bottom: 10px; }
+.pord .pord-case { flex-direction: row; align-items: center; gap: 6px; }
+.pord .pord-champ.pord-case { flex-direction: column; align-items: flex-start; }
+
+/* ============================================================================
+   Fenêtre de jet
+   ========================================================================== */
+.pord-jet-form { display: flex; flex-direction: column; gap: 10px; }
+.pord-jet-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pord-jet-ligne.pord-jet-ligne2 { grid-template-columns: 1.6fr .7fr .7fr; }
+.pord-difficulte { display: flex; gap: 4px; border: 1px solid var(--ca-line); padding: 6px 8px; margin: 0; }
+.pord-difficulte legend { font-family: var(--ca-titre); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ca-orange); padding: 0 4px; }
+.pord-difficulte label { flex: 1; }
+.pord-difficulte input { display: none; }
+.pord-difficulte span {
+  display: block; text-align: center; padding: 4px 0; cursor: pointer; font-family: var(--ca-chiffre);
+  background: var(--ca-case); border: 1px solid var(--ca-case-bord); color: var(--ca-muted);
+}
+.pord-difficulte input:checked + span { background: var(--ca-red2); border-color: var(--ca-red); color: #fff; box-shadow: 0 0 6px var(--ca-glow); }
+.pord-apercu { display: flex; gap: 12px; align-items: center; padding: 8px 10px; background: var(--ca-noir); border: 1px solid var(--ca-line2); }
+.pord-apercu-titre { display: block; font-family: var(--ca-titre); font-size: 11px; letter-spacing: 3px; color: var(--ca-orange); text-align: center; }
+.pord-apercu-node { display: block; min-width: 64px; text-align: center; font-family: var(--ca-chiffre); font-size: 34px; font-weight: 700; color: var(--ca-green); text-shadow: 0 0 10px rgba(70,195,122,.5); }
+.pord-apercu-node.negatif { color: var(--ca-red); text-shadow: 0 0 10px var(--ca-glow); }
+.pord-apercu-texte { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.pord-apercu-texte small { color: var(--ca-muted); }
+
+/* ============================================================================
+   Carte de tchat
+   ========================================================================== */
+.pord-carte {
+  font-family: var(--ca-mono); color: var(--ca-ink);
+  background: var(--ca-scan), linear-gradient(180deg, var(--ca-carte1), var(--ca-carte2));
+  border: 1px solid var(--ca-line); border-left: 4px solid var(--ca-green);
+  clip-path: var(--ca-coupe-petit); margin: 2px 0; overflow: hidden;
+}
+.pord-carte.vu { border-left-color: var(--ca-red); }
+.pord-carte header { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--ca-line); }
+.pord-carte header img { width: 36px; height: 36px; object-fit: cover; border: 1px solid var(--ca-line); }
+.pord-carte-titre { font-family: var(--ca-gros); font-size: 19px; letter-spacing: 1.5px; color: var(--ca-ink2); line-height: 1.1; }
+.pord-carte-sous { font-size: 10px; color: var(--ca-muted); display: flex; flex-wrap: wrap; gap: 0 8px; }
+.pord-carte-node { text-align: center; font-family: var(--ca-chiffre); font-size: 22px; font-weight: 700; color: var(--ca-green); line-height: 1; }
+.pord-carte-node small { display: block; font-size: 8px; letter-spacing: 2px; color: var(--ca-orange); }
+.pord-carte-node.negatif { color: var(--ca-red); }
+.pord-des { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
+.pord-d {
+  width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--ca-chiffre); font-weight: 700; font-size: 13px;
+  background: var(--ca-de); border: 1px solid var(--ca-de-bord); color: var(--ca-de-ink); border-radius: 3px;
+}
+.pord-d.ok { background: var(--ca-ink); color: var(--ca-bg); border-color: var(--ca-ink2); box-shadow: 0 0 5px var(--ca-creux); }
+.pord-d.annule { background: var(--ca-panel3); color: var(--ca-red); border-color: var(--ca-line2); }
+.pord-d.ordi { background: #a3000c; color: #fff; border: 2px solid #000; box-shadow: 0 0 6px #a3000c; margin-left: 6px; }
+.pord-d.ordi.ok { outline: 2px solid var(--ca-blue); }
+.pord-d img { width: 20px; height: 20px; border: 0; background: #fff; border-radius: 2px; }
+.pord-bilan { display: flex; align-items: baseline; gap: 8px; padding: 0 8px 8px; flex-wrap: wrap; }
+.pord-bilan-n { font-family: var(--ca-chiffre); font-size: 28px; font-weight: 700; color: var(--ca-ink2); }
+.pord-bilan-texte { font-size: 11px; color: var(--ca-muted); text-transform: uppercase; }
+.pord-verdict { margin-left: auto; font-family: var(--ca-gros); font-size: 20px; letter-spacing: 2px; padding: 0 8px; }
+.pord-verdict.reussi { color: var(--ca-green); border: 1px solid var(--ca-green); }
+.pord-verdict.echec { color: var(--ca-red); border: 1px solid var(--ca-red); }
+.pord-verdict small { font-family: var(--ca-mono); font-size: 9px; letter-spacing: 0; }
+.pord-ordi-calme, .pord-ordi-vu { display: flex; gap: 8px; align-items: center; padding: 6px 8px; font-size: 11px; border-top: 1px solid var(--ca-line); }
+.pord-ordi-calme { color: var(--ca-muted); background: rgba(58,134,232,.08); }
+.pord-ordi-calme small, .pord-ordi-vu small { display: block; font-size: 10px; opacity: .8; }
+.pord-ordi-vu { background: linear-gradient(90deg, #7d1015, #3a0b0e); color: #fff; animation: pord-alerte 1s ease-in-out 3; }
+.pord-ordi-vu img { width: 34px; height: 34px; border: 0; background: #fff; border-radius: 50%; padding: 2px; animation: pord-oeil 1s ease-in-out 3; }
+.pord-ordi-vu b { font-family: var(--ca-gros); font-size: 20px; letter-spacing: 3px; font-weight: 400; }
+@keyframes pord-alerte { 50% { background: linear-gradient(90deg, #e0262e, #7d1015); } }
+@keyframes pord-oeil { 50% { transform: scale(1.15); box-shadow: 0 0 14px #fff; } }
+
+/* ============================================================================
+   Libellés, avertissement, bandeau
+   ========================================================================== */
+.pord-libelles .window-content { overflow: hidden; display: flex; flex-direction: column; }
+.pord-libelles-racine { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.pord-libelles-corps { flex: 1; overflow-y: auto; padding-right: 6px; }
+.pord-libelles-corps .pord-ligne-sys { margin: -12px -14px 10px; }
+.pord-libelles h3 { font-family: var(--ca-titre); color: var(--ca-orange); letter-spacing: 2px; text-transform: uppercase; font-size: 14px; border-bottom: 1px solid var(--ca-line2); margin: 14px 0 6px; }
+.pord-libelles-boutons { display: flex; gap: 6px; margin-bottom: 10px; }
+.pord-libelles-boutons button { flex: 1; font-size: 11px; }
+.pord-libelles-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pord-libelles-grille fieldset { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--ca-line); margin: 0; padding: 4px 6px 6px; }
+.pord-libelles-grille legend input { font-family: var(--ca-titre); color: var(--ca-amber); }
+.pord-libelles-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.pord-pied { flex: none; padding-top: 8px; }
+
+.pord-avertissement-corps { text-align: center; font-size: 13px; line-height: 1.5; }
+.pord-avertissement-oeil { width: 64px; height: 64px; border: 0; background: #fff; border-radius: 50%; padding: 4px; box-shadow: 0 0 16px var(--ca-glow); }
+.pord-avertissement-corps b { font-family: var(--ca-titre); font-size: 16px; letter-spacing: 1px; color: var(--ca-amber); }
+
+#pord-bandeau {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 70;
+  padding: 1px 14px; font-family: var(--ca-mono); font-size: 11px; letter-spacing: 2px; color: var(--ca-muted);
+  background: rgba(13,15,18,.85); border: 1px solid var(--ca-line2); border-top: 0; pointer-events: none;
+}
+#pord-bandeau b { color: var(--ca-red); font-weight: 400; }
+
+/* ============================================================================
+   0.2.0 : Réserve sur les cartes, annonces de l'Ordinateur, clones, dossier
+   ========================================================================== */
+.pord button[data-action="ok"]:hover:not(:disabled),
+.pord button[data-action="lancer"]:hover:not(:disabled),
+.pord .form-footer button[type="submit"]:hover:not(:disabled) { color: #fff; }
+
+/* Petits boutons de la fiche */
+.pord .pord-acc-ligne { display: flex; gap: 3px; }
+.pord .pord-acc-ligne select { flex: 1; min-width: 0; }
+.pord button.pord-mini { flex: none; width: 24px; height: 28px; padding: 0; font-size: 12px; }
+.pord .pord-clone-num input.pord-clone-max { width: 30px; height: 22px; font-size: 16px; font-weight: 400; color: var(--ca-muted); text-align: left; }
+.pord .pord-clone-num > span { font-size: 16px; color: var(--ca-muted); }
+.pord button.pord-clone-bouton {
+  margin-top: 6px; width: 100%; height: 24px; padding: 0 4px; font-size: 10px; letter-spacing: .5px; white-space: nowrap;
+}
+.pord button.pord-clone-bouton.urgent:not(:disabled) {
+  background: linear-gradient(180deg, #a01419, var(--ca-red2)); border-color: var(--ca-red); color: #fff;
+  animation: pord-pulse-bouton 1.4s ease-in-out infinite;
+}
+@keyframes pord-pulse-bouton { 50% { box-shadow: 0 0 12px var(--ca-glow); } }
+.pord button.pord-xp-bouton { margin-top: 4px; width: 100%; height: 22px; padding: 0; font-size: 10px; }
+.pord .pord-xp input { height: 34px; font-size: 20px; }
+.pord-aplomb.a-zero { border-color: var(--ca-red); box-shadow: inset 0 0 14px var(--ca-glow); }
+.pord-etoiles.predecede .pord-statut b { color: var(--ca-red); letter-spacing: 2px; }
+.pord .pord-etoiles-ligne button:disabled.active { opacity: 1; }
+.pord .pord-etoiles-ligne button:disabled { cursor: default; }
+
+/* Dossier de surveillance */
+.pord-historique { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ca-line); font-size: 12px; }
+.pord-historique li { display: grid; grid-template-columns: 22px 92px 1fr auto; gap: 8px; align-items: center; padding: 4px 8px; border-bottom: 1px solid var(--ca-case-bord); }
+.pord-historique li:nth-child(odd) { background: var(--ca-rayure); }
+.pord-historique li > i { text-align: center; color: var(--ca-orange); }
+.pord-historique li.type-etoile > i { color: var(--ca-amber); }
+.pord-historique li.type-aplomb > i { color: var(--ca-blue); }
+.pord-historique li.type-clone > i { color: var(--ca-green); }
+.pord-h-date { font-family: var(--ca-chiffre); font-size: 10px; color: var(--ca-muted); }
+.pord-h-texte { color: var(--ca-ink); }
+.pord-h-auteur { font-size: 10px; color: var(--ca-faint); text-transform: uppercase; letter-spacing: 1px; }
+.pord-dossier .pord-titre-section .pord-aide { margin: 0; }
+
+/* Fenêtres courtes (XP, clone, accréditation) */
+.application.pord.pord-dialogue-mini .window-content { padding: 12px 14px; }
+.pord-mini-form { display: flex; flex-direction: column; gap: 8px; }
+.pord-mini-form .pord-bloc { margin-bottom: 0; }
+.pord-raccourcis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.pord .pord-raccourcis button { height: 26px; padding: 0; font-family: var(--ca-chiffre); font-size: 11px; }
+.pord .pord-raccourcis button.plus { color: var(--ca-green); }
+.pord .pord-raccourcis button.moins { color: var(--ca-red); }
+.pord-case-ligne { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ca-ink); }
+.pord-case-ligne input { accent-color: var(--ca-red); margin: 0; }
+.pord-clone-annonce { text-align: center; padding: 8px; border: 1px solid var(--ca-line2); background: var(--ca-voile); }
+.pord-clone-annonce b { display: block; font-family: var(--ca-gros); font-size: 24px; letter-spacing: 2px; color: var(--ca-ink2); font-weight: 400; }
+.pord-clone-annonce small { color: var(--ca-muted); }
+.pord-alerte-texte { color: var(--ca-red); font-family: var(--ca-titre); font-size: 15px; text-align: center; }
+
+/* Carte de jet : ligne Réserve et boutons */
+.pord-reserve-ligne { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-top: 1px solid var(--ca-line); background: var(--ca-voile); }
+.pord-reserve-libelle { font-family: var(--ca-titre); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ca-orange); }
+.pord-reserve-n { margin-left: auto; font-family: var(--ca-chiffre); font-size: 12px; color: var(--ca-ink); }
+.pord-evt-pastilles { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.pord-evt-pastilles span { width: 10px; height: 10px; border-radius: 50%; background: var(--ca-case); border: 1px solid var(--ca-case-bord); }
+.pord-evt-pastilles span.plein { background: radial-gradient(circle at 35% 35%, #9fd1ff, #3a86e8 60%, #18407a); border-color: #5c9ee8; }
+.pord-evt-pastilles span.perdu { background: transparent; border: 1px dashed var(--ca-red); }
+.pord-actions { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; border-top: 1px solid var(--ca-line); }
+.pord-carte .pord-actions button {
+  flex: 1 1 auto; width: auto; min-width: 0; height: 24px; margin: 0; padding: 0 6px; line-height: 22px;
+  font-family: var(--ca-titre); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap;
+  background: linear-gradient(180deg, var(--ca-bouton1), var(--ca-bouton2)); color: var(--ca-ink); border: 1px solid var(--ca-line); border-radius: 0;
+}
+.pord-carte .pord-actions button small { font-family: var(--ca-chiffre); font-size: 10px; color: var(--ca-red); }
+.pord-carte .pord-actions button:hover:not(:disabled) { border-color: var(--ca-red); box-shadow: 0 0 6px var(--ca-glow); color: var(--ca-ink2); }
+.pord-carte .pord-actions button.mj { flex: 0 1 auto; border-style: dashed; }
+.pord-carte .pord-actions button.mj i { color: var(--ca-amber); }
+.pord-carte .pord-actions button[data-pord-action="clone"] { background: linear-gradient(180deg, #a01419, var(--ca-red2)); color: #fff; border-color: var(--ca-red); }
+.pord-etiquette { display: inline-block; padding: 0 5px; font-family: var(--ca-mono); font-size: 9px; letter-spacing: 1px; vertical-align: middle; color: var(--ca-orange); border: 1px solid var(--ca-orange); }
+.pord-carte.relance-faite .pord-des, .pord-carte.relance-faite .pord-bilan { opacity: .55; }
+.pord-carte.relance-faite .pord-bilan::after { content: "↻"; margin-left: 6px; font-family: var(--ca-chiffre); color: var(--ca-orange); }
+
+/* Annonces de l'Ordinateur */
+.pord-evt { border-left-color: var(--acc, var(--ca-green)); }
+.pord-evt.grave { border-left-color: var(--ca-red); }
+.pord-evt-tete {
+  display: flex; align-items: center; gap: 4px; padding: 3px 8px;
+  font-family: var(--ca-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ca-red); background: var(--ca-voile); border-bottom: 1px solid var(--ca-line2);
+}
+.pord-evt-acc { padding: 0 6px; background: var(--acc); color: var(--acc-texte); font-family: var(--ca-gros); font-size: 12px; letter-spacing: 2px; }
+.pord-evt header { grid-template-columns: 36px 1fr; }
+.pord-evt-ligne { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-bottom: 1px dotted var(--ca-case-bord); }
+.pord-evt-ligne:last-of-type { border-bottom: 0; }
+.pord-evt-icone { font-size: 18px; text-align: center; color: var(--ca-green); }
+.pord-evt-ligne.baisse .pord-evt-icone { color: var(--ca-red); }
+.pord-evt-ligne.etoile .pord-evt-icone { color: var(--ca-amber); }
+.pord-evt-ligne.etoile.baisse .pord-evt-icone { color: var(--ca-red); }
+.pord-evt-corps { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pord-evt-corps b { font-family: var(--ca-gros); font-size: 19px; font-weight: 400; letter-spacing: 1.5px; line-height: 1; color: var(--ca-ink2); }
+.pord-evt-corps small { font-size: 10px; color: var(--ca-muted); }
+.pord-evt-valeur { font-family: var(--ca-chiffre); font-size: 18px; font-weight: 700; color: var(--ca-ink2); }
+.pord-evt-etoiles { display: inline-flex; gap: 3px; font-size: 13px; color: var(--ca-case-ink); }
+.pord-evt-etoiles i.active { color: var(--ca-amber); }
+.pord-evt-etoiles i.nouvelle { color: var(--ca-red); text-shadow: 0 0 6px var(--ca-glow); animation: pord-oeil 1s ease-in-out 3; }
+.pord-evt-accs { display: inline-flex; gap: 6px; align-items: center; color: var(--ca-muted); }
+.pord-badge { padding: 0 8px; background: var(--acc); color: var(--acc-texte); font-family: var(--ca-gros); font-size: 14px; letter-spacing: 2px; border: 1px solid var(--ca-line); }
+.pord-evt .pord-clone-pastilles { justify-content: flex-start; margin: 2px 0 0 2px; }
+.pord-evt-raison { padding: 4px 8px 6px; font-size: 11px; font-style: italic; color: var(--ca-ink); border-top: 1px solid var(--ca-line); }
+.pord-evt-raison i { color: var(--ca-faint); font-size: 9px; }
+.pord-oeil-grand {
+  flex: none; display: inline-block; width: 30px; height: 20px; border: 2px solid #fff; border-radius: 75% 0; transform: rotate(45deg) scale(.8);
+  background: radial-gradient(circle, #e0262e 0 30%, #000 31% 45%, #fff 46%);
+}
+
+/* ============================================================================
+   0.3.0 : Sons du jeu, Console de l'Ordinateur
+   ========================================================================== */
+.pord-sons-general { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 8px; }
+.pord-sons-general input[type="range"] { accent-color: var(--ca-red); width: 100%; }
+.pord-sons-liste { display: flex; flex-direction: column; gap: 6px; }
+.pord-son-ligne { border: 1px solid var(--ca-line); background: var(--ca-voile); padding: 4px 6px 6px; }
+.pord-son-tete { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.pord-son-tete > i { width: 18px; text-align: center; color: var(--ca-orange); }
+.pord-son-tete b { font-family: var(--ca-titre); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; font-size: 12px; color: var(--ca-ink2); }
+.pord-son-tete small { font-size: 10px; color: var(--ca-muted); }
+.pord-son-tete button.pord-mini { height: 22px; }
+.pord-son-ligne textarea { width: 100%; font-size: 11px; line-height: 1.35; padding: 3px 6px; resize: vertical; min-height: 24px; }
+
+.application.pord.pord-console .window-content { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.pord-console-racine { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.pord-console-barre { display: flex; gap: 4px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--ca-line); }
+.pord-console-dossier { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--ca-muted); }
+.pord-console-sections { display: flex; flex-wrap: wrap; gap: 0; padding: 0 10px; border-bottom: 1px solid var(--ca-line); background: var(--ca-voile); }
+.pord-console-sections a { padding: 6px 10px 5px; font-family: var(--ca-titre); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ca-muted); border-bottom: 3px solid transparent; cursor: pointer; }
+.pord-console-sections a.active { color: var(--ca-ink2); border-bottom-color: var(--ca-red); }
+.pord-console-sections a small { font-family: var(--ca-chiffre); font-size: 9px; color: var(--ca-faint); }
+.pord-console-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-content: start; }
+.pord-console-son { display: flex; gap: 3px; }
+.pord .pord-console-son button.pord-console-diffuser {
+  flex: 1; min-width: 0; height: 30px; padding: 0 8px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--ca-titre); font-size: 12px; letter-spacing: .5px; text-transform: none;
+}
+.pord .pord-console-son button.pord-console-diffuser i { color: var(--ca-red); margin-right: 4px; }
+.pord .pord-console-son button.pord-console-diffuser.joue { background: linear-gradient(180deg, #a01419, var(--ca-red2)); color: #fff; box-shadow: 0 0 10px var(--ca-glow); }
+.pord .pord-console-son button.pord-console-diffuser.joue i { color: #fff; }
+.pord .pord-console-son button.pord-mini { height: 30px; }
+.pord-console-pied { flex: none; margin: 0; padding: 6px 10px; border-top: 1px solid var(--ca-line); }
+.pord-console .pord-vide { margin: 20px; }
+
+/* 0.3.2 : jet en deux clics (Attribut puis Compétence) */
+.pord-jet-resume { font-family: var(--ca-gros); font-size: 26px; letter-spacing: 2px; color: var(--ca-ink2); text-align: center; padding: 2px 0; border-bottom: 1px solid var(--ca-line2); }
+.pord-jet-resume:empty { display: none; }
+.pord-jet-changer > summary { cursor: pointer; font-size: 11px; color: var(--ca-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.pord-jet-changer[open] > summary { color: var(--ca-orange); }
+.pord-attribut-valeur {
+  display: inline-block; width: 44px; height: 34px; line-height: 34px; text-align: center; font-family: var(--ca-chiffre); font-size: 20px; font-weight: 700;
+  color: var(--ca-amber); background: var(--ca-noir); border: 1px solid var(--ca-line2); cursor: help;
+}
+.pord-attribut.arme { border-color: var(--ca-amber); box-shadow: 0 0 0 1px var(--ca-amber), 0 0 14px var(--ca-glow); }
+.pord-attribut.arme > header { background: linear-gradient(90deg, var(--ca-red), transparent); }
+.pord-attribut.arme .pord-attribut-nom { color: #fff; text-shadow: 0 0 8px var(--ca-amber); }
+.pord-attribut.arme .pord-attribut-nom::before { content: "▶ "; color: var(--ca-amber); }
+.pord-grille-attributs.arme .pord-comp-nom { color: var(--ca-ink2); text-decoration: underline dotted var(--ca-amber); text-underline-offset: 3px; }
+.pord-arme-aide { color: var(--ca-amber); font-weight: 600; }
+
+/* 0.3.3 : retourner un dé */
+.pord-d.cliquable { cursor: pointer; transition: transform .1s; }
+.pord-d.cliquable:hover { transform: translateY(-2px) scale(1.08); outline: 2px solid var(--ca-amber); }
+.pord-d.retourne { flex-direction: column; line-height: 1; gap: 0; }
+.pord-d.retourne s { font-size: 8px; opacity: .7; }
+.pord-d.retourne b { font-size: 13px; }
+.pord-d.retourne.ok { box-shadow: 0 0 0 2px var(--ca-amber); }
+.pord-d.retourne:not(.ok) { box-shadow: 0 0 0 2px var(--ca-red); }
+.pord-retours { list-style: none; margin: 0; padding: 2px 8px 6px; font-size: 10px; color: var(--ca-amber); }
+.pord-astuce { flex: 1 1 100%; font-size: 10px; color: var(--ca-muted); }
+.pord-astuce i { color: var(--ca-amber); }
+
+/* ===== 0.4.0 : outils du MJ (macros) ===== */
+.pord-outil .pord-outil-cibles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; margin: 4px 0; }
+.pord-outil .pord-outil-cible { display: flex; align-items: center; gap: 6px; padding: 3px 6px; background: var(--ca-case); border: 1px solid var(--ca-case-bord); color: var(--ca-case-ink); cursor: pointer; }
+.pord-outil .pord-outil-cible img { width: 24px; height: 24px; object-fit: cover; border: 1px solid var(--ca-line); }
+.pord-outil .pord-outil-cible small { opacity: .75; }
+.pord-outil .pord-outil-pastille { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ca-line); flex: none; }
+.pord-outil .pord-outil-radio { display: flex; align-items: center; gap: 6px; margin: 2px 0; color: var(--ca-ink); }
+.pord-outil .pord-outil-champ .pord-raccourcis { display: flex; gap: 3px; flex-wrap: wrap; }
+.pord-outil .pord-outil-champ small { color: var(--ca-muted); }
+.pord-outil-texte { padding: 6px 8px; font-size: 14px; line-height: 1.35; color: var(--ca-ink); }
+.pord-outil-message.grave { border-color: var(--ca-red); box-shadow: 0 0 0 2px var(--ca-red) inset, 0 0 12px var(--ca-glow); }
+.pord-outil-message.grave .pord-outil-texte { font-weight: bold; }
+.pord-outil-note .pord-evt-tete i { margin-right: 4px; }
+.pord-outil-auto { padding: 2px 8px 6px; font-size: 11px; color: var(--ca-red); letter-spacing: 1px; text-transform: uppercase; }
+.pord-outil-rapport-ligne { display: flex; gap: 8px; padding: 6px 8px; border-left: 5px solid var(--acc); border-top: 1px solid var(--ca-line); color: var(--ca-ink); }
+.pord-outil-rapport-ligne img { width: 42px; height: 42px; object-fit: cover; border: 1px solid var(--ca-line); flex: none; }
+.pord-outil-rapport-ligne.predecede { background: var(--ca-neg-bg); }
+.pord-outil-rapport-corps { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pord-outil-rapport-corps small { color: var(--ca-muted); }
+.pord-outil-rapport .pord-clone-pastilles { display: inline-flex; margin: 0 0 0 6px; }
+
+/* ===== 0.5.0 : la fiche prend la couleur de l'accréditation =====
+   --acc / --acc-texte / --acc-fonce / --acc-vif sont posées sur la fenêtre par la fiche (scripts/fiche-clarificateur.mjs). */
+.pord-fiche { --acc-ligne: var(--acc-vif, var(--ca-red)); }
+body.pord-clair .pord-fiche { --acc-ligne: var(--acc-fonce, var(--ca-red)); }
+.application.pord.pord-fiche { border-color: var(--acc-ligne); box-shadow: 0 0 0 1px var(--acc-ligne), 0 8px 30px rgba(0,0,0,.55); }
+.application.pord.pord-fiche .window-header {
+  background: linear-gradient(90deg, var(--acc-fonce, var(--ca-red2)) 0%, color-mix(in srgb, var(--acc-fonce, var(--ca-red2)) 65%, #000) 100%);
+  border-bottom-color: var(--acc-ligne);
+}
+.pord-fiche .pord-entete { border-bottom-color: var(--acc-ligne); background: linear-gradient(180deg, color-mix(in srgb, var(--acc-vif, #e0262e) 30%, transparent), transparent 80%); }
+.pord-fiche .pord-ligne-sys { color: var(--acc-ligne); border-bottom-color: color-mix(in srgb, var(--acc-ligne) 55%, transparent); }
+.pord-fiche .pord-clignote { color: var(--acc-ligne); }
+.pord-fiche .pord-onglets a.active { border-bottom-color: var(--acc-ligne); background: linear-gradient(0deg, color-mix(in srgb, var(--acc-vif, #e0262e) 22%, transparent), transparent); }
+.pord-fiche .pord-jauge { border-top: 3px solid var(--acc-ligne); }
+.pord-fiche .pord-jauge h3 { color: var(--acc-ligne); }
+.pord-fiche .pord-attribut { border-left: 4px solid var(--acc-ligne); }
+.pord-fiche .pord-attribut > header { background: linear-gradient(90deg, color-mix(in srgb, var(--acc-vif, #e0262e) 30%, var(--ca-panel2)), transparent); border-bottom-color: var(--acc-ligne); }
+.pord-fiche .pord-portrait { border-color: var(--acc-ligne); }

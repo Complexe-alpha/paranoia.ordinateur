@@ -1,0 +1,51 @@
+// Réglages personnels automatiques.
+// Si le MJ dépose un fichier Data/paranoia-ordinateur-perso/reglages.json (hors du système,
+// jamais distribué), ses libellés et ses sons sont appliqués tout seuls à chaque monde
+// qui n'a pas encore ses propres réglages. Un réglage déjà enregistré dans le monde n'est jamais écrasé.
+import { ID } from "./commun.mjs";
+import { nettoyer } from "./libelles.mjs";
+import { nettoyerSons } from "./sons.mjs";
+
+export const FICHIER_PERSO = "paranoia-ordinateur-perso/reglages.json";
+
+/** Le réglage a-t-il déjà été enregistré dans ce monde ? */
+export function dejaRegle(cle, valeur) {
+  try {
+    const st = game.settings.storage.get("world");
+    const s = st?.getSetting?.(`${ID}.${cle}`) ?? st?.find?.(x => x.key === `${ID}.${cle}`);
+    if (s) return true;
+  } catch { /* stockage inaccessible : on se fie à la valeur */ }
+  if (valeur && typeof valeur === "object") {
+    if (cle === "libelles") return Object.keys(valeur).length > 0;
+    if (cle === "sons") return Object.values(valeur.evenements ?? {}).some(l => l?.length) || !!valeur.console;
+  }
+  return false;
+}
+
+/** Ce qu'il faut appliquer (pur, testable). */
+export function aAppliquer(perso, etat) {
+  const out = {};
+  if (perso?.libelles && !etat.libelles) out.libelles = nettoyer(perso.libelles);
+  if (perso?.sons && !etat.sons) out.sons = nettoyerSons(perso.sons);
+  return out;
+}
+
+export async function appliquerReglagesPerso() {
+  if (!game.user.isGM) return;
+  let perso;
+  try {
+    const url = foundry.utils.getRoute(FICHIER_PERSO);
+    const r = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) return;
+    perso = await r.json();
+  } catch { return; }
+  const etat = {
+    libelles: dejaRegle("libelles", game.settings.get(ID, "libelles")),
+    sons: dejaRegle("sons", game.settings.get(ID, "sons")),
+  };
+  const maj = aAppliquer(perso, etat);
+  const faits = [];
+  if (maj.libelles) { await game.settings.set(ID, "libelles", maj.libelles); faits.push(game.i18n.localize("PORD.Perso.Libelles")); }
+  if (maj.sons) { await game.settings.set(ID, "sons", maj.sons); faits.push(game.i18n.localize("PORD.Perso.Sons")); }
+  if (faits.length) ui.notifications.info(game.i18n.format("PORD.Perso.Appliques", { quoi: faits.join(", ") }));
+}

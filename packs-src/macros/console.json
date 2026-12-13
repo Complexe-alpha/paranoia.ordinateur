@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroConsole",
+ "name": "🎛️ Console de l'Ordinateur",
+ "type": "script",
+ "img": "icons/svg/radiation.svg",
+ "command": "// 🎛️ Console de l'Ordinateur — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.ouvrirConsole();\n",
+ "scope": "global",
+ "sort": 600000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "console"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroConsole"
+}

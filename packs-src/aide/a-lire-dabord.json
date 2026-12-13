@@ -1,0 +1,32 @@
+{
+ "_id": "pordAideLireDabo",
+ "name": "Paranoia : l'Ordinateur · À lire d'abord",
+ "pages": [
+  {
+   "_id": "pordAidePage0001",
+   "name": "À lire d'abord",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<h1>Paranoia : l'Ordinateur</h1>\n<p><strong>Système de jeu non officiel pour Foundry VTT. Il nécessite le livre de base du jeu de rôle Paranoia.</strong></p>\n<p>Projet de fans, non affilié à Mongoose Publishing ni aux auteurs de Paranoia. Aucun contenu officiel n'est inclus : ni règles, ni libellés de règles, ni scénarios, ni personnages, ni illustrations. Chaque MJ saisit ces contenus à partir de ses propres livres.</p>\n<h2>Ce que fait le système</h2>\n<ul>\n<li>Fiche de Clarificateur avec jauges cliquables (santé, étoiles, réserve, XP), numéro de clone et accréditation.</li>\n<li>Jet de compétence : NODE calculé (attribut + compétence + objet + modificateur − blessures), dé de l'Ordinateur, seuil d'attention selon les étoiles, carte de tchat.</li>\n<li>Thème « Complexe Alpha » pour toute l'interface (réglage par ordinateur).</li>\n<li>Version 0.2 : boutons sur les cartes de jet (Relancer, Dépenser 1 point de Réserve ; pour le MJ : +1 Réserve, +1 étoile, XP), annonces de l'Ordinateur dans le tchat, bouton Clone suivant, onglet Dossier (journal de surveillance), fiches claires ou sombres.</li>\n</ul>\n<h2>Qui fait quoi</h2>\n<ul>\n<li>Les joueurs gèrent leur Santé et leur Réserve, lancent les jets et peuvent passer au clone suivant.</li>\n<li>Le MJ (l'Ordinateur) seul change les étoiles, l'accréditation, les XP et le nombre de clones. Réglage « Les joueurs modifient eux-mêmes… » pour lever cette limite.</li>\n<li>Ce que coûte ou rapporte la Réserve dépend de vos règles : le système ne fait que tenir les comptes.</li>\n</ul>\n<h2>Pour commencer</h2>\n<ol>\n<li>Paramètres du jeu &gt; Configurer les paramètres &gt; Paranoia : l'Ordinateur &gt; <strong>Libellés du jeu</strong> : saisissez les noms d'attributs, de compétences et de statuts de votre livre, ou importez un fichier JSON préparé.</li>\n<li>Créez un acteur de type Clarificateur. Un nom de la forme Prénom-R-SEC-1 règle tout seul l'accréditation et le numéro de clone.</li>\n<li>Cliquez sur une compétence de la fiche pour lancer un jet.</li>\n</ol>\n<p>Code sous licence MIT. Polices sous SIL Open Font License (Oswald, Share Tech Mono, Bebas Neue, Orbitron).</p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0001"
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 2
+ },
+ "flags": {},
+ "_key": "!journal!pordAideLireDabo"
+}

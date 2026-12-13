@@ -1,0 +1,70 @@
+# Paranoia : l'Ordinateur (système non officiel pour Foundry VTT)
+
+**Nécessite le livre de base du jeu de rôle Paranoia.** Projet de fans, non affilié à Mongoose Publishing ni aux auteurs de Paranoia. Aucun contenu officiel n'est inclus : ni règles, ni termes de règles, ni scénarios, ni personnages, ni illustrations. Chaque MJ saisit ses contenus à partir de ses propres livres (réglage « Libellés du jeu », acteurs, objets, journaux).
+
+## Installation
+
+Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer un système > champ « URL du manifeste » :
+
+`https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/latest/download/system.json`
+
+Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
+
+## Version 0.6.0 (import de PDF)
+
+- Bouton « Importer un PDF » dans l'onglet Acteurs (MJ) et macro du compendium : choisissez un PDF que vous possédez, contenant des feuilles de Clarificateur prétirés. Le fichier est lu sur votre ordinateur (pdf.js, licence Apache 2.0, dans lib/pdfjs), rien n'est envoyé.
+- Le système ne contient aucun texte du livre : il reconnaît les titres de la feuille par empreinte, et tout ce qu'il importe (noms, compétences, groupe de service, plombs, XP, réserve, équipement attribué, face cachée, notes) est lu dans votre PDF.
+- Option : reprendre dans les Libellés du jeu les noms d'attributs et de compétences lus dans le PDF (seulement ceux encore neutres). Les fiches du même nom peuvent être mises à jour.
+
+## Version 0.5.0 (couleurs)
+
+- Palette claire « clinique » (blanc froid, gris-bleu, rouge de l'Ordinateur), désormais par défaut, pour les fiches, les cartes et toute l'interface. Le sombre reste disponible (réglage Couleurs).
+- La fiche de Clarificateur prend la couleur de son accréditation (barre de titre, cadre, en-tête, jauges, onglets, attributs).
+
+## Version 0.4.0 (macros de l'Ordinateur)
+
+- Compendium « Macros de l'Ordinateur » : Message de l'Ordinateur, Récompense / sanction, Clone suivant, Rapport rapide, Note privée (autodestruction), Console de l'Ordinateur, Jet du personnage. Toutes passent par les règles du système (`game.system.api.outils`).
+- À l'ouverture du monde, le MJ reçoit ces macros dans le dossier « Macros de l'Ordinateur », sans rien importer.
+- Dossier personnel facultatif : `Data/paranoia-ordinateur-perso/macros/index.json` (`{ "dossier": "Mes macros", "macros": [{ "cle", "nom", "img", "fichier", "dossier" }] }`) et les fichiers `.js` à côté. Ces macros privées sont rangées dans leur propre dossier (sous-dossiers possibles).
+- Une macro supprimée n'est jamais recréée, une macro modifiée à la main n'est jamais écrasée, une macro intacte suit les mises à jour. Réglage « Installer les macros automatiquement » pour tout couper.
+
+## Version 0.3.3
+- Cartes de jet : cliquer sur un dé le retourne (réussite ↔ échec) contre 1 point de réserve. N'importe quel joueur, sur n'importe quel jet, autant de fois qu'il a de points ; le dé de l'Ordinateur aussi (son attention reste). Le MJ connecté applique ; l'historique s'affiche sur la carte. Remplace le bouton Relancer.
+
+## Version 0.3.2
+- Jet en deux clics comme sur la feuille : clic sur un Attribut (il s'allume), puis sur n'importe quelle Compétence ; la fenêtre ne demande plus que la Difficulté. Re-clic sur l'Attribut : jet d'Attribut seul. Pendant le choix, la colonne NODE se calcule avec l'Attribut choisi.
+- Attributs calculés automatiquement : nombre de Compétences strictement positives de leur colonne.
+
+## Version 0.3.1
+- Réglages personnels automatiques : un fichier `Data/paranoia-ordinateur-perso/reglages.json` (hors du système) contenant `{ "libelles": {…}, "sons": {…} }` est appliqué tout seul, au chargement par le MJ, à chaque monde qui n'a pas encore ses propres libellés ou sons. Rien n'est jamais écrasé.
+
+## Version 0.3.0
+- Sons du jeu (Paramètres > Paranoia : l'Ordinateur) : un ou plusieurs fichiers audio par événement (l'Ordinateur vous a vu, étoile, dossier clos, réserve à zéro ou dépensée, XP, amende, promotion, rétrogradation, clone, plus de clone), tirés au hasard et joués chez toute la table ; import/export JSON. Aucun son fourni à part le carillon.
+- Console de l'Ordinateur (MJ, Ctrl+Maj+O) : pupitre qui diffuse à toute la table les sons d'un dossier ; les sous-dossiers deviennent des onglets.
+- API : `game.system.api.ouvrirConsole()`, `game.system.api.jouer(chemin)`.
+
+## Version 0.2.1
+- Les bulles d'aide des boutons des cartes reprennent le libellé de la jauge (par exemple celui que vous avez saisi dans Libellés du jeu).
+
+## Version 0.2.0 (lot 2)
+- Classe d'acteur maison : Réserve (gagner, dépenser), étoiles (la 5e clôt le dossier du clone), XP (crédit et amende), accréditation (promotion, rétrogradation) et clone suivant sont codés une seule fois ; la fiche, les cartes de tchat, les barres de jeton et les macros passent par elle.
+- Étoiles, accréditation, XP et nombre de clones : réservés au MJ (réglage pour l'ouvrir aux joueurs).
+- Cartes de jet : Réserve actuelle, boutons Relancer (−1, une fois), Dépenser 1 ; boutons MJ +1 Réserve, +1 étoile, XP.
+- Annonces de l'Ordinateur dans le tchat à chaque changement (réglage : tous, MJ et joueur concerné, aucune).
+- Bouton Clone suivant (numéro, nom « …-n », Santé et Réserve remises au maximum, étoiles au choix du MJ).
+- Onglet Dossier : journal de surveillance (40 derniers événements).
+- Migrations : numéro de schéma du monde ; les fiches 0.1 sont converties au premier chargement par le MJ.
+- Couleurs des fiches et cartes : automatique, sombre (terminal) ou clair (formulaire administratif), lisibles dans les deux schémas de Foundry.
+- Macros : `game.system.api` (ouvrirJet, dialogueXP, dialogueClone, dialogueAccreditation, migrerMonde…) et méthodes de l'acteur : `actor.depenserAplomb(1)`, `actor.gagnerAplomb(1)`, `actor.ajouterEtoile(1)`, `actor.crediterXP(50, { raison })`, `actor.promouvoir()`, `actor.retrograder()`, `actor.passerAuCloneSuivant()`.
+
+## Version 0.1.1
+- Thème lisible quel que soit le schéma de couleurs de Foundry (clair ou sombre) : libellés, aides, boutons, onglets, barre latérale, menus et champs restent clairs sur fond sombre.
+
+## Version 0.1.0 (lot 1)
+- Type d'acteur Clarificateur, type d'objet Équipement (noms de champs compatibles avec le système « paranoia » d'OtherwiseJunk, pour une conversion future).
+- Fiche « terminal du Complexe Alpha » : jauges cliquables, clone n°, accréditation colorée, onglets Compétences / Équipement / Mission / Face cachée.
+- Jet de compétence : NODE automatique, dé de l'Ordinateur, seuil d'attention selon les étoiles (6, 5-6, 4-6, 3-6, 2-6), carte de tchat, carillon.
+- Libellés de jeu modifiables, importables et exportables en JSON (neutres par défaut).
+- Thème global « Complexe Alpha » (réglage client) et bandeau d'état.
+
+Foundry v13 minimum, vérifié pour v14. Code sous licence MIT, polices sous SIL OFL.

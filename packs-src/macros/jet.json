@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroJet0000",
+ "name": "🎲 Jet du personnage",
+ "type": "script",
+ "img": "icons/svg/d20-grey.svg",
+ "command": "// 🎲 Jet du personnage : ouvre la fenêtre de jet du jeton sélectionné (ou de votre personnage).\nconst api = game.system.api;\nif (!api?.ouvrirJet) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nconst actor = canvas?.tokens?.controlled?.[0]?.actor ?? game.user.character;\nif (actor?.type !== \"clarificateur\") return ui.notifications.warn(\"Sélectionnez le jeton d'un Clarificateur.\");\nreturn api.ouvrirJet(actor);\n",
+ "scope": "global",
+ "sort": 700000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "jet"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroJet0000"
+}

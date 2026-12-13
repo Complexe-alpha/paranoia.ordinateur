@@ -1,0 +1,36 @@
+<div class="pord-libelles-racine">
+<div class="pord-libelles-corps">
+  <div class="pord-ligne-sys"><span class="pord-oeil-mini"></span><span>{{localize "PORD.Libelles.Titre"}}</span></div>
+  <p class="pord-aide">{{localize "PORD.Libelles.Explication"}}</p>
+  <div class="pord-libelles-boutons">
+    <button type="button" data-action="importer"><i class="fa-solid fa-file-import"></i> {{localize "PORD.Libelles.Importer"}}</button>
+    <button type="button" data-action="exporter"><i class="fa-solid fa-file-export"></i> {{localize "PORD.Libelles.Exporter"}}</button>
+    <button type="button" data-action="neutres"><i class="fa-solid fa-eraser"></i> {{localize "PORD.Libelles.Neutres"}}</button>
+  </div>
+  <label class="pord-champ"><span>{{localize "PORD.Libelles.NomJeu"}}</span><input type="text" name="nomJeu" value="{{L.nomJeu}}" placeholder="{{N.nomJeu}}"></label>
+  <h3>{{localize "PORD.Libelles.Attributs"}}</h3>
+  <div class="pord-libelles-grille">
+    {{#each attributs}}
+    <fieldset>
+      <legend><input type="text" name="attributs.{{cle}}" value="{{valeur}}" placeholder="{{neutre}}"></legend>
+      {{#each competences}}<input type="text" name="competences.{{cle}}" value="{{valeur}}" placeholder="{{neutre}}">{{/each}}
+    </fieldset>
+    {{/each}}
+  </div>
+  <h3>{{localize "PORD.Libelles.Champs"}}</h3>
+  <div class="pord-libelles-liste">
+    {{#each champs}}<label class="pord-champ"><span>{{neutre}}</span><input type="text" name="champs.{{cle}}" value="{{valeur}}" placeholder="{{neutre}}"></label>{{/each}}
+  </div>
+  <h3>{{localize "PORD.Libelles.Sante"}}</h3>
+  <div class="pord-libelles-liste">
+    {{#each sante}}<label class="pord-champ"><span>{{i}}</span><input type="text" name="sante.{{i}}" value="{{valeur}}" placeholder="{{neutre}}"></label>{{/each}}
+  </div>
+  <h3>{{localize "PORD.Libelles.Drapeau"}}</h3>
+  <div class="pord-libelles-liste">
+    {{#each drapeau}}<label class="pord-champ"><span>{{i}} ★</span><input type="text" name="drapeau.{{i}}" value="{{valeur}}" placeholder="{{neutre}}"></label>{{/each}}
+  </div>
+</div>
+<footer class="form-footer pord-pied">
+  <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "PORD.Libelles.Enregistrer"}}</button>
+</footer>
+</div>

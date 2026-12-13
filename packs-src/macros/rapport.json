@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroRapport",
+ "name": "📊 Rapport rapide",
+ "type": "script",
+ "img": "icons/svg/book.svg",
+ "command": "// 📊 Rapport rapide — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.rapport();\n",
+ "scope": "global",
+ "sort": 400000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "rapport"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroRapport"
+}

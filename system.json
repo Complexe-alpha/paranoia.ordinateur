@@ -1,0 +1,89 @@
+{
+  "id": "paranoia-ordinateur",
+  "title": "Paranoia : l'Ordinateur (non officiel)",
+  "description": "Système de jeu non officiel pour Foundry VTT, inspiré du jeu de rôle Paranoia. Fournit uniquement la mécanique et l'interface (fiche de Clarificateur, jet avec dé de l'Ordinateur, thème Complexe Alpha). Aucun contenu officiel n'est inclus : nécessite le livre de base, dont chaque MJ saisit lui-même règles, libellés, personnages et scénarios. Non affilié à Mongoose Publishing ni aux auteurs de Paranoia.",
+  "version": "0.6.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Pascal (MJ)"
+    }
+  ],
+  "esmodules": [
+    "scripts/systeme.mjs"
+  ],
+  "styles": [
+    "styles/systeme.css",
+    "styles/theme-global.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "clarificateur": {}
+    },
+    "Item": {
+      "equipement": {}
+    }
+  },
+  "packs": [
+    {
+      "name": "aide",
+      "label": "Paranoia : l'Ordinateur · À lire d'abord",
+      "path": "packs/aide",
+      "type": "JournalEntry",
+      "system": "paranoia-ordinateur",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "macros",
+      "label": "Paranoia : l'Ordinateur · Macros de l'Ordinateur",
+      "path": "packs/macros-060",
+      "type": "Macro",
+      "system": "paranoia-ordinateur",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "moxie",
+  "socket": true,
+  "license": "LICENSE.txt",
+  "readme": "README.md",
+  "packFolders": [
+    {
+      "name": "Paranoia : l'Ordinateur",
+      "color": "#7a0c10",
+      "packs": [
+        "aide",
+        "macros"
+      ]
+    }
+  ],
+  "url": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur",
+  "manifest": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/latest/download/system.json",
+  "download": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/releases/download/v0.6.0/paranoia-ordinateur.zip",
+  "bugs": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/issues"
+}

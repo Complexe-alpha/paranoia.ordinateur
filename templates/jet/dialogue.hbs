@@ -1,0 +1,45 @@
+<div class="pord-jet-form">
+  <div class="pord-jet-resume">{{resume}}</div>
+  <details class="pord-jet-changer" {{#unless resume}}open{{/unless}}>
+  <summary>{{localize "PORD.Jet.Changer"}}</summary>
+  <div class="pord-jet-ligne">
+    <label class="pord-champ"><span>{{localize "PORD.Jet.Attribut"}}</span>
+      <select name="attribut">
+        {{#each attributs}}<option value="{{cle}}" {{#if choisi}}selected{{/if}}>{{label}} ({{value}})</option>{{/each}}
+      </select></label>
+    <label class="pord-champ"><span>{{localize "PORD.Jet.Competence"}}</span>
+      <select name="competence">
+        <option value="">{{localize "PORD.Jet.SansCompetence"}}</option>
+        {{#each attributs}}<optgroup label="{{label}}">
+          {{#each competences}}<option value="{{cle}}" {{#if choisi}}selected{{/if}}>{{label}} ({{value}})</option>{{/each}}
+        </optgroup>{{/each}}
+      </select></label>
+  </div>
+  </details>
+  <div class="pord-jet-ligne pord-jet-ligne2">
+    <label class="pord-champ"><span>{{localize "PORD.Jet.Objet"}}</span>
+      <select name="objetId">
+        <option value="">{{localize "PORD.Jet.SansObjet"}}</option>
+        {{#each objets}}<option value="{{id}}" {{#if choisi}}selected{{/if}}>{{nom}} ({{niveau}})</option>{{/each}}
+      </select></label>
+    <label class="pord-champ court"><span>{{localize "PORD.Jet.Modificateur"}}</span>
+      <input type="number" name="modificateur" value="{{modificateur}}" min="-10" max="10"></label>
+    <label class="pord-champ court"><span>{{localize "PORD.Jet.Initiative"}}</span>
+      <input type="number" name="initiative" value="0" min="0" max="10"></label>
+  </div>
+  <fieldset class="pord-difficulte">
+    <legend>{{localize "PORD.Jet.Difficulte"}}</legend>
+    {{#each difficultes}}
+    <label><input type="radio" name="difficulte" value="{{n}}" {{#if choisi}}checked{{/if}}><span>{{#if n}}{{n}}{{else}}?{{/if}}</span></label>
+    {{/each}}
+  </fieldset>
+  <label class="pord-case"><input type="checkbox" name="discret"> {{localize "PORD.Jet.Discret"}}</label>
+  <div class="pord-apercu">
+    <div><span class="pord-apercu-titre">NODE</span><span class="pord-apercu-node">0</span></div>
+    <div class="pord-apercu-texte">
+      <span class="pord-apercu-des"></span>
+      {{#if blessures}}<small>{{localize "PORD.Jet.Blessures"}} −{{blessures}}</small>{{/if}}
+      <small><span class="pord-oeil-mini"></span>{{seuil}}</small>
+    </div>
+  </div>
+</div>

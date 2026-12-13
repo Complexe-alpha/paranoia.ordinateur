@@ -1,0 +1,88 @@
+<header class="pord-entete" style="--acc: {{acc.couleur}}; --acc-texte: {{acc.texte}};">
+  <div class="pord-ligne-sys">
+    <span class="pord-oeil-mini"></span>
+    <span>{{localize "PORD.Fiche.Dossier"}}</span>
+    <span class="pord-sep">//</span>
+    <span>{{L.nomJeu}}</span>
+    <span class="pord-flex"></span>
+    <span class="pord-clignote">{{localize "PORD.Fiche.Surveillance"}}</span>
+  </div>
+
+  <div class="pord-identite">
+    <a class="pord-portrait" data-action="portrait" title="{{localize 'PORD.Fiche.Portrait'}}">
+      <img src="{{actor.img}}" alt="">
+      <span class="pord-portrait-bande">{{acc.label}}</span>
+    </a>
+
+    <div class="pord-identite-corps">
+      <input class="pord-nom" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'PORD.Fiche.Nom'}}" {{#unless editable}}disabled{{/unless}}>
+      <div class="pord-champs-identite">
+        <label class="pord-champ pord-champ-acc">
+          <span>{{localize "PORD.Fiche.Accreditation"}}</span>
+          <span class="pord-acc-ligne">
+            <select name="system.accreditation" {{#unless peutMJ}}disabled{{/unless}}>
+              {{#each accreditations}}<option value="{{k}}" {{#if choisi}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+            {{#if peutMJ}}<button type="button" class="pord-mini" data-action="retrograder" data-tooltip="{{localize 'PORD.Acc.Retrograder'}}"><i class="fa-solid fa-angle-down"></i></button><button type="button" class="pord-mini" data-action="promouvoir" data-tooltip="{{localize 'PORD.Acc.Promouvoir'}}"><i class="fa-solid fa-angle-up"></i></button>{{/if}}
+          </span>
+        </label>
+        <label class="pord-champ">
+          <span>{{L.champs.serviceGroup}}</span>
+          <input type="text" name="system.serviceGroup" value="{{system.serviceGroup}}" {{#unless editable}}disabled{{/unless}}>
+        </label>
+        <label class="pord-champ">
+          <span>{{L.champs.team}}</span>
+          <input type="text" name="system.team" value="{{system.team}}" {{#unless editable}}disabled{{/unless}}>
+        </label>
+        <label class="pord-champ">
+          <span>{{L.champs.mbd}}</span>
+          <input type="text" name="system.mbd" value="{{system.mbd}}" {{#unless editable}}disabled{{/unless}}>
+        </label>
+      </div>
+    </div>
+
+    <div class="pord-clone">
+      <div class="pord-clone-titre">{{localize "PORD.Fiche.Clone"}}</div>
+      <div class="pord-clone-num">
+        <input type="number" name="system.clone" value="{{system.clone}}" min="1" {{#unless peutMJ}}disabled{{/unless}}><span>/</span><input class="pord-clone-max" type="number" name="system.clonesMax" value="{{system.clonesMax}}" min="1" max="99" {{#unless peutMJ}}disabled{{/unless}}>
+      </div>
+      <div class="pord-clone-pastilles">
+        {{#each clones}}<span class="{{#if mort}}mort{{/if}} {{#if actuel}}actuel{{/if}}" title="{{localize 'PORD.Fiche.Clone'}} {{n}}"></span>{{/each}}
+      </div>
+      {{#if editable}}<button type="button" class="pord-clone-bouton {{#if system.predecede}}urgent{{/if}}" data-action="cloneSuivant" {{#unless clonePossible}}disabled{{/unless}}><i class="fa-solid fa-person-rays"></i> {{localize "PORD.Clone.Suivant"}}</button>{{/if}}
+    </div>
+  </div>
+
+  <div class="pord-jauges">
+    <section class="pord-jauge pord-sante">
+      <h3>{{L.champs.health}}</h3>
+      <div class="pord-segments">
+        {{#each sante}}<button type="button" data-action="sante" data-valeur="{{v}}" class="{{#if rempli}}rempli{{/if}} {{#if actif}}actif{{/if}}" title="{{label}}" {{#unless ../editable}}disabled{{/unless}}>{{v}}</button>{{/each}}
+      </div>
+      <div class="pord-statut">{{santeStatut}}{{#if system.blessures}} · <b>NODE −{{system.blessures}}</b>{{/if}}</div>
+    </section>
+
+    <section class="pord-jauge pord-etoiles {{#if system.predecede}}predecede{{/if}}">
+      <h3>{{L.champs.flag}}</h3>
+      <div class="pord-etoiles-ligne">
+        {{#each etoiles}}<button type="button" data-action="etoiles" data-valeur="{{n}}" class="{{#if active}}active{{/if}}" {{#unless ../peutMJ}}disabled{{/unless}}><i class="fa-solid fa-star"></i></button>{{/each}}
+      </div>
+      <div class="pord-statut">{{#if system.predecede}}<b>{{drapeauStatut}}</b>{{else}}{{drapeauStatut}}{{/if}}</div>
+      <div class="pord-seuil"><span class="pord-oeil-mini"></span>{{seuil}}</div>
+    </section>
+
+    <section class="pord-jauge pord-aplomb {{#unless system.moxie.value}}a-zero{{/unless}}">
+      <h3>{{L.champs.moxie}} <small>{{system.moxie.value}}/{{system.moxie.max}}</small></h3>
+      <div class="pord-pastilles">
+        {{#each aplomb}}<button type="button" data-action="aplomb" data-valeur="{{n}}" class="{{#if plein}}plein{{/if}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}
+      </div>
+      <label class="pord-max">max <input type="number" name="system.moxie.max" value="{{system.moxie.max}}" min="0" max="20" {{#unless editable}}disabled{{/unless}}></label>
+    </section>
+
+    <section class="pord-jauge pord-xp">
+      <h3>{{L.champs.xp}}</h3>
+      <input type="number" name="system.xp" value="{{system.xp}}" min="0" {{#unless peutMJ}}disabled{{/unless}}>
+      {{#if peutMJ}}<button type="button" class="pord-xp-bouton" data-action="xp"><i class="fa-solid fa-coins"></i> {{localize "PORD.XP.Crediter"}}</button>{{/if}}
+    </section>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroRecompe",
+ "name": "⚖️ Récompense / sanction",
+ "type": "script",
+ "img": "icons/svg/coins.svg",
+ "command": "// ⚖️ Récompense / sanction — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.recompense();\n",
+ "scope": "global",
+ "sort": 200000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "recompense"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroRecompe"
+}

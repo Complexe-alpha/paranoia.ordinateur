@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroClone00",
+ "name": "☠️ Clone suivant",
+ "type": "script",
+ "img": "icons/svg/skull.svg",
+ "command": "// ☠️ Clone suivant — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.cloneSuivant();\n",
+ "scope": "global",
+ "sort": 300000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "clone"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroClone00"
+}

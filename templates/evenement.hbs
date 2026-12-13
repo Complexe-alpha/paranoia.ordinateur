@@ -1,0 +1,34 @@
+<div class="pord-carte pord-evt {{classes}} {{#if grave}}grave{{/if}}" style="--acc: {{acc.couleur}}; --acc-texte: {{acc.texte}};">
+  <div class="pord-evt-tete">
+    <span class="pord-oeil-mini"></span><span>{{localize "PORD.Evt.Communique"}}</span>
+    <span class="pord-flex"></span><span class="pord-evt-acc">{{acc.label}}</span>
+  </div>
+  <header>
+    <img src="{{actor.img}}" alt="">
+    <div>
+      <div class="pord-carte-titre">{{actor.name}}</div>
+      <div class="pord-carte-sous"><span>{{localize "PORD.Evt.Dossier"}}</span></div>
+    </div>
+  </header>
+  {{#each lignes}}
+  <div class="pord-evt-ligne {{type}} {{#if baisse}}baisse{{else}}hausse{{/if}}">
+    <i class="pord-evt-icone {{icone}}"></i>
+    <div class="pord-evt-corps">
+      <b>{{titre}}</b>
+      {{#if etoiles}}<span class="pord-evt-etoiles">{{#each etoiles}}<i class="fa-solid fa-star {{#if active}}active{{/if}} {{#if nouvelle}}nouvelle{{/if}}"></i>{{/each}}</span>{{/if}}
+      {{#if pastilles}}<span class="pord-evt-pastilles">{{#each pastilles}}<span class="{{#if plein}}plein{{/if}} {{#if perdu}}perdu{{/if}}"></span>{{/each}}</span>{{/if}}
+      {{#if accApres}}<span class="pord-evt-accs"><span class="pord-badge" style="--acc: {{accAvant.couleur}}; --acc-texte: {{accAvant.texte}};">{{accAvant.label}}</span><i class="fa-solid fa-arrow-right"></i><span class="pord-badge" style="--acc: {{accApres.couleur}}; --acc-texte: {{accApres.texte}};">{{accApres.label}}</span></span>{{/if}}
+      {{#if clones}}<span class="pord-clone-pastilles">{{#each clones}}<span class="{{#if mort}}mort{{/if}} {{#if actuel}}actuel{{/if}}"></span>{{/each}}</span>{{/if}}
+      {{#if detail}}<small>{{detail}}</small>{{/if}}
+    </div>
+    {{#if valeur}}<span class="pord-evt-valeur">{{valeur}}</span>{{/if}}
+  </div>
+  {{/each}}
+  {{#if raison}}<div class="pord-evt-raison"><i class="fa-solid fa-quote-left"></i> {{raison}}</div>{{/if}}
+  {{#each alertes}}
+  <div class="pord-ordi-vu"><span class="pord-oeil-grand"></span><div><b>{{titre}}</b><small>{{texte}}</small></div></div>
+  {{/each}}
+  {{#if boutons}}
+  <div class="pord-actions">{{#each boutons}}<button type="button" data-pord-action="{{action}}" data-pord-qui="{{qui}}"><i class="{{icone}}"></i> {{label}}</button>{{/each}}</div>
+  {{/if}}
+</div>

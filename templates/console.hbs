@@ -1,0 +1,22 @@
+<div class="pord-console-racine">
+  <div class="pord-ligne-sys"><span class="pord-oeil-mini"></span><span>{{localize "PORD.Console.Titre"}}</span><span class="pord-flex"></span><span class="pord-clignote">● {{localize "PORD.Console.EnLigne"}}</span></div>
+  <div class="pord-console-barre">
+    <span class="pord-console-dossier" title="{{dossier}}">{{#if dossier}}{{dossier}}{{else}}{{localize "PORD.Console.AucunDossier"}}{{/if}}</span>
+    <button type="button" class="pord-mini" data-action="dossier" data-tooltip="{{localize 'PORD.Sons.Parcourir'}}"><i class="fa-solid fa-folder-open"></i></button>
+    <button type="button" class="pord-mini" data-action="recharger" data-tooltip="{{localize 'PORD.Console.Recharger'}}"><i class="fa-solid fa-rotate"></i></button>
+  </div>
+  {{#if vide}}
+  <p class="pord-vide">{{localize "PORD.Console.Vide"}}</p>
+  {{else}}
+  <nav class="pord-console-sections">{{#each sections}}<a class="{{#if active}}active{{/if}}" data-action="section" data-id="{{id}}">{{nom}} <small>{{n}}</small></a>{{/each}}</nav>
+  <div class="pord-console-liste">
+    {{#each sons}}
+    <div class="pord-console-son">
+      <button type="button" class="pord-console-diffuser" data-action="diffuser" data-src="{{src}}" data-tooltip="{{localize 'PORD.Console.DiffuserAide'}}"><i class="fa-solid fa-tower-broadcast"></i> {{nom}}</button>
+      <button type="button" class="pord-mini" data-action="ecouter" data-src="{{src}}" data-tooltip="{{localize 'PORD.Console.EcouterAide'}}"><i class="fa-solid fa-headphones"></i></button>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  <p class="pord-aide pord-console-pied">{{localize "PORD.Console.Pied"}}</p>
+</div>

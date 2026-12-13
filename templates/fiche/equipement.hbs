@@ -1,0 +1,25 @@
+<section class="tab pord-tab {{tab.cssClass}}" data-tab="equipement" data-group="primary">
+  <div class="pord-titre-section">
+    <h3>{{localize "PORD.Onglet.Equipement"}}</h3>
+    {{#if editable}}<button type="button" data-action="objetCreer"><i class="fa-solid fa-plus"></i> {{localize "PORD.Objet.Ajouter"}}</button>{{/if}}
+  </div>
+  {{#if objets.length}}
+  <ul class="pord-objets">
+    <li class="pord-objets-entete"><span></span><span>{{localize "PORD.Objet.Nom"}}</span><span>{{localize "PORD.Objet.Niveau"}}</span><span>{{localize "PORD.Fiche.Accreditation"}}</span><span></span></li>
+    {{#each objets}}
+    <li class="pord-objet-ligne" data-item-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <a data-action="objetOuvrir">{{nom}}{{#if assigne}} <small class="pord-assigne">{{localize "PORD.Objet.Assigne"}}</small>{{/if}}</a>
+      <span class="pord-niveau">{{niveau}}</span>
+      <span class="pord-pastille-acc" style="--acc: {{acc.couleur}}; --acc-texte: {{acc.texte}};">{{acc.label}}</span>
+      <span class="pord-boutons">
+        <button type="button" data-action="objetJet" title="{{localize 'PORD.Jet.AvecObjet'}}"><i class="fa-solid fa-dice-d6"></i></button>
+        {{#if ../editable}}<button type="button" data-action="objetSupprimer" title="{{localize 'PORD.Objet.Supprimer'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="pord-vide">{{localize "PORD.Objet.Aucun"}}</p>
+  {{/if}}
+</section>

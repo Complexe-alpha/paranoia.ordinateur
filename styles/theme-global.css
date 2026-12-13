@@ -1,0 +1,708 @@
+/* ============================================================================
+   Thème « Complexe Alpha » (module privé paranoia-ordinateur, Foundry v13/v14)
+   - Tout est sous body.pord-theme : décocher le réglage client = Foundry d'origine.
+   - Fichier hors @layer : il passe devant le CSS de Foundry (qui est en @layer)
+     sans !important.
+   - Les variables sont redéclarées sur body, .themed et .application, parce que
+     Foundry les déclare aussi sur ces éléments (sinon elles ne prennent pas).
+   - Les fiches du système (acteurs, objets) gardent leurs couleurs : seul le
+     cadre de la fenêtre change, pour ne rien rendre illisible.
+   - Jamais de font-family sur les boutons (les icônes Font Awesome disparaîtraient).
+   - 0.1.1 : le thème est toujours sombre, quel que soit le schéma de couleurs choisi
+     dans Foundry (Paramètres > Interface : clair ou sombre). En schéma clair, Foundry
+     redéclare des encres foncées sur les fenêtres, les boutons, les contrôles, etc. :
+     on redéclare les nôtres sur ces mêmes éléments (sinon noir sur noir).
+   ========================================================================== */
+
+
+/* ---------- Palette ---------- */
+body.pord-theme {
+  --ca-bg: #0d0f12;
+  --ca-panel: #15181c;
+  --ca-panel2: #1d2126;
+  --ca-panel3: #2b1416;
+  --ca-field: #08090b;
+  --ca-line: #343a42;
+  --ca-line2: #6b1d22;
+  --ca-ink: #e8e4da;
+  --ca-ink2: #ffffff;
+  --ca-muted: #a8a293;
+  --ca-faint: #6e6a62;
+  --ca-red: #e0262e;
+  --ca-red2: #7d1015;
+  --ca-orange: #f28c1e;
+  --ca-amber: #ffbf4d;
+  --ca-green: #46c37a;
+  --ca-blue: #3a86e8;
+  --ca-glow: rgba(224, 38, 46, .55);
+  --ca-titre: "CA Oswald", "Oswald", "Arial Narrow", sans-serif;
+  --ca-mono: "CA Mono", "Consolas", monospace;
+  --ca-scan: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+  --ca-coupe: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+
+/* ---------- Variables de Foundry, remappées ---------- */
+body.pord-theme,
+body.pord-theme .themed:not(.sheet),
+body.pord-theme .application:not(.sheet) {
+  --font-h1: var(--ca-titre);
+  --font-h2: var(--ca-titre);
+  --font-h3: var(--ca-titre);
+  --font-h4: var(--ca-titre);
+
+  --color-cool-5: var(--ca-bg);
+  --color-cool-5-25: color-mix(in srgb, var(--ca-bg) 25%, transparent);
+  --color-cool-5-50: color-mix(in srgb, var(--ca-bg) 50%, transparent);
+  --color-cool-5-75: color-mix(in srgb, var(--ca-bg) 75%, transparent);
+  --color-cool-5-90: color-mix(in srgb, var(--ca-bg) 90%, transparent);
+  --color-cool-4: var(--ca-line);
+  --color-cool-3: var(--ca-panel3);
+  --color-warm-1: var(--ca-red);
+  --color-warm-2: var(--ca-orange);
+  --color-warm-3: var(--ca-red2);
+
+  --color-light-1: var(--ca-ink2);
+  --color-light-2: var(--ca-ink);
+  --color-light-3: var(--ca-ink);
+  --color-light-4: var(--ca-muted);
+  --color-light-5: var(--ca-muted);
+  --color-light-6: var(--ca-faint);
+
+  --color-text-emphatic: var(--ca-ink2);
+  --color-text-primary: var(--ca-ink);
+  --color-text-secondary: var(--ca-muted);
+  --color-text-subtle: var(--ca-faint);
+  --color-text-accent: var(--ca-orange);
+  --color-text-selection: #fff;
+  --color-text-selection-bg: var(--ca-red2);
+
+  --color-border: var(--ca-line);
+  --color-fieldset-border: var(--ca-line);
+  --color-scrollbar: var(--ca-red2);
+  --color-shadow-primary: var(--ca-red);
+  --color-shadow-highlight: var(--ca-orange);
+
+  --color-level-error: var(--ca-red);
+  --color-level-error-bg: color-mix(in srgb, var(--ca-red2) 85%, transparent);
+  --color-level-error-border: var(--ca-red);
+  --color-level-success: var(--ca-green);
+  --color-level-success-bg: color-mix(in srgb, #155a32 85%, transparent);
+  --color-level-success-border: var(--ca-green);
+  --color-level-warning: var(--ca-amber);
+  --color-level-warning-bg: color-mix(in srgb, #6a4200 85%, transparent);
+  --color-level-warning-border: var(--ca-amber);
+  --color-level-info: var(--ca-orange);
+  --color-level-info-bg: color-mix(in srgb, var(--ca-panel2) 92%, transparent);
+  --color-level-info-border: var(--ca-orange);
+
+  --sidebar-background: color-mix(in srgb, var(--ca-bg) 94%, transparent);
+  --sidebar-separator: 1px solid var(--ca-line);
+  --sidebar-entry-hover-bg: color-mix(in srgb, var(--ca-red) 14%, transparent);
+  --sidebar-folder-color: var(--ca-panel3);
+
+  --table-background-color: color-mix(in srgb, var(--ca-bg) 50%, transparent);
+  --table-header-bg-color: var(--ca-panel3);
+  --table-header-border-color: var(--ca-line2);
+  --table-row-color-even: rgba(255,255,255,.04);
+  --table-row-color-odd: transparent;
+  --table-row-color-highlight: var(--ca-panel3);
+
+  --content-link-background: var(--ca-panel2);
+  --content-link-border-color: var(--ca-line2);
+  --content-link-icon-color: var(--ca-orange);
+  --content-link-text-color: var(--ca-ink);
+
+  --control-active-border-color: var(--ca-red);
+  --button-background-color: var(--ca-panel2);
+  --button-border-color: var(--ca-line);
+  --button-text-color: var(--ca-ink);
+  --button-hover-background-color: var(--ca-panel3);
+  --button-hover-border-color: var(--ca-red);
+  --button-hover-text-color: var(--ca-ink2);
+  --input-background-color: var(--ca-field);
+  --input-border-color: var(--ca-line);
+  --input-text-color: var(--ca-ink);
+
+  /* 0.1.1 : encres des formulaires (le schéma clair de Foundry les met en foncé) */
+  --color-form-label: var(--ca-ink);
+  --color-form-label-hover: var(--ca-ink2);
+  --color-form-hint: var(--ca-muted);
+  --color-form-hint-hover: var(--ca-ink);
+  --color-text-dark-primary: var(--ca-ink);
+  --color-text-dark-secondary: var(--ca-muted);
+  --color-text-dark-header: var(--ca-orange);
+  --color-text-dark-inactive: var(--ca-faint);
+  --color-text-light-highlight: var(--ca-amber);
+  --color-text-light-heading: var(--ca-ink2);
+  --color-text-light-primary: var(--ca-ink);
+  --color-text-hyperlink: var(--ca-orange);
+  --color-header-background: var(--ca-panel2);
+  --color-tabs-border: var(--ca-line);
+  --color-underline-header: var(--ca-line2);
+  --color-underline-inactive: var(--ca-line);
+}
+
+/* ---------- Fenêtres (ApplicationV2 et anciennes) ---------- */
+body.pord-theme .application,
+body.pord-theme .window-app {
+  border: 1px solid var(--ca-line2);
+  box-shadow: 0 0 0 1px #000, 0 6px 26px rgba(0,0,0,.75), 0 0 14px rgba(224,38,46,.18);
+  border-radius: 0;
+  clip-path: var(--ca-coupe);
+}
+body.pord-theme .application:not(.sheet),
+body.pord-theme .window-app:not(.sheet) {
+  background: var(--ca-scan), linear-gradient(180deg, var(--ca-panel) 0%, var(--ca-bg) 100%);
+  color: var(--ca-ink);
+}
+body.pord-theme .application .window-header,
+body.pord-theme .window-app .window-header {
+  background: linear-gradient(90deg, var(--ca-red2) 0%, #3a0b0e 55%, var(--ca-panel) 100%);
+  border-bottom: 2px solid var(--ca-red);
+  color: var(--ca-ink2);
+}
+body.pord-theme .application .window-header .window-title,
+body.pord-theme .window-app .window-header .window-title {
+  font-family: var(--ca-titre);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: none; /* 1.11.3 : noms dans leur casse d origine */
+}
+body.pord-theme .application .window-header .window-title::before,
+body.pord-theme .window-app .window-header .window-title::before {
+  content: "▣ ";
+  color: var(--ca-amber);
+}
+body.pord-theme fieldset > legend,
+body.pord-theme .application:not(.sheet) h2,
+body.pord-theme .application:not(.sheet) h3 {
+  font-family: var(--ca-titre);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ca-orange);
+}
+
+/* Champs de saisie (hors fiches du système) */
+body.pord-theme .application:not(.sheet) input[type="text"],
+body.pord-theme .application:not(.sheet) input[type="number"],
+body.pord-theme .application:not(.sheet) input[type="search"],
+body.pord-theme .application:not(.sheet) select,
+body.pord-theme .application:not(.sheet) textarea,
+body.pord-theme #sidebar input[type="search"] {
+  background: var(--ca-field);
+  color: var(--ca-ink);
+  border: 1px solid var(--ca-line);
+  border-radius: 0;
+}
+body.pord-theme .application:not(.sheet) input:focus,
+body.pord-theme .application:not(.sheet) select:focus,
+body.pord-theme .application:not(.sheet) textarea:focus,
+body.pord-theme #sidebar input[type="search"]:focus {
+  border-color: var(--ca-red);
+  box-shadow: 0 0 6px var(--ca-glow);
+  outline: none;
+}
+body.pord-theme select option { background: var(--ca-panel); color: var(--ca-ink); }
+
+/* Boutons : couleurs seulement, jamais la police */
+body.pord-theme .application:not(.sheet) button:not(.header-control):not(.icon),
+body.pord-theme .application:not(.sheet) a.button {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+body.pord-theme .application:not(.sheet) .form-footer button[type="submit"],
+body.pord-theme .application:not(.sheet) button.default,
+body.pord-theme .application:not(.sheet) button[data-action="ok"],
+body.pord-theme .application:not(.sheet) button.bright {
+  background: linear-gradient(180deg, #a01419, var(--ca-red2));
+  border-color: var(--ca-red);
+  color: #fff;
+}
+
+/* ---------- Barre latérale ---------- */
+body.pord-theme #sidebar .sidebar-tab,
+body.pord-theme #sidebar-content {
+  background-image: var(--ca-scan);
+}
+body.pord-theme #sidebar-tabs > menu .ui-control[data-action="tab"] {
+  border-radius: 0;
+}
+body.pord-theme #sidebar-tabs > menu .ui-control[data-action="tab"][aria-pressed="true"],
+body.pord-theme .ui-control[aria-pressed="true"] {
+  background: var(--ca-panel3);
+  color: var(--ca-amber);
+  border-color: var(--ca-red);
+  box-shadow: inset 0 -2px 0 var(--ca-red), 0 0 8px var(--ca-glow);
+}
+body.pord-theme .ui-control { border-radius: 0; }
+body.pord-theme .directory-list .directory-item .entry-name,
+body.pord-theme .directory-list .folder-header .folder-name,
+body.pord-theme .directory-list li.folder > .folder-header h3 {
+  letter-spacing: .3px;
+}
+body.pord-theme li.folder > .folder-header {
+  border-left: 3px solid var(--ca-red);
+  font-family: var(--ca-titre);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---------- Tchat : imprimantes du Complexe ---------- */
+body.pord-theme .chat-message {
+  --chat-message-background: var(--ca-panel);
+  --chat-message-border-color: var(--ca-line);
+  --color-whisper-background: color-mix(in srgb, var(--ca-orange) 10%, var(--ca-panel));
+  --color-whisper-border: var(--ca-orange);
+  --color-blind-background: color-mix(in srgb, var(--ca-red2) 30%, var(--ca-panel));
+  --color-blind-border: var(--ca-red);
+  --color-emote-background: var(--ca-panel2);
+  --color-emote-border: var(--ca-line);
+  --color-text-primary: var(--ca-ink);
+  --color-text-secondary: var(--ca-muted);
+  --color-text-dark-primary: var(--ca-ink);
+  --color-text-dark-secondary: var(--ca-muted);
+  background: var(--ca-scan), var(--chat-message-background);
+  color: var(--ca-ink);
+  border-radius: 0;
+  border-left: 3px solid var(--ca-red);
+  box-shadow: 0 1px 0 rgba(0,0,0,.6);
+}
+body.pord-theme .chat-message.whisper { border-left: 3px dashed var(--ca-orange); }
+body.pord-theme .chat-message.blind { border-left: 3px dashed var(--ca-red); }
+body.pord-theme .chat-message .message-header,
+body.pord-theme .chat-message .message-header .message-sender {
+  color: var(--ca-amber);
+}
+body.pord-theme .chat-message .message-header .message-sender {
+  font-family: var(--ca-titre);
+  font-weight: 500;
+  text-transform: none; /* 1.11.3 */
+  letter-spacing: 1px;
+}
+body.pord-theme .chat-message .message-header .message-metadata,
+body.pord-theme .chat-message .message-header .whisper-to,
+body.pord-theme .chat-message .message-header .flavor-text {
+  font-family: var(--ca-mono);
+  color: var(--ca-muted);
+}
+body.pord-theme .chat-message .message-content { color: var(--ca-ink); }
+body.pord-theme .chat-message .message-content a:not(.content-link):not(.inline-roll) { color: var(--ca-orange); }
+body.pord-theme .chat-message .dice-roll .dice-formula,
+body.pord-theme .chat-message .dice-roll .dice-total {
+  background: var(--ca-field);
+  border: 1px solid var(--ca-line);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ca-ink);
+}
+body.pord-theme .chat-message .dice-roll .dice-formula { font-family: var(--ca-mono); }
+body.pord-theme .chat-message .dice-roll .dice-total {
+  font-family: var(--ca-titre);
+  color: var(--ca-amber);
+  letter-spacing: 1px;
+}
+/* Ligne de l'Ami Ordinateur (affichage des jets du module) */
+body.pord-theme .pord-ordi { background: rgba(58,134,232,.10); border-color: rgba(58,134,232,.45); }
+body.pord-theme .pord-ordi-alerte { background: rgba(224,38,46,.16); border-color: var(--ca-red); }
+body.pord-theme .pord-mj { color: #ff7b7b; }
+
+/* Saisie du tchat : console */
+body.pord-theme #chat-message {
+  --text-color: var(--ca-amber);
+  --placeholder-color: var(--ca-faint);
+  --background-color: var(--ca-field);
+  --border-color: var(--ca-line2);
+  font-family: var(--ca-mono);
+  color: var(--ca-amber);
+  background: var(--ca-field);
+  border-radius: 0;
+  caret-color: var(--ca-red);
+}
+body.pord-theme #chat-message:focus-within,
+body.pord-theme #chat-message:focus {
+  border-color: var(--ca-red);
+  box-shadow: 0 0 8px var(--ca-glow);
+}
+
+/* ---------- Barre de macros ---------- */
+body.pord-theme #hotbar {
+  --slot-color: color-mix(in srgb, var(--ca-panel) 90%, transparent);
+  --key-bg-color-empty: var(--ca-panel2);
+  --key-bg-color-full: var(--ca-red2);
+  --key-text-color: var(--ca-ink);
+  --page-control-color: var(--ca-panel2);
+}
+body.pord-theme #hotbar #action-bar .slot {
+  border-radius: 0;
+  border-color: var(--ca-line);
+  background-color: var(--slot-color);
+}
+body.pord-theme #hotbar #action-bar .slot .key {
+  border-radius: 0;
+  font-family: var(--ca-mono);
+}
+body.pord-theme #hotbar #action-bar .slot.full { border-color: var(--ca-line2); }
+body.pord-theme #hotbar #action-bar .slot:hover {
+  border-color: var(--ca-red);
+  box-shadow: 0 0 10px var(--ca-glow);
+}
+body.pord-theme #hotbar #action-bar .slot .slot-icon { border-radius: 0; }
+
+/* ---------- Joueurs, navigation, contrôles ---------- */
+body.pord-theme #players {
+  --background-color: color-mix(in srgb, var(--ca-panel) 88%, transparent);
+  --border-color: var(--ca-line2);
+  --player-name-idle-color: var(--ca-muted);
+  --player-name-self-color: var(--ca-amber);
+}
+body.pord-theme #players #players-active,
+body.pord-theme #players #players-inactive { border-radius: 0; }
+body.pord-theme #players .player-name { font-family: var(--ca-titre); letter-spacing: .5px; }
+body.pord-theme #scene-navigation .scene-navigation-menu .scene {
+  border-radius: 0;
+}
+body.pord-theme #scene-navigation .scene-navigation-menu .scene .scene-name {
+  font-family: var(--ca-titre);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+body.pord-theme #scene-navigation .scene-navigation-menu .scene.active {
+  background: var(--ca-panel3);
+  border-color: var(--ca-red);
+  box-shadow: 0 0 8px var(--ca-glow);
+}
+body.pord-theme #scene-navigation .scene-navigation-menu .scene.active .scene-name { color: var(--ca-amber); }
+
+/* ---------- Bulles, menus, notifications ---------- */
+body.pord-theme #context-menu,
+body.pord-theme #tooltip,
+body.pord-theme .locked-tooltip {
+  --background-color: var(--ca-panel2);
+  background: var(--ca-panel2);
+  color: var(--ca-ink);
+  border: 1px solid var(--ca-line2);
+  border-radius: 0;
+}
+body.pord-theme #notifications > .notification {
+  border-radius: 0;
+  font-family: var(--ca-mono);
+  letter-spacing: .3px;
+}
+
+/* ---------- Pause ---------- */
+body.pord-theme #pause figcaption {
+  font-family: "CA Orbitron", var(--ca-titre);
+  color: var(--ca-red);
+  text-shadow: 0 0 12px var(--ca-glow), 0 0 2px #000;
+  letter-spacing: 3px;
+}
+
+/* ---------- Journaux : dossier imprimé du Complexe ---------- */
+body.pord-theme .sheet.journal-entry .journal-entry-page,
+body.pord-theme .sheet.journal-entry .journal-page-content {
+  font-size: var(--font-size-15, 15px);
+  line-height: 1.45;
+}
+body.pord-theme .sheet.journal-entry .journal-entry-page h1,
+body.pord-theme .sheet.journal-entry .journal-entry-page h2,
+body.pord-theme .sheet.journal-entry .journal-entry-page h3,
+body.pord-theme .sheet.journal-entry .journal-entry-page h4 {
+  font-family: var(--ca-titre);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ca-red);
+  border-bottom-color: var(--ca-red2);
+}
+body.pord-theme .sheet.journal-entry .journal-entry-page .journal-page-header h1,
+body.pord-theme .sheet.journal-entry .journal-entry-page header h1 {
+  font-family: "CA Bebas", var(--ca-titre);
+  font-size: 2.2em;
+  letter-spacing: 2px;
+  border-bottom: 3px solid var(--ca-red);
+}
+body.pord-theme .sheet.journal-entry .journal-entry-page section.secret {
+  border-left: 4px solid var(--ca-red);
+  background: rgba(224,38,46,.08);
+  padding: .3em .6em;
+}
+body.pord-theme .sheet.journal-entry .journal-sidebar .toc li.page.active .page-title {
+  color: var(--ca-red);
+}
+body.pord-theme .sheet.journal-entry .journal-sidebar .toc .page-title {
+  font-family: var(--ca-titre);
+  letter-spacing: .3px;
+}
+
+/* ---------- Ascenseurs ---------- */
+body.pord-theme ::-webkit-scrollbar-thumb { background: var(--ca-red2); border-radius: 0; border: 1px solid var(--ca-red); }
+body.pord-theme ::-webkit-scrollbar-track { background: var(--ca-field); }
+
+/* ---------- Bandeau de l'Ordinateur (en haut, discret) ---------- */
+body.pord-theme #pord-bandeau {
+  position: fixed; left: 50%; top: 0; transform: translateX(-50%);
+  z-index: 30; pointer-events: none;
+  padding: 2px 14px; background: rgba(13,15,18,.82);
+  border: 1px solid var(--ca-line2); border-top: none;
+  font-family: var(--ca-mono); font-size: 12px; letter-spacing: 1.5px;
+  color: var(--ca-muted); white-space: nowrap;
+}
+body.pord-theme #pord-bandeau b { color: var(--ca-red); font-weight: normal; }
+body.pord-theme #pord-bandeau .pord-oeil-mini {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0;
+  background: radial-gradient(circle, #000 0 25%, var(--ca-red) 30% 100%); box-shadow: 0 0 6px var(--ca-red);
+  animation: pord-clignote 4s infinite;
+}
+@keyframes pord-clignote { 0%, 92%, 100% { opacity: 1; } 95% { opacity: .2; } }
+body:not(.pord-theme) #pord-bandeau { display: none; }
+
+/* ---------- Joueurs : on cache ce qui ne leur sert pas ---------- */
+body.pord-theme.pord-masquer #sidebar-tabs li:has(> [data-tab="cards"]),
+body.pord-theme.pord-masquer #sidebar-tabs li:has(> [data-tab="tables"]),
+body.pord-theme.pord-masquer #sidebar-tabs li:has(> [data-tab="compendium"]),
+body.pord-theme.pord-masquer #sidebar-tabs [data-tab="cards"],
+body.pord-theme.pord-masquer #sidebar-tabs [data-tab="tables"],
+body.pord-theme.pord-masquer #sidebar-tabs [data-tab="compendium"],
+body.pord-theme.pord-masquer #scene-navigation {
+  display: none;
+}
+
+/* 1.11.3 : les noms de personnages et de joueurs gardent leur casse d'origine */
+body.pord-theme .chat-message .message-sender,
+body.pord-theme #players .player-name,
+body.pord-theme .token-name,
+body.pord-theme .directory-list .directory-item .entry-name {
+  text-transform: none;
+}
+
+
+/* ============================================================================
+   0.1.1 — Lisible en schéma CLAIR comme en schéma SOMBRE de Foundry
+   Foundry déclare certaines variables directement sur l'élément (bouton, contrôle,
+   éditeur…), propre au schéma choisi : il faut les redéclarer sur ce même élément.
+   ========================================================================== */
+body.pord-theme .application:not(.sheet) {
+  --background: color-mix(in srgb, var(--ca-bg) 96%, transparent);
+}
+
+/* Boutons (fenêtres, barre latérale, dialogues) */
+body.pord-theme a.button,
+body.pord-theme button,
+body.pord-theme kbd {
+  --button-background-color: var(--ca-panel2);
+  --button-border-color: var(--ca-line);
+  --button-text-color: var(--ca-ink);
+  --button-hover-background-color: var(--ca-panel3);
+  --button-hover-border-color: var(--ca-red);
+  --button-hover-text-color: var(--ca-ink2);
+}
+body.pord-theme .application:not(.sheet) button:where(:not(.header-control, .icon, .ui-control)),
+body.pord-theme #sidebar button:where(:not(.ui-control)),
+body.pord-theme .application:not(.sheet) a.button {
+  background: var(--ca-panel2);
+  border: 1px solid var(--ca-line);
+  color: var(--ca-ink);
+}
+body.pord-theme .application:not(.sheet) button:where(:not(.header-control, .icon, .ui-control)):hover,
+body.pord-theme #sidebar button:where(:not(.ui-control)):hover,
+body.pord-theme .application:not(.sheet) a.button:hover {
+  background: var(--ca-panel3);
+  border-color: var(--ca-red);
+  color: var(--ca-ink2);
+  box-shadow: 0 0 6px var(--ca-glow);
+}
+body.pord-theme .application:not(.sheet) button:disabled,
+body.pord-theme #sidebar button:disabled {
+  color: var(--ca-faint);
+  box-shadow: none;
+}
+body.pord-theme .application:not(.sheet) .form-footer button[type="submit"],
+body.pord-theme .application:not(.sheet) button.default,
+body.pord-theme .application:not(.sheet) button[data-action="ok"],
+body.pord-theme .application:not(.sheet) button.bright {
+  background: linear-gradient(180deg, #a01419, var(--ca-red2));
+  border-color: var(--ca-red);
+  color: #fff;
+}
+/* Boutons d'en-tête de fenêtre (fermer, menu ⋮) */
+body.pord-theme .window-header .header-control,
+body.pord-theme .window-header button,
+body.pord-theme .window-header a { color: var(--ca-ink2); }
+
+/* Contrôles de l'interface (onglets de la barre latérale, outils de scène) */
+body.pord-theme .ui-control,
+body.pord-theme #measurement .waypoint-label {
+  --control-bg-color: color-mix(in srgb, var(--ca-panel) 85%, transparent);
+  --control-border-color: var(--ca-line);
+  --control-hover-bg-color: var(--ca-panel2);
+  --control-hover-border-color: var(--ca-red);
+  --control-active-bg-color: var(--ca-panel3);
+  --control-active-border-color: var(--ca-red);
+  --control-button-border-color: var(--ca-red2);
+  --control-button-hover-bg-color: var(--ca-red2);
+  --control-button-hover-border-color: var(--ca-red);
+  --control-icon-color: var(--ca-muted);
+  --control-hover-icon-color: var(--ca-ink2);
+  --control-active-icon-color: var(--ca-amber);
+}
+body.pord-theme .ui-control:disabled {
+  --control-hover-bg-color: var(--control-bg-color);
+  --control-hover-border-color: var(--control-border-color);
+  --control-hover-icon-color: var(--control-icon-color);
+}
+
+/* Libellés, aides, titres de section dans les fenêtres (Paramètres, Configuration…) */
+body.pord-theme .application:not(.sheet) label,
+body.pord-theme .application:not(.sheet) .form-group > label,
+body.pord-theme .application:not(.sheet) .form-group .label,
+body.pord-theme .application:not(.sheet) dt,
+body.pord-theme .application:not(.sheet) th {
+  color: var(--ca-ink);
+}
+body.pord-theme .application:not(.sheet) .form-group:hover > label { color: var(--ca-ink2); }
+body.pord-theme .application:not(.sheet) .hint,
+body.pord-theme .application:not(.sheet) p.hint,
+body.pord-theme .application:not(.sheet) .notes {
+  color: var(--ca-muted);
+}
+body.pord-theme .application:not(.sheet) h1,
+body.pord-theme .application:not(.sheet) h4,
+body.pord-theme .application:not(.sheet) .window-content strong {
+  color: var(--ca-ink2);
+}
+body.pord-theme .application:not(.sheet) a:where(:not(.button, .content-link, .header-control, .ui-control)) {
+  color: var(--ca-orange);
+}
+/* Onglets et catégories (colonne de gauche des Paramètres, onglets de fenêtres) */
+body.pord-theme .application:not(.sheet) nav.tabs a,
+body.pord-theme .application:not(.sheet) nav.tabs button,
+body.pord-theme .application:not(.sheet) .tabs > .item,
+body.pord-theme .application:not(.sheet) aside nav a {
+  color: var(--ca-muted);
+}
+body.pord-theme .application:not(.sheet) nav.tabs a.active,
+body.pord-theme .application:not(.sheet) nav.tabs button.active,
+body.pord-theme .application:not(.sheet) .tabs > .item.active,
+body.pord-theme .application:not(.sheet) aside nav a.active,
+body.pord-theme .application:not(.sheet) nav.tabs a:hover,
+body.pord-theme .application:not(.sheet) aside nav a:hover {
+  color: var(--ca-amber);
+}
+/* Champs : aussi les cases à cocher, plages et sélecteurs multiples */
+body.pord-theme .application:not(.sheet) input,
+body.pord-theme .application:not(.sheet) multi-select,
+body.pord-theme .application:not(.sheet) string-tags {
+  color: var(--ca-ink);
+}
+body.pord-theme .application:not(.sheet) input::placeholder,
+body.pord-theme #sidebar input::placeholder { color: var(--ca-faint); }
+body.pord-theme .application:not(.sheet) input[type="checkbox"] { accent-color: var(--ca-red); }
+body.pord-theme .application:not(.sheet) input[type="checkbox"]::before { color: var(--ca-ink); }
+body.pord-theme .application:not(.sheet) input[type="checkbox"]:checked::after { color: var(--ca-amber); }
+
+/* Barre latérale : texte de chaque onglet */
+body.pord-theme #sidebar,
+body.pord-theme #sidebar .sidebar-tab,
+body.pord-theme #sidebar .directory-list .directory-item,
+body.pord-theme #sidebar .directory-list .entry-name,
+body.pord-theme #sidebar .directory-list .entry-name a,
+body.pord-theme #sidebar .directory-header,
+body.pord-theme #sidebar .compendium-directory .entry-name,
+body.pord-theme #sidebar .combat-tracker,
+body.pord-theme #sidebar #settings section {
+  color: var(--ca-ink);
+}
+body.pord-theme #sidebar h2,
+body.pord-theme #sidebar h4 { color: var(--ca-ink2); }
+body.pord-theme #sidebar .directory-list .directory-item:hover .entry-name { color: var(--ca-ink2); }
+body.pord-theme li.folder > .folder-header,
+body.pord-theme li.folder > .folder-header .folder-name,
+body.pord-theme li.folder > .folder-header h3 { color: var(--ca-ink); }
+body.pord-theme .chat-sidebar:not(.sidebar-popout) {
+  background: var(--sidebar-background);
+}
+body.pord-theme #sidebar #settings .info,
+body.pord-theme #sidebar #settings .build,
+body.pord-theme #sidebar #settings .system { color: var(--ca-muted); }
+
+/* Menu principal (Échap) et menus contextuels */
+body.pord-theme #menu,
+body.pord-theme #context-menu,
+body.pord-theme #prosemirror-dropdown,
+body.pord-theme .menu-dialog.prosemirror {
+  --background-color: var(--ca-panel2);
+  --border-color: var(--ca-line2);
+  --hover-entry-background: var(--ca-panel3);
+  color: var(--ca-ink);
+}
+body.pord-theme #context-menu li,
+body.pord-theme #menu li { color: var(--ca-ink); }
+body.pord-theme #context-menu li:hover,
+body.pord-theme #menu li:hover { color: var(--ca-ink2); }
+
+/* Éditeur de texte (barre d'outils, liste déroulante) */
+body.pord-theme .prosemirror,
+body.pord-theme prose-mirror,
+body.pord-theme #prosemirror-dropdown,
+body.pord-theme .menu-dialog.prosemirror {
+  --dialog-background: var(--ca-panel);
+  --menu-background: var(--ca-panel2);
+  --dropdown-background: var(--ca-panel2);
+  --button-text-color: var(--ca-ink);
+}
+
+/* Bulles d'aide, visites guidées */
+body.pord-theme #tooltip,
+body.pord-theme #tooltip.active,
+body.pord-theme .tour,
+body.pord-theme .tour-center-step {
+  background: var(--ca-panel2);
+  color: var(--ca-ink);
+}
+
+/* Barre de macros, tchat, joueurs : en schéma clair Foundry les déclare aussi */
+body.pord-theme #hotbar .hotbar-page-number,
+body.pord-theme #hotbar #hotbar-controls-left button,
+body.pord-theme #hotbar #hotbar-controls-right button { color: var(--ca-ink); }
+body.pord-theme #players .player-name { color: var(--ca-ink); }
+body.pord-theme #players .player.self .player-name { color: var(--ca-amber); }
+body.pord-theme .chat-message .message-content,
+body.pord-theme .chat-message .message-content p { color: var(--ca-ink); }
+
+/* Notifications */
+body.pord-theme #notifications > .notification { color: var(--ca-ink2); }
+
+/* ---------- 0.5.0 : palette claire « clinique » de toute l'interface ----------
+   Activée avec le réglage « Couleurs » = Clair (par défaut) : body.pord-theme.pord-clair. */
+body.pord-theme.pord-clair {
+  --ca-bg: #eef2f5;
+  --ca-panel: #e2e8ed;
+  --ca-panel2: #f8fafc;
+  --ca-panel3: #fbe6e7;
+  --ca-field: #ffffff;
+  --ca-line: #9eadb9;
+  --ca-line2: #c4434b;
+  --ca-ink: #111920;
+  --ca-ink2: #000000;
+  --ca-muted: #3f4f5e;
+  --ca-faint: #5a6876;
+  --ca-red: #b0111a;
+  --ca-red2: #8f0e15;
+  --ca-orange: #8f4300;
+  --ca-amber: #7a4c00;
+  --ca-green: #146637;
+  --ca-blue: #1b55a6;
+  --ca-glow: rgba(176, 17, 26, .25);
+  --ca-scan: repeating-linear-gradient(0deg, rgba(20,40,60,.012) 0 1px, transparent 1px 3px);
+}
+body.pord-theme.pord-clair,
+body.pord-theme.pord-clair .themed:not(.sheet),
+body.pord-theme.pord-clair .application:not(.sheet) {
+  --color-text-selection: #fff;
+  --color-level-success-bg: color-mix(in srgb, #cfeedd 90%, transparent);
+  --color-level-warning-bg: color-mix(in srgb, #fbe7c6 90%, transparent);
+  --table-row-color-even: rgba(20,40,60,.04);
+}
+body.pord-theme.pord-clair .pord-mj { color: #b0111a; }
+/* 0.6.0 : bouton d'import PDF dans l'onglet Acteurs */
+.pord-import-pdf { flex: 1 1 100%; }

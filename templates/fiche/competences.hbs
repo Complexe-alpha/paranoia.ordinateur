@@ -1,0 +1,27 @@
+<section class="tab pord-tab {{tab.cssClass}}" data-tab="competences" data-group="primary">
+  {{#if arme}}
+  <p class="pord-aide pord-arme-aide"><i class="fa-solid fa-crosshairs"></i> {{localize "PORD.Fiche.AttributArme" attribut=arme.label}}</p>
+  {{else}}
+  <p class="pord-aide">{{localize "PORD.Fiche.AideJet"}}</p>
+  {{/if}}
+  <div class="pord-grille-attributs {{#if arme}}arme{{/if}}">
+    {{#each attributs}}
+    <article class="pord-attribut {{#if arme}}arme{{/if}}">
+      <header>
+        <a class="pord-attribut-nom" data-action="attribut" data-attribut="{{cle}}" data-tooltip="{{localize 'PORD.Fiche.AttributAide'}}">{{label}}</a>
+        <span class="pord-attribut-valeur" data-tooltip="{{localize 'PORD.Fiche.AttributCalcule'}}">{{value}}</span>
+      </header>
+      <ol>
+        {{#each competences}}
+        <li>
+          <a class="pord-comp-nom" data-action="jet" data-attribut="{{../cle}}" data-competence="{{cle}}">{{label}}</a>
+          <input type="number" name="system.abilities.{{../cle}}.skills.{{cle}}.value" value="{{value}}" min="-5" max="5" {{#unless ../../editable}}disabled{{/unless}}>
+          <span class="pord-node {{#if negatif}}negatif{{/if}}" title="NODE">{{node}}</span>
+          <button type="button" class="pord-de" data-action="jet" data-attribut="{{../cle}}" data-competence="{{cle}}" title="{{localize 'PORD.Jet.Bouton'}}"><i class="fa-solid fa-dice-d6"></i></button>
+        </li>
+        {{/each}}
+      </ol>
+    </article>
+    {{/each}}
+  </div>
+</section>
