@@ -285,5 +285,12 @@
   "PORD.Pdf.Importer": "Import",
   "PORD.Pdf.LibellesFaits": "{n} game label(s) copied from the PDF.",
   "PORD.Pdf.Fini": "Import done: {crees} actor(s) created, {maj} updated.",
-  "PORD.Theme.Rallume": "“Alpha Complex” interface turned back on: light sidebar and windows, dark chat. Setting: Configure Settings > Paranoia: the Computer."
+  "PORD.Theme.Rallume": "“Alpha Complex” interface turned back on: light sidebar and windows, dark chat. Setting: Configure Settings > Paranoia: the Computer.",
+  "PORD.Aide.Bouton": "Macro help",
+  "PORD.Aide.Titre": "Macro help",
+  "PORD.Aide.Choix": "Which guide do you want to read?",
+  "PORD.Aide.Systeme": "Computer macros",
+  "PORD.Aide.TitrePerso": "My macros: user guide",
+  "PORD.Aide.Introuvable": "\"Read me first\" journal not found in the system compendiums.",
+  "PORD.Aide.Avertissement": "Clicking a macro in this list RUNS it. To read what each one does, open the help:"
 }

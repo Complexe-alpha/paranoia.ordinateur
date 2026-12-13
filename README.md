@@ -12,7 +12,13 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 ## Mode d'emploi des macros
 
-Le guide des 8 macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Le même guide est dans Foundry, compendium « À lire d'abord ».
+Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
+
+## Version 0.8.3 (aide des macros)
+
+- Bouton **Aide des macros** en haut de l'onglet Macros et en tête du compendium des macros (avec l'avertissement « cliquer sur une macro la lance »), et nouvelle macro **❓ Aide des macros** : ils ouvrent le mode d'emploi sans lancer de macro.
+- Guide de vos macros personnelles : `"guide": "guide.json"` dans `paranoia-ordinateur-perso/macros/index.json` (format `{ titre, pages: [{ nom, html }] }`) devient un journal du monde réservé au MJ, mis à jour quand le fichier change. Le bouton d'aide propose alors les deux guides.
+- Macros installées : une macro dont Foundry a retiré le saut de ligne final est bien reconnue comme intacte (elle suit les mises à jour).
 
 ## Version 0.8.2 (nouvelle adresse du dépôt)
 

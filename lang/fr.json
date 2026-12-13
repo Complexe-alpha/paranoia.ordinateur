@@ -285,5 +285,12 @@
   "PORD.Pdf.Importer": "Importer",
   "PORD.Pdf.LibellesFaits": "{n} libellé(s) du jeu repris du PDF.",
   "PORD.Pdf.Fini": "Import terminé : {crees} fiche(s) créée(s), {maj} mise(s) à jour.",
-  "PORD.Theme.Rallume": "Interface « Complexe Alpha » réactivée : barre latérale et fenêtres en clair, tchat en sombre. Réglage : Paramètres > Paranoia : l'Ordinateur."
+  "PORD.Theme.Rallume": "Interface « Complexe Alpha » réactivée : barre latérale et fenêtres en clair, tchat en sombre. Réglage : Paramètres > Paranoia : l'Ordinateur.",
+  "PORD.Aide.Bouton": "Aide des macros",
+  "PORD.Aide.Titre": "Aide des macros",
+  "PORD.Aide.Choix": "Quel mode d'emploi voulez-vous lire ?",
+  "PORD.Aide.Systeme": "Macros de l'Ordinateur",
+  "PORD.Aide.TitrePerso": "Mes macros : mode d'emploi",
+  "PORD.Aide.Introuvable": "Journal « À lire d'abord » introuvable dans les compendiums du système.",
+  "PORD.Aide.Avertissement": "Cliquer sur une macro de cette liste la LANCE. Pour lire ce que fait chacune, ouvrez l'aide :"
 }

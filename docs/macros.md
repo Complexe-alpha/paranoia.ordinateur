@@ -1,10 +1,20 @@
 # Les macros de l'Ordinateur
 
-Guide des 8 macros livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
+Guide des 8 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
 
 > Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les **Libellés du jeu**.
 
 ![Le dossier « Macros de l'Ordinateur » et la barre de macros](../images/aide/macro-dossier.webp)
+
+## Lire l'aide sans lancer de macro
+
+**Attention :** dans l'onglet Macros comme dans le compendium, **cliquer sur une macro la lance**. Pour lire ce que fait chacune, utilisez plutôt :
+
+- le bouton **Aide des macros**, en haut de l'onglet Macros et en tête du compendium « Macros de l'Ordinateur » ;
+- la macro **❓ Aide des macros** (elle ne fait qu'ouvrir ce guide) ;
+- ou le compendium **« Paranoia : l'Ordinateur · À lire d'abord »**, page « Les macros de l'Ordinateur ».
+
+Si vous avez un guide personnel (voir la dernière section), le bouton vous propose de choisir entre ce guide-ci et le vôtre.
 
 ## Où trouver les macros
 
@@ -42,6 +52,7 @@ Les cinq autres sont réservées au MJ : lancées par un joueur, elles affichent
 | 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
 | 🎲 Jet du personnage | MJ et joueurs | Ouvre la fenêtre de jet du Clarificateur choisi |
 | 📄 Importer des prétirés (PDF) | MJ | Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez |
+| ❓ Aide des macros | MJ et joueurs | Ouvre ce mode d'emploi |
 
 Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les noms neutres des jauges de la fiche. Ils changent si vous les renommez dans les Libellés du jeu.
 
@@ -234,3 +245,12 @@ Toutes ces macros sont de courts scripts qui appellent les outils du système. V
 Toutes passent par les règles du système (bornes, droits du MJ, annonces dans le tchat), comme la fiche.
 
 **Macros personnelles :** déposez un fichier `Data/paranoia-ordinateur-perso/macros/index.json` (et vos fichiers `.js` à côté) pour recevoir vos propres macros dans un dossier à part à chaque ouverture de monde. Le format est décrit dans le [README](../README.md) (version 0.4.0 et 0.7.3).
+
+**Guide de vos macros personnelles :** ajoutez dans ce même `index.json` une ligne `"guide": "guide.json"`, et à côté un fichier `guide.json` :
+
+```json
+{ "titre": "Mes macros : mode d'emploi",
+  "pages": [ { "nom": "Ma macro", "html": "<p>Ce qu'elle fait…</p>" } ] }
+```
+
+À l'ouverture du monde, le système en fait un journal du monde (visible du MJ seul), réécrit à chaque changement du fichier. Le bouton **Aide des macros** propose alors les deux guides.
