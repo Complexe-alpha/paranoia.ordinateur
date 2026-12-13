@@ -14,6 +14,10 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.10.3
+
+- Tchat **clair** par défaut en palette claire, comme le reste de l'interface (Complexe propre et hygiénique) ; le rouge et les couleurs des cartes ressortent. Réglage par ordinateur **Tchat : Clair / Sombre** pour retrouver le fond noir.
+
 ## Version 0.10.2
 
 - Boutons de choix **carrés** (comme les cases à cocher), plus faciles à viser : toute l'étiquette est cliquable et le choix coché est surligné.

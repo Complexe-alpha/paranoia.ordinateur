@@ -734,11 +734,11 @@ body.pord-clair .pord-fiche { --acc-ligne: var(--acc-fonce, var(--ca-red)); }
 .pord-fiche .pord-attribut > header { background: linear-gradient(90deg, color-mix(in srgb, var(--acc-vif, #e0262e) 30%, var(--ca-panel2)), transparent); border-bottom-color: var(--acc-ligne); }
 .pord-fiche .pord-portrait { border-color: var(--acc-ligne); }
 
-/* 0.7.0 : dans le tchat, les cartes restent sombres même en palette claire */
-body.pord-clair #chat .pord-carte,
-body.pord-clair #chat-notifications .pord-carte,
-body.pord-clair .chat-popout .pord-carte,
-body.pord-clair #sidebar .chat-sidebar .pord-carte {
+/* 0.7.0 : dans le tchat, les cartes restent sombres même en palette claire (réglage « Tchat » sombre) */
+body.pord-clair.pord-tchat-sombre #chat .pord-carte,
+body.pord-clair.pord-tchat-sombre #chat-notifications .pord-carte,
+body.pord-clair.pord-tchat-sombre .chat-popout .pord-carte,
+body.pord-clair.pord-tchat-sombre #sidebar .chat-sidebar .pord-carte {
   --ca-bg: #0d0f12;
   --ca-panel: #15181c;
   --ca-panel2: #1d2126;
