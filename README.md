@@ -6,13 +6,17 @@
 
 Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer un système > champ « URL du manifeste » :
 
-`https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/system.json`
+`https://raw.githubusercontent.com/complexe-alpha/paranoia.ordinateur/main/system.json`
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
 ## Mode d'emploi des macros
 
 Le guide des 8 macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Le même guide est dans Foundry, compendium « À lire d'abord ».
+
+## Version 0.8.2 (nouvelle adresse du dépôt)
+
+- Le dépôt a déménagé dans l'organisation GitHub `complexe-alpha` : adresses du manifeste, du téléchargement et des signalements mises à jour. L'ancienne adresse redirige vers la nouvelle, « Mettre à jour » suffit.
 
 ## Version 0.8.1 (mode d'emploi des macros)
 
