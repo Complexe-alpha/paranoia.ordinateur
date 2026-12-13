@@ -527,7 +527,7 @@ body.pord-theme .application:not(.sheet) button.bright {
 /* Boutons d'en-tête de fenêtre (fermer, menu ⋮) */
 body.pord-theme .window-header .header-control,
 body.pord-theme .window-header button,
-body.pord-theme .window-header a { color: var(--ca-ink2); }
+body.pord-theme .window-header a { color: #fff; --button-text-color: #fff; }
 
 /* Contrôles de l'interface (onglets de la barre latérale, outils de scène) */
 body.pord-theme .ui-control,

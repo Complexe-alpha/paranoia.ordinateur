@@ -126,8 +126,8 @@ body.pord-clair #pord-bandeau {
   --color-header-background: var(--ca-panel2);
 }
 .application.pord a.button,
-.application.pord button,
-.pord-carte button {
+.application.pord button:where(:not(.header-control, .icon, .ui-control, [class*="fa-"])),
+.pord-carte button:where(:not(.header-control, .icon, .ui-control, [class*="fa-"])) {
   --button-background-color: var(--ca-panel2);
   --button-border-color: var(--ca-line);
   --button-text-color: var(--ca-ink);
@@ -184,7 +184,7 @@ body.pord-clair #pord-bandeau {
 .pord input:disabled, .pord select:disabled, .pord textarea:disabled { opacity: .85; cursor: default; }
 .pord select option, .pord select optgroup { background: var(--ca-panel); color: var(--ca-ink); }
 .pord textarea { resize: vertical; line-height: 1.45; padding: 6px 8px; }
-.pord button {
+.pord button:where(:not(.header-control, .icon, .ui-control, [class*="fa-"])) {
   font-family: inherit;
   background: linear-gradient(180deg, var(--ca-bouton1), var(--ca-bouton2));
   color: var(--ca-ink);
@@ -193,7 +193,7 @@ body.pord-clair #pord-bandeau {
   text-transform: uppercase;
   letter-spacing: .5px;
 }
-.pord button:hover:not(:disabled) { border-color: var(--ca-red); box-shadow: 0 0 6px var(--ca-glow); color: var(--ca-ink2); }
+.pord button:where(:not(.header-control, .icon, .ui-control, [class*="fa-"])):hover:not(:disabled) { border-color: var(--ca-red); box-shadow: 0 0 6px var(--ca-glow); color: var(--ca-ink2); }
 .pord .form-footer button[type="submit"], .pord button[data-action="lancer"], .pord button[data-action="ok"] {
   background: linear-gradient(180deg, #a01419, var(--ca-red2));
   border-color: var(--ca-red);
@@ -762,4 +762,53 @@ body.pord-clair #sidebar .chat-sidebar .pord-carte {
   --ca-rayure: rgba(255,255,255,.02);
   --ca-entete-fin: #15181c;
   --ca-attr-tete: #7d1015;
+}
+
+/* 0.7.2 : boutons d'en-tête de fenêtre (fermer, menu, etc.) laissés à Foundry.
+   Ce sont des <button class="header-control icon fa-solid …"> : la police est celle
+   de Font Awesome, jamais la nôtre. Icônes blanches sur le bandeau rouge, quel que
+   soit le schéma clair ou sombre de Foundry. */
+.application.pord .window-header .header-control,
+.application.pord .window-header button.header-control {
+  --button-text-color: #fff;
+  --button-hover-text-color: #fff;
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+  color: #fff;
+  background: transparent;
+  border-color: transparent;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+.application.pord .window-header .header-control:hover,
+.application.pord .window-header .header-control:focus-visible {
+  color: var(--ca-amber, #ffd27a);
+  text-shadow: 0 0 6px rgba(255,210,122,.6);
+}
+
+/* 0.7.2 : nos couleurs identiques en schéma Foundry clair ou sombre (AppV2).
+   Foundry pose ses encres sur .themed.theme-light / .theme-dark : on les reprend
+   sur ces mêmes éléments à l'intérieur de nos fenêtres. */
+.application.pord.themed.theme-light,
+.application.pord.themed.theme-dark,
+.application.pord .themed.theme-light,
+.application.pord .themed.theme-dark {
+  --color-text-emphatic: var(--ca-ink2);
+  --color-text-primary: var(--ca-ink);
+  --color-text-secondary: var(--ca-muted);
+  --color-text-subtle: var(--ca-faint);
+  --color-form-label: var(--ca-ink);
+  --color-form-label-hover: var(--ca-ink2);
+  --color-form-hint: var(--ca-muted);
+  --color-form-hint-hover: var(--ca-ink);
+  --input-background-color: var(--ca-field);
+  --input-border-color: var(--ca-line);
+  --input-text-color: var(--ca-ink);
+  --background: var(--ca-bg);
+}
+.application.pord.themed .window-header {
+  --color-text-primary: #fff;
+  --button-text-color: #fff;
+  color: #fff;
 }
