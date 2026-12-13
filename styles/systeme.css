@@ -869,3 +869,24 @@ body.pord-clair.pord-tchat-sombre #sidebar .chat-sidebar .pord-carte {
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) { border-color: #c8141c; }
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid #f2b01e; outline-offset: 1px; }
 :where(.pord, .pord-carte, body.pord-theme .application, body.pord-theme #sidebar) :is(input[type="checkbox"], input[type="radio"]):disabled { opacity: .5; cursor: default; }
+
+/* ===== 0.10.4 : tchat clair, contrastes ===== */
+/* Titres des cartes en bandeau plein (rouge par défaut), nom de l'expéditeur en rouge, cartes blanches cernées. */
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-carte {
+  background: #fff; border-color: #b9c3cc; box-shadow: 0 1px 3px rgba(20, 40, 60, .18);
+}
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-evt-tete {
+  --tete: #c8141c;
+  padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: #fff; background: var(--tete); border-bottom: 0;
+}
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-evt-tete i { color: #fff; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-outil-debriefing.felicitation .pord-evt-tete { --tete: #18804a; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-outil-debriefing.decor .pord-evt-tete { --tete: #2f5f8a; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-outil-note .pord-evt-tete { --tete: #2b2f36; color: #ffd84a; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-outil-note .pord-evt-tete i { color: #ffd84a; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-outil-texte { color: #1d2228; }
+/* :is(#sidebar…) : la règle « #sidebar h4 » du thème global (encre noire) doit céder dans le tchat */
+body.pord-theme.pord-clair:not(.pord-tchat-sombre) :is(#sidebar, #chat-notifications, .chat-popout) .chat-message .message-header .message-sender { color: #b0111a; }
+body.pord-theme.pord-clair:not(.pord-tchat-sombre) :is(#sidebar, #chat-notifications, .chat-popout) .chat-message .whisper-to { color: #a5520a; font-weight: 600; }
+body.pord-theme.pord-clair:not(.pord-tchat-sombre) .chat-message.whisper { border-left-color: #d9730d; }
