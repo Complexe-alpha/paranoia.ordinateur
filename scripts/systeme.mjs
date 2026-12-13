@@ -16,6 +16,7 @@ import { outils } from "./outils-mj.mjs";
 import { nettoyerNotes } from "./outils-textes.mjs";
 import { enregistrerBanque } from "./banque.mjs";
 import { enregistrerVideos } from "./outils-spectacle.mjs";
+import { suivreDemandes } from "./outils-jet.mjs";
 import { enregistrerMacros, installerMacros } from "./macros.mjs";
 import { ouvrirImportPdf } from "./import-pdf.mjs";
 import { enregistrerVoix, parler } from "./voix.mjs";
@@ -67,6 +68,7 @@ Hooks.once("init", () => {
     scope: "world", config: true, type: Boolean, default: false,
   });
   brancherTchat();
+  suivreDemandes();
   enregistrerSons();
   enregistrerBanque();
   enregistrerVideos();

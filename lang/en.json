@@ -398,5 +398,17 @@
   "PORD.Videos.LegendeAide": "What the video says, for those without sound",
   "PORD.Videos.Aide": "Click a thumbnail to play the video full screen for the recipients, with its own sound. It closes by itself at the end (or with a click, or Escape). The window stays open for the next one. Thumbnail: an image with the same name as the video (smile.webp for smile.mp4).",
   "PORD.Videos.Fermer": "Close",
-  "PORD.Perso.Videos": "video folder"
+  "PORD.Perso.Videos": "video folder",
+  "PORD.Demande.Nom": "Request a roll",
+  "PORD.Demande.Titre": "The Computer requests a roll",
+  "PORD.Demande.Aide": "Click a skill. As on the sheet: clicking an Attribute arms it, the next skill clicked uses it; click the Attribute again to roll the Attribute alone.",
+  "PORD.Demande.Arme": "now choose a skill",
+  "PORD.Demande.Annoncer": "Show the difficulty to the player",
+  "PORD.Demande.Envoyer": "Ask the player",
+  "PORD.Demande.MoiMeme": "Roll it myself",
+  "PORD.Demande.Lancer": "Roll the dice",
+  "PORD.Demande.Fait": "Roll made",
+  "PORD.Demande.DejaFait": "This roll has already been made.",
+  "PORD.Demande.Verdict": "Secret verdict",
+  "PORD.Demande.VerdictTexte": "{nom} · {titre}: <b>{verdict}</b> (difficulty {d}, result {bilan}, before any die was flipped)"
 }

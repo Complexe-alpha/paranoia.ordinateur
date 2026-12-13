@@ -54,7 +54,7 @@ Les neuf autres sont réservées au MJ : lancées par un joueur, elles affichent
 | 🔒 Note privée | MJ et joueurs | Message secret à certains Clarificateurs (modèles, cercle de surveillance), avec autodestruction |
 | 📺 Messages vidéo de l'Ordinateur | MJ | Joue une de vos vidéos en plein écran chez les joueurs, puis la referme toute seule |
 | 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
-| 🎲 Jet du personnage | MJ et joueurs | Ouvre la fenêtre de jet du Clarificateur choisi |
+| 🎲 Jet du personnage | MJ et joueurs | Le MJ demande un jet à un joueur (carte avec bouton « Lancer les dés ») ; le joueur ouvre sa fenêtre de jet |
 | 📄 Importer des prétirés (PDF) | MJ | Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez |
 | ❓ Aide des macros | MJ et joueurs | Ouvre ce mode d'emploi |
 
@@ -270,13 +270,26 @@ Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel
 
 ## 🎲 Jet du personnage
 
-**À quoi elle sert :** ouvrir la fenêtre de jet de compétence d'un Clarificateur depuis la barre de macros, sans ouvrir sa fiche.
+**À quoi elle sert :** pour un joueur, ouvrir la fenêtre de jet de son Clarificateur sans ouvrir sa fiche. Pour le MJ, **demander un jet** à un joueur : il reçoit dans son tchat une carte avec un seul bouton, « Lancer les dés ».
 
-**Pour qui :** MJ et joueurs.
+**Pour qui :** MJ et joueurs (le MJ obtient la fenêtre « Demander un jet », le joueur la fenêtre de jet).
+
+### Le MJ demande un jet
+
+![Fenêtre Demander un jet, carte reçue par le joueur et verdict secret](../images/aide/macro-demande.webp)
+
+1. Choisissez le **Clarificateur** (le jeton sélectionné est proposé d'abord).
+2. Cliquez sur une **compétence** dans la grille, présentée comme l'onglet Compétences de la fiche (le NODE de chaque compétence est affiché). Comme sur la fiche : un clic sur un **Attribut** l'arme, la compétence cliquée ensuite l'utilise ; un re-clic sur l'Attribut = jet sur l'Attribut seul.
+3. Réglez la **Difficulté** (*?* si aucune), le **Modificateur**, et cochez si besoin **Montrer la difficulté au joueur** et **Jet discret**.
+4. **Demander au joueur** : une carte privée (au joueur et au MJ) apparaît dans son tchat, avec le bouton **Lancer les dés**. Le joueur n'a rien d'autre à faire : un clic, les dés partent, la carte de résultat s'affiche et la demande est marquée « Jet lancé ». **Lancer moi-même** lance le jet tout de suite à sa place.
+
+**Difficulté non montrée :** la carte du joueur n'annonce aucun résultat ; le MJ reçoit en privé un **Verdict secret** (réussi ou échec, calculé avant tout dé retourné par la Réserve).
+
+### Le joueur lance un jet lui-même
+
+**Comment la lancer :** sélectionnez le jeton du Clarificateur, ou laissez la macro prendre le personnage attribué au joueur. Sinon : « Sélectionnez le jeton d'un Clarificateur. »
 
 ![Fenêtre de jet et carte de résultat](../images/aide/macro-jet.webp)
-
-**Comment la lancer :** sélectionnez le jeton du Clarificateur, ou, pour un joueur, laissez la macro prendre son personnage attribué. Sinon : « Sélectionnez le jeton d'un Clarificateur. »
 
 **Options de la fenêtre :**
 

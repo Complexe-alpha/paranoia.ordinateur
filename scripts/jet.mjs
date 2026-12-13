@@ -28,8 +28,11 @@ function contexteDialogue(actor, choix) {
   };
 }
 
-function lireValeurs(actor, form) {
-  const o = new foundry.applications.ux.FormDataExtended(form).object;
+const lireValeurs = (actor, form) => paramsJet(actor, new foundry.applications.ux.FormDataExtended(form).object);
+
+/** Paramètres complets d'un jet (NODE compris) à partir des choix { attribut, competence, objetId, modificateur,
+ *  difficulte, initiative, discret }. Sert à la fenêtre de jet et aux jets demandés par le MJ. */
+export function paramsJet(actor, o) {
   const s = actor.system;
   const objet = o.objetId ? actor.items.get(o.objetId) : null;
   const params = {

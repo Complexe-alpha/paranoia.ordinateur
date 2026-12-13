@@ -142,6 +142,7 @@ async function agir(message, bouton) {
       case "etoile": await actor.ajouterEtoile(1, { raison: titre }); break;
       case "xp": await dialogueXP(actor, { raison: titre }); break;
       case "clone": await dialogueClone(actor); break;
+      case "lancer-demande": await (await import("./outils-jet.mjs")).lancerDemande(message, actor); break;
     }
   } finally {
     bouton.disabled = false;

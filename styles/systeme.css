@@ -409,7 +409,7 @@ body.pord-clair #pord-bandeau {
 .pord-jet-form { display: flex; flex-direction: column; gap: 10px; }
 .pord-jet-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pord-jet-ligne.pord-jet-ligne2 { grid-template-columns: 1.6fr .7fr .7fr; }
-.pord-difficulte { display: flex; gap: 4px; border: 1px solid var(--ca-line); padding: 6px 8px; margin: 0; }
+.pord-difficulte { display: flex; flex-direction: row; gap: 4px; border: 1px solid var(--ca-line); padding: 6px 8px; margin: 0; }
 .pord-difficulte legend { font-family: var(--ca-titre); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ca-orange); padding: 0 4px; }
 .pord-difficulte label { flex: 1; }
 .pord-difficulte input { display: none; }
@@ -890,3 +890,23 @@ body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-po
 body.pord-theme.pord-clair:not(.pord-tchat-sombre) :is(#sidebar, #chat-notifications, .chat-popout) .chat-message .message-header .message-sender { color: #b0111a; }
 body.pord-theme.pord-clair:not(.pord-tchat-sombre) :is(#sidebar, #chat-notifications, .chat-popout) .chat-message .whisper-to { color: #a5520a; font-weight: 600; }
 body.pord-theme.pord-clair:not(.pord-tchat-sombre) .chat-message.whisper { border-left-color: #d9730d; }
+
+/* ===== 0.11.0 : 🎲 Demander un jet (grille comme sur la fiche) ===== */
+.pord-demande-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 8px; }
+.pord-demande-grille .pord-attribut > header { cursor: pointer; }
+.pord-demande-grille .pord-attribut-nom { font-size: 20px; }
+.pord-demande-grille .pord-attribut li { grid-template-columns: 1fr 26px 30px; cursor: pointer; padding: 3px 4px; }
+.pord-demande-grille .pord-attribut li:hover { background: color-mix(in srgb, var(--ca-red) 10%, transparent); }
+.pord-demande-grille .pord-attribut li.choisi,
+.pord-demande-grille .pord-attribut > header.choisi { background: var(--ca-red2); }
+.pord-demande-grille .pord-attribut li.choisi :is(.pord-comp-nom, .pord-demande-valeur, .pord-node),
+.pord-demande-grille .pord-attribut > header.choisi :is(.pord-attribut-nom, .pord-attribut-valeur) { color: #fff; }
+.pord-demande-valeur { font-family: var(--ca-chiffre); font-size: 13px; text-align: center; color: var(--ca-ink); }
+.pord-demande-resume { padding: 6px 8px; margin-bottom: 6px; border-left: 4px solid var(--ca-red); background: var(--ca-case); color: var(--ca-ink); font-size: 14px; }
+.pord-outil-demande .pord-actions { padding: 6px 8px; }
+body.pord-theme .pord-carte.pord-outil-demande .pord-actions button.pord-demande-lancer, body.pord-theme #sidebar .pord-carte.pord-outil-demande .pord-actions button.pord-demande-lancer { width: 100%; height: 40px; font-size: 16px; font-weight: 700; letter-spacing: 1px; background: #c8141c; color: #fff; border: 1px solid #8f0e15; cursor: pointer; }
+body.pord-theme .pord-carte.pord-outil-demande .pord-actions button.pord-demande-lancer:hover, body.pord-theme #sidebar .pord-carte.pord-outil-demande .pord-actions button.pord-demande-lancer:hover { background: #a10f16; }
+.pord-demande-grille .pord-attribut li.choisi .pord-node { background: #fff; color: #14633a; }
+.pord-demande-fait { padding: 4px 8px 6px; font-size: 12px; color: var(--ca-green); }
+.pord-outil-verdict.reussi .pord-outil-texte b { color: var(--ca-green); }
+.pord-outil-verdict.echec .pord-outil-texte b { color: var(--ca-red); }

@@ -398,5 +398,17 @@
   "PORD.Videos.LegendeAide": "Ce que dit la vidéo, pour ceux qui n'ont pas le son",
   "PORD.Videos.Aide": "Un clic sur une vignette joue la vidéo en plein écran chez les destinataires, avec son propre son. Elle se ferme toute seule à la fin (ou d'un clic, ou avec Échap). La fenêtre reste ouverte pour la suivante. Vignette : une image de même nom que la vidéo (souriez.webp pour souriez.mp4).",
   "PORD.Videos.Fermer": "Fermer",
-  "PORD.Perso.Videos": "dossier de vidéos"
+  "PORD.Perso.Videos": "dossier de vidéos",
+  "PORD.Demande.Nom": "Demander un jet",
+  "PORD.Demande.Titre": "L'Ordinateur demande un jet",
+  "PORD.Demande.Aide": "Cliquez sur une compétence. Comme sur la fiche : un clic sur un Attribut l'arme, la compétence cliquée ensuite l'utilise ; re-clic sur l'Attribut = jet sur l'Attribut seul.",
+  "PORD.Demande.Arme": "choisissez maintenant une compétence",
+  "PORD.Demande.Annoncer": "Montrer la difficulté au joueur",
+  "PORD.Demande.Envoyer": "Demander au joueur",
+  "PORD.Demande.MoiMeme": "Lancer moi-même",
+  "PORD.Demande.Lancer": "Lancer les dés",
+  "PORD.Demande.Fait": "Jet lancé",
+  "PORD.Demande.DejaFait": "Ce jet a déjà été lancé.",
+  "PORD.Demande.Verdict": "Verdict secret",
+  "PORD.Demande.VerdictTexte": "{nom} · {titre} : <b>{verdict}</b> (difficulté {d}, bilan {bilan}, avant tout dé retourné)"
 }

@@ -10,6 +10,7 @@ import {
 } from "./outils-ui.mjs";
 import { bulletin, corrections, notePrivee } from "./outils-textes.mjs";
 import { desintegration, messagesVideo } from "./outils-spectacle.mjs";
+import { demanderJet } from "./outils-jet.mjs";
 
 /* -------------------------------------------------------------------------
    🔔 Message de l'Ordinateur
@@ -142,4 +143,4 @@ export async function rapport() {
   return cibles;
 }
 
-export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, bulletin, corrections, desintegration, messagesVideo, ouvrirConsole, clarificateurs };
+export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, bulletin, corrections, desintegration, messagesVideo, demanderJet, ouvrirConsole, clarificateurs };
