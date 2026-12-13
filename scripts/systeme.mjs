@@ -12,7 +12,9 @@ import { dialogueXP, dialogueClone, dialogueAccreditation } from "./dialogues.mj
 import { SCHEMA, enregistrerReglageSchema, migrerMonde, schemaDuMonde } from "./migration.mjs";
 import * as regles from "./regles.mjs";
 import { appliquerReglagesPerso } from "./perso.mjs";
-import { outils, nettoyerNotes } from "./outils-mj.mjs";
+import { outils } from "./outils-mj.mjs";
+import { nettoyerNotes } from "./outils-textes.mjs";
+import { enregistrerBanque } from "./banque.mjs";
 import { enregistrerMacros, installerMacros } from "./macros.mjs";
 import { ouvrirImportPdf } from "./import-pdf.mjs";
 import { enregistrerVoix, parler } from "./voix.mjs";
@@ -65,6 +67,7 @@ Hooks.once("init", () => {
   });
   brancherTchat();
   enregistrerSons();
+  enregistrerBanque();
   try { enregistrerVoix(); } catch (e) { console.error(`${ID} | voix`, e); }
   try { enregistrerEffets(); } catch (e) { console.error(`${ID} | effets`, e); }
   enregistrerMacros();

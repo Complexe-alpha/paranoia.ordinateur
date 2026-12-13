@@ -1,6 +1,6 @@
 # Les macros de l'Ordinateur
 
-Guide des 8 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
+Guide des 10 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
 
 > Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les **Libellés du jeu**.
 
@@ -38,17 +38,19 @@ Les macros installées sont visibles du MJ seul. Trois d'entre elles servent aus
 2. Vérifiez dans **Paramètres du jeu > Configurer les permissions** que les joueurs ont le droit **« Utiliser les macros de script »**.
 3. Le joueur glisse la macro dans sa propre barre.
 
-Les cinq autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
+Les sept autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
 
 ## Tableau récapitulatif
 
 | Macro | Pour qui | Ce qu'elle fait |
 |---|---|---|
 | 🔔 Message de l'Ordinateur | MJ | Communiqué de l'Ordinateur dans le tchat, lu à voix haute, pour toute la table ou quelques joueurs |
+| 📢 Bulletin de l'Ordinateur | MJ | Décret, avis de recherche, alerte… choisi dans une liste ou tiré au hasard, lu à voix haute |
 | ⚖️ Récompense / sanction | MJ | XP, Réserve, étoiles et Santé de plusieurs Clarificateurs d'un coup, avec un motif |
+| 🎖️ Corrections / Félicitations | MJ | Débriefing : décor de la salle, correction ou félicitation pour un Clarificateur, avec son effet sur la fiche |
 | ☠️ Clone suivant | MJ et joueurs | Active le clone suivant d'un Clarificateur |
 | 📊 Rapport rapide | MJ | Carte récapitulative des Clarificateurs (étoiles, Réserve, Santé, XP, clones) |
-| 🔒 Note privée | MJ et joueurs | Message secret à certains joueurs, avec autodestruction |
+| 🔒 Note privée | MJ et joueurs | Message secret à certains Clarificateurs (modèles, cercle de surveillance), avec autodestruction |
 | 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
 | 🎲 Jet du personnage | MJ et joueurs | Ouvre la fenêtre de jet du Clarificateur choisi |
 | 📄 Importer des prétirés (PDF) | MJ | Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez |
@@ -79,6 +81,24 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 - La voix se règle dans **Paramètres > Paranoia : l'Ordinateur > Voix de l'Ordinateur** (voix, vitesse, hauteur, bouton d'essai). Le champ voix accepte une liste de préférences (« Eloise, Denise ») : la première voix trouvée sur l'ordinateur du joueur est utilisée. Dans Edge, les voix « Natural » sont les plus réussies.
 - La voix peut donc varier d'un ordinateur à l'autre. Chaque participant peut la couper chez lui avec le réglage **« Entendre la voix de l'Ordinateur »**.
 
+## 📢 Bulletin de l'Ordinateur
+
+**À quoi elle sert :** ponctuer la partie de communiqués officiels : décrets absurdes, avis de recherche, alertes, bulletins du bonheur, rappels civiques. Le texte est choisi dans une liste (ou tiré au hasard), modifiable avant l'envoi, et peut être lu à voix haute.
+
+**Pour qui :** MJ.
+
+![Fenêtre Bulletin de l'Ordinateur et bulletin publié](../images/aide/macro-bulletin.webp)
+
+**Options de la fenêtre :**
+
+- **Genre** : un des cinq genres, ou *Tous les genres* (le menu montre alors tous les textes à la suite).
+- **Texte n°** : ◀ et ▶ passent au texte précédent ou suivant, le menu montre le début de chaque texte, le compteur dit où vous en êtes (« 3 / 4 »). **Au hasard** tire un texte en évitant les derniers joués. Le bouton crayon ouvre la liste pour la modifier (voir *Vos propres textes* plus bas).
+- **Titre de la carte** et **Texte** : pré-remplis, modifiables avant l'envoi.
+- **Pour qui** : *Toute la table*, ou *Moi seul* pour relire la carte (et l'écouter) avant de la jouer.
+- **Voix** : lu à voix haute, carillon seulement, ou silencieux. C'est la même voix que le Message de l'Ordinateur.
+
+**Bon à savoir :** une alerte s'affiche dans un cadre rouge. Le système livre 4 textes par genre, originaux et volontairement neutres : remplacez-les par les vôtres.
+
 ## ⚖️ Récompense / sanction
 
 **À quoi elle sert :** distribuer des points (ou en retirer) à un ou plusieurs Clarificateurs en une fois, avec un motif. Chaque Clarificateur reçoit une seule carte d'annonce qui résume tous ses changements.
@@ -99,6 +119,25 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 **Exemple :** +50 XP et +1 étoile pour « Zèle exemplaire, mais question non autorisée ».
 
 **Bon à savoir :** le système garde les valeurs dans leurs bornes (XP jamais négatifs, Réserve plafonnée à son maximum, étoiles de 0 à 5). Les mêmes boutons existent sur les cartes de jet et sur la fiche.
+
+## 🎖️ Corrections / Félicitations
+
+**À quoi elle sert :** animer le débriefing de fin de mission. Elle tire un **décor** pour la salle de débriefing, une **correction** (une sanction) ou une **félicitation** (une rare récompense) pour un Clarificateur, et peut appliquer tout de suite son effet à la fiche.
+
+**Pour qui :** MJ.
+
+![Fenêtre Corrections / Félicitations et félicitation annoncée](../images/aide/macro-corrections.webp)
+
+**Options de la fenêtre :**
+
+- **Tirer** : *Décor*, *Correction* ou *Félicitation*.
+- **Clarificateur** (correction et félicitation) : celui du jeton sélectionné est choisi d'office.
+- **Texte n°** : même navigation que le Bulletin (◀ ▶, menu, compteur, *Au hasard*, crayon pour modifier la liste).
+- **Effet sur la fiche** : XP, Réserve et Étoiles, pré-remplis par le texte choisi et modifiables. *L'appliquer à la fiche* les applique après l'annonce, avec les mêmes règles que Récompense / sanction (bornes, 5e étoile, note dans le Dossier).
+- **Pour qui** : *Toute la table*, *En privé à ses joueurs (et au MJ)*, ou *Moi seul* (aperçu : rien n'est appliqué à la fiche).
+- **Voix** : silencieux par défaut ; lu à voix haute, la voix annonce « Félicitations : nom du clone » avant le texte.
+
+**Bon à savoir :** si personne ne possède la fiche, la carte privée n'est visible que du MJ, et une notification le signale.
 
 ## ☠️ Clone suivant
 
@@ -143,20 +182,33 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 
 ## 🔒 Note privée
 
-**À quoi elle sert :** envoyer un message secret à un ou plusieurs joueurs, qui peut s'effacer tout seul. Idéal pour les objectifs secrets, les rumeurs et les trahisons.
+**À quoi elle sert :** envoyer un message secret à un ou plusieurs Clarificateurs, qui peut s'effacer tout seul. Idéal pour les objectifs secrets, les rumeurs, les messages de société secrète et la méfiance entre coéquipiers.
 
 **Pour qui :** MJ et joueurs.
 
-![Fenêtre Note privée et note reçue dans le tchat](../images/aide/macro-note.webp)
+![Fenêtre Note privée, note reçue et récapitulatif du cercle](../images/aide/macro-note.webp)
 
 **Options de la fenêtre :**
 
-- **Destinataires** : cochez au moins un joueur. Le MJ reçoit toujours une copie, et l'expéditeur aussi.
-- **Texte** : le message.
-- **Autodestruction** : *Jamais*, ou après 30 s, 60 s (par défaut), 120 s ou 300 s. La note est alors effacée du tchat de tout le monde.
-- **Signé « L'Ordinateur »** : coché d'office pour le MJ. Décoché, la note est signée du nom de l'expéditeur.
+- **Destinataires** : cochez les Clarificateurs (les jetons sélectionnés sont cochés d'office). Chacun reçoit **sa propre carte**, visible par ses joueurs, le MJ et l'expéditeur. Entre parenthèses : le joueur qui possède la fiche, ou *sans joueur*.
+- **Modèle** : *Texte libre*, *Cercle : tu as surpris {X}*, *Ta société secrète te contacte*, *Rumeur : {Y} a parlé de toi*, *L'Ordinateur te parle à toi seul*. Choisir un modèle remplit le message ; **Autre** propose une autre formulation ; le crayon (MJ) modifie la liste du modèle.
+- **De la part de** : *Expéditeur inconnu*, *Ta société secrète* (le nom écrit dans la case Société secrète de la Face cachée de la fiche, sinon « Ta société secrète »), *L'Ordinateur*, *Autre* (nom à taper à côté) ou *Moi*.
+- **Message** : modifiable. **{X}** devient le Clarificateur suivant parmi les destinataires cochés (le dernier renvoie au premier), **{Y}** un autre Clarificateur au hasard.
+- **Carillon chez le destinataire** et **Autodestruction** : *Jamais*, ou après 30 s, 60 s (par défaut), 120 s ou 300 s.
+- **Cercle de surveillance** (bouton, MJ) : chaque Clarificateur coché (sinon tous ceux qui ont un joueur) reçoit une note anonyme lui disant qu'il a surpris le suivant à le surveiller. L'ordre est tiré au hasard ; vous recevez seul le récapitulatif « A → B → C → A ».
 
 **Bon à savoir :** si la page est rechargée pendant le compte à rebours, le MJ efface les notes expirées à la reconnexion suivante. Une note entre joueurs reste lisible par le MJ : l'Ordinateur voit tout.
+
+## Vos propres textes (Bulletin, Corrections, Note privée)
+
+Le crayon à côté de chaque liste ouvre la fenêtre **Modifier la liste** :
+
+- **un texte par ligne** ; les lignes vides sont ignorées ;
+- corrections et félicitations : l'effet se met après une barre verticale, par exemple `Amende pour bavardage. | -10 xp, +1 étoile` (mots reconnus : *xp*, *réserve*, *étoile*, et les noms de vos Libellés du jeu) ;
+- notes : `{X}` et `{Y}` comme ci-dessus ;
+- **Enregistrer** : votre liste remplace celle du système, dans ce monde seulement ; **Textes d'origine** remet celle du système.
+
+Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel `Data/paranoia-ordinateur-perso/reglages.json` sous la clé `"banque"` (voir le README) : elles sont reprises à l'ouverture de tout monde qui n'a pas encore ses propres listes.
 
 ## 🎛️ Console de l'Ordinateur
 

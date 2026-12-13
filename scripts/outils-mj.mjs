@@ -1,66 +1,14 @@
 // Outils du MJ (l'Ordinateur), appelés par les macros du compendium « Macros de l'Ordinateur ».
 // Tout passe par la classe d'acteur : mêmes bornes, mêmes droits, mêmes annonces que la fiche.
-import { ID, ACCREDITATIONS, texteSeuil, loc, fmt, esc, lireFormulaire as lire } from "./commun.mjs";
+import { ID, ACCREDITATIONS, texteSeuil, loc, fmt, esc } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
 import { ouvrirConsole } from "./sons.mjs";
 import { dialogueClone } from "./dialogues.mjs";
-
-const { DialogV2 } = foundry.applications.api;
-const L = () => game.system.api.libelles();
-const ORDI = () => ({ alias: loc("PORD.Evt.Ordinateur") });
-
-/** Clarificateurs du monde, triés par nom. */
-export const clarificateurs = () => game.actors.filter(a => a.type === "clarificateur").sort((a, b) => a.name.localeCompare(b.name));
-
-/** Clarificateurs des jetons sélectionnés. */
-function selection() {
-  const ids = new Set((canvas?.tokens?.controlled ?? []).map(t => t.actor?.id).filter(Boolean));
-  return clarificateurs().filter(a => ids.has(a.id));
-}
-
-function mjSeul() {
-  if (game.user.isGM) return true;
-  ui.notifications.warn(loc("PORD.Outils.MJSeul"));
-  return false;
-}
-
-/** Cases à cocher des Clarificateurs (jetons sélectionnés cochés). */
-function casesClarificateurs(cochees) {
-  const liste = clarificateurs();
-  if (!liste.length) return `<p class="pord-aide">${loc("PORD.Outils.AucunClarificateur")}</p>`;
-  const sel = new Set(cochees.map(a => a.id));
-  return `<div class="pord-outil-cibles">${liste.map(a => `
-    <label class="pord-outil-cible"><input type="checkbox" name="cible.${a.id}" ${sel.has(a.id) ? "checked" : ""}>
-      <img src="${esc(a.img)}" alt=""><span>${esc(a.name)}</span></label>`).join("")}</div>`;
-}
-
-const ciblesDe = res => clarificateurs().filter(a => res[`cible.${a.id}`]);
-
-/** Cases à cocher des joueurs. */
-function casesJoueurs(nom = "joueur") {
-  const liste = game.users.filter(u => !u.isGM);
-  if (!liste.length) return `<p class="pord-aide">${loc("PORD.Outils.AucunJoueur")}</p>`;
-  return `<div class="pord-outil-cibles">${liste.map(u => `
-    <label class="pord-outil-cible"><input type="checkbox" name="${nom}.${u.id}">
-      <span class="pord-outil-pastille" style="background:${esc(u.color?.css ?? u.color ?? "#888")}"></span>
-      <span>${esc(u.name)}${u.character ? ` <small>(${esc(u.character.name)})</small>` : ""}</span></label>`).join("")}</div>`;
-}
-const joueursDe = (res, nom = "joueur") => game.users.filter(u => !u.isGM && res[`${nom}.${u.id}`]);
-
-async function fenetre({ titre, icone, content, ok, largeur = 460, render }) {
-  return DialogV2.wait({
-    window: { title: titre, icon: icone },
-    classes: ["pord", "pord-dialogue-mini", "pord-outil"],
-    position: { width: largeur },
-    content: `<div class="pord-mini-form">${content}</div>`,
-    rejectClose: false,
-    render,
-    buttons: [
-      { action: "ok", label: ok, icon: "fa-solid fa-check", default: true, callback: (e, b) => lire(b.form) },
-      { action: "annuler", label: "PORD.Annuler", icon: "fa-solid fa-xmark" },
-    ],
-  }).then(r => (r && typeof r === "object" ? r : null));
-}
+import {
+  L, ORDI, idsMJ, clarificateurs, proprietaires, selection, mjSeul, casesClarificateurs, ciblesDe,
+  casesJoueurs, joueursDe, fenetre, elementDe, appliquerEffets,
+} from "./outils-ui.mjs";
+import { bulletin, corrections, notePrivee } from "./outils-textes.mjs";
 
 /* -------------------------------------------------------------------------
    🔔 Message de l'Ordinateur
@@ -88,8 +36,7 @@ export async function messageOrdinateur() {
   // Le son est joué par chaque destinataire à la réception (voix.mjs) : carillon puis lecture du texte.
   const data = { speaker: ORDI(), content: content2,
     flags: { [ID]: { outil: "message", texte: String(res.texte).trim(), voix: !!res.voix, carillon: !!res.carillon } } };
-  let ids = null;
-  if (joueurs) { ids = [...joueurs.map(u => u.id), ...game.users.filter(u => u.isGM).map(u => u.id)]; data.whisper = ids; }
+  if (joueurs) data.whisper = [...joueurs.map(u => u.id), ...idsMJ()];
   return ChatMessage.create(data);
 }
 
@@ -107,14 +54,14 @@ export async function recompense() {
     <p class="pord-aide">${loc("PORD.Outils.RecompenseAide")}</p>
     ${casesClarificateurs(selection())}
     ${champ("xp", l.champs.xp, "", [-50, -10, 10, 50, 100])}
-    ${champ("aplomb", l.champs.moxie, "", [-1, 1, 2])}
+    ${champ("reserve", l.champs.moxie, "", [-1, 1, 2])}
     ${champ("etoiles", l.champs.flag, fmt("PORD.Outils.EtoilesAide", { n: ETOILES_MAX }), [-1, 1])}
     ${champ("sante", l.champs.health, loc("PORD.Outils.SanteAide"), [-1, 1])}
     <label class="pord-bloc"><span>${loc("PORD.XP.Motif")}</span><input type="text" name="raison" placeholder="${loc("PORD.XP.MotifAide")}"></label>`;
   const res = await fenetre({
     titre: loc("PORD.Outils.Recompense"), icone: "fa-solid fa-scale-balanced", content, ok: "PORD.Outils.Appliquer", largeur: 500,
     render: (event, dialog) => {
-      const el = dialog?.element ?? dialog;
+      const el = elementDe(dialog);
       el.querySelectorAll("[data-pord-plus]").forEach(b => b.addEventListener("click", () => {
         const i = el.querySelector(`input[name="${b.dataset.pordPlus}"]`);
         i.value = (Number(i.value) || 0) + Number(b.dataset.n);
@@ -124,16 +71,9 @@ export async function recompense() {
   if (!res) return null;
   const cibles = ciblesDe(res);
   if (!cibles.length) return ui.notifications.warn(loc("PORD.Outils.ChoisirClarificateur"));
-  const d = { xp: Number(res.xp) || 0, aplomb: Number(res.aplomb) || 0, etoiles: Number(res.etoiles) || 0, sante: Number(res.sante) || 0 };
-  if (!d.xp && !d.aplomb && !d.etoiles && !d.sante) return null;
-  for (const a of cibles) {
-    const s = a.system, ch = {};
-    if (d.xp) ch["system.xp"] = Math.max(0, s.xp + d.xp);
-    if (d.aplomb) ch["system.moxie.value"] = s.moxie.value + d.aplomb;
-    if (d.etoiles) ch["system.flag.value"] = s.flag.value + d.etoiles;
-    if (d.sante) ch["system.health.value"] = s.health.value + d.sante;
-    await a.update(ch, { pord: { raison: res.raison ?? "" } });
-  }
+  const d = { xp: Number(res.xp) || 0, reserve: Number(res.reserve) || 0, etoiles: Number(res.etoiles) || 0, sante: Number(res.sante) || 0 };
+  if (!Object.values(d).some(Boolean)) return null;
+  for (const a of cibles) await appliquerEffets(a, d, res.raison ?? "");
   return cibles;
 }
 
@@ -191,11 +131,10 @@ export async function rapport() {
   if (!res) return null;
   const cibles = ciblesDe(res);
   if (!cibles.length) return ui.notifications.warn(loc("PORD.Outils.ChoisirClarificateur"));
-  const mj = game.users.filter(u => u.isGM).map(u => u.id);
+  const mj = idsMJ();
   if (res.pour === "chacun") {
     for (const a of cibles) {
-      const proprios = game.users.filter(u => !u.isGM && a.testUserPermission(u, "OWNER")).map(u => u.id);
-      await ChatMessage.create({ speaker: ORDI(), content: carteRapport([a]), whisper: [...proprios, ...mj] });
+      await ChatMessage.create({ speaker: ORDI(), content: carteRapport([a]), whisper: [...proprietaires(a).map(u => u.id), ...mj] });
     }
     return cibles;
   }
@@ -205,45 +144,4 @@ export async function rapport() {
   return cibles;
 }
 
-/* -------------------------------------------------------------------------
-   🔒 Note privée (avec autodestruction possible)
-   ----------------------------------------------------------------------- */
-export async function notePrivee() {
-  const content = `
-    <div class="pord-bloc"><span>${loc("PORD.Outils.Destinataires")}</span>${casesJoueurs()}</div>
-    <label class="pord-bloc"><span>${loc("PORD.Outils.Texte")}</span><textarea name="texte" rows="4" autofocus></textarea></label>
-    <label class="pord-bloc"><span>${loc("PORD.Outils.Autodestruction")}</span>
-      <select name="delai"><option value="0">${loc("PORD.Outils.Jamais")}</option>
-      ${[30, 60, 120, 300].map(s => `<option value="${s}" ${s === 60 ? "selected" : ""}>${fmt("PORD.Outils.Secondes", { n: s })}</option>`).join("")}</select></label>
-    <label class="pord-outil-radio"><input type="checkbox" name="anonyme" ${game.user.isGM ? "checked" : ""}> ${loc("PORD.Outils.SigneOrdinateur")}</label>`;
-  const res = await fenetre({ titre: loc("PORD.Outils.Note"), icone: "fa-solid fa-lock", content, ok: "PORD.Outils.Envoyer" });
-  if (!res || !String(res.texte ?? "").trim()) return null;
-  const joueurs = joueursDe(res);
-  if (!joueurs.length) return ui.notifications.warn(loc("PORD.Outils.ChoisirJoueur"));
-  const delai = Number(res.delai) || 0;
-  const content2 = `<div class="pord-carte pord-outil-note">
-    <div class="pord-evt-tete"><i class="fa-solid fa-lock"></i><span>${loc("PORD.Outils.NoteTitre")}</span></div>
-    <div class="pord-outil-texte">${esc(res.texte).replace(/\n/g, "<br>")}</div>
-    ${delai ? `<div class="pord-outil-auto"><i class="fa-solid fa-fire"></i> ${fmt("PORD.Outils.AutoTexte", { n: delai })}</div>` : ""}</div>`;
-  const ids = [...new Set([...joueurs.map(u => u.id), ...game.users.filter(u => u.isGM).map(u => u.id), game.user.id])];
-  const msg = await ChatMessage.create({
-    speaker: res.anonyme ? ORDI() : ChatMessage.getSpeaker(),
-    content: content2, whisper: ids, flags: { [ID]: { outil: "note", autodestruction: delai ? Date.now() + delai * 1000 : 0 } },
-  });
-  if (delai && msg) setTimeout(() => msg.delete().catch(() => null), delai * 1000);
-  return msg;
-}
-
-/** Au chargement, le MJ efface les notes dont le délai est passé (après un F5 par exemple). */
-export function nettoyerNotes() {
-  if (!game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
-  const now = Date.now();
-  for (const m of game.messages.contents) {
-    const t = m.flags?.[ID]?.autodestruction;
-    if (!t) continue;
-    if (t <= now) m.delete().catch(() => null);
-    else setTimeout(() => m.delete().catch(() => null), t - now);
-  }
-}
-
-export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, ouvrirConsole, clarificateurs };
+export const outils = { messageOrdinateur, recompense, cloneSuivant, rapport, notePrivee, bulletin, corrections, ouvrirConsole, clarificateurs };

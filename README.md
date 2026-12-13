@@ -14,6 +14,14 @@ Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) 
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.9.0 (bulletins, débriefing, notes privées)
+
+- Deux nouvelles macros : **📢 Bulletin de l'Ordinateur** (décrets, avis de recherche, alertes, bulletins du bonheur, rappels civiques) et **🎖️ Corrections / Félicitations** (débriefing : décor de la salle, correction ou félicitation avec son effet XP / Réserve / Étoiles appliqué à la fiche).
+- **🔒 Note privée** refaite : une carte par Clarificateur, modèles (cercle, société secrète, rumeur, l'Ordinateur) avec les jokers `{X}` et `{Y}`, expéditeur au choix, carillon, et bouton **Cercle de surveillance** (chacun surprend le suivant, ordre tiré au hasard, récapitulatif pour le MJ).
+- Choix du texte : ◀ ▶, menu, compteur « 3 / 4 », tirage au hasard qui évite les derniers joués. Voix : celle du Message de l'Ordinateur (voix du navigateur), chez chaque destinataire.
+- Banque de textes courte, originale et neutre, que chaque MJ remplace par la sienne (bouton crayon > Modifier la liste ; un texte par ligne, effet après « | »). Les listes sont enregistrées dans le monde ; le fichier personnel `reglages.json` accepte aussi `"banque": { "bulletin.decret": ["…"], "correction": ["Texte | -10 xp"], … }` (listes : `bulletin.decret`, `bulletin.avis`, `bulletin.alerte`, `bulletin.bonheur`, `bulletin.rappel`, `decor`, `correction`, `felicitation`, `note.cercle`, `note.societe`, `note.rumeur`, `note.ordi`).
+- Revue du code : les briques communes des fenêtres d'outils sont dans `outils-ui.mjs` (plus de copie), gains et pertes appliqués par une seule fonction pour Récompense et Corrections.
+
 ## Version 0.8.3 (aide des macros)
 
 - Bouton **Aide des macros** en haut de l'onglet Macros et en tête du compendium des macros (avec l'avertissement « cliquer sur une macro la lance »), et nouvelle macro **❓ Aide des macros** : ils ouvrent le mode d'emploi sans lancer de macro.

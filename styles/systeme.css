@@ -680,9 +680,24 @@ body.pord-clair #pord-bandeau {
 .pord-outil .pord-outil-champ .pord-raccourcis { display: flex; gap: 3px; flex-wrap: wrap; }
 .pord-outil .pord-outil-champ small { color: var(--ca-muted); }
 .pord-outil-texte { padding: 6px 8px; font-size: 14px; line-height: 1.35; color: var(--ca-ink); }
-.pord-outil-message.grave { border-color: var(--ca-red); box-shadow: 0 0 0 2px var(--ca-red) inset, 0 0 12px var(--ca-glow); }
-.pord-outil-message.grave .pord-outil-texte { font-weight: bold; }
-.pord-outil-note .pord-evt-tete i { margin-right: 4px; }
+.pord-outil-message.grave, .pord-outil-bulletin.grave { border-color: var(--ca-red); box-shadow: 0 0 0 2px var(--ca-red) inset, 0 0 12px var(--ca-glow); }
+.pord-outil-message.grave .pord-outil-texte, .pord-outil-bulletin.grave .pord-outil-texte { font-weight: bold; }
+/* Bulletin, débriefing, note privée : en-tête à icône, sous-titre, résumé de l'effet */
+.pord-outil-texte-carte .pord-evt-tete i { margin-right: 4px; }
+.pord-outil-sous { padding: 2px 8px 0; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ca-muted); }
+.pord-outil-effet-resume { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--ca-line); font-weight: bold; }
+.pord-outil-debriefing.correction { border-left-color: var(--ca-red); }
+/* Fenêtres : navigation ◀ menu ▶, effets sur une ligne, éditeur de liste */
+.pord-outil .pord-outil-nav { display: flex; gap: 4px; align-items: center; }
+.pord-outil .pord-outil-nav select, .pord-outil .pord-outil-nav input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.pord-outil .pord-outil-nav button { flex: 0 0 auto; width: auto; padding: 0 8px; }
+.pord-outil .pord-outil-compteur { flex: 0 0 auto; min-width: 3.6em; text-align: center; font-weight: bold; color: var(--ca-ink); }
+.pord-outil .pord-outil-ligne { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.pord-outil .pord-outil-effet { display: flex; align-items: center; gap: 6px; color: var(--ca-ink); }
+.pord-outil .pord-outil-effet input { width: 5em; }
+.pord-outil .pord-outil-court select { width: auto; }
+.pord-outil [hidden] { display: none !important; }
+.pord-outil textarea.pord-banque-liste { width: 100%; font-family: var(--font-monospace, monospace); font-size: 12px; white-space: pre; }
 .pord-outil-auto { padding: 2px 8px 6px; font-size: 11px; color: var(--ca-red); letter-spacing: 1px; text-transform: uppercase; }
 .pord-outil-rapport-ligne { display: flex; gap: 8px; padding: 6px 8px; border-left: 5px solid var(--acc); border-top: 1px solid var(--ca-line); color: var(--ca-ink); }
 .pord-outil-rapport-ligne img { width: 42px; height: 42px; object-fit: cover; border: 1px solid var(--ca-line); flex: none; }

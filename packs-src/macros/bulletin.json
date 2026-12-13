@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroBullet0",
+ "name": "📢 Bulletin de l'Ordinateur",
+ "type": "script",
+ "img": "systems/paranoia-ordinateur/images/macros/bulletin.webp",
+ "command": "// 📢 Bulletin de l'Ordinateur — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.bulletin();\n",
+ "scope": "global",
+ "sort": 150000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "bulletin"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroBullet0"
+}
