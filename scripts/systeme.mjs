@@ -15,6 +15,7 @@ import { appliquerReglagesPerso } from "./perso.mjs";
 import { outils, nettoyerNotes } from "./outils-mj.mjs";
 import { enregistrerMacros, installerMacros } from "./macros.mjs";
 import { ouvrirImportPdf } from "./import-pdf.mjs";
+import { enregistrerVoix, parler } from "./voix.mjs";
 import { enregistrerSons, ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur } from "./sons.mjs";
 
 Hooks.once("init", () => {
@@ -53,6 +54,7 @@ Hooks.once("init", () => {
   });
   brancherTchat();
   enregistrerSons();
+  enregistrerVoix();
   enregistrerMacros();
   // Bouton « Importer un PDF » dans l'onglet Acteurs (MJ)
   Hooks.on("renderActorDirectory", (app, html) => {
@@ -94,7 +96,7 @@ Hooks.once("init", () => {
     annoncer, dialogueXP, dialogueClone, dialogueAccreditation,
     migrerMonde, schema: SCHEMA, schemaDuMonde, regles,
     ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur,
-    outils, installerMacros, importerPdf: ouvrirImportPdf,
+    outils, installerMacros, parler, importerPdf: ouvrirImportPdf,
   };
 });
 

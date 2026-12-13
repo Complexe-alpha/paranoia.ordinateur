@@ -4,7 +4,6 @@ import { ID, ACCREDITATIONS, texteSeuil } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
 import { reglagesSons, jouer, ouvrirConsole } from "./sons.mjs";
 import { dialogueClone } from "./dialogues.mjs";
-import { DING } from "./commun.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const loc = k => game.i18n.localize(k);
@@ -67,32 +66,11 @@ async function fenetre({ titre, icone, content, ok, largeur = 460, render }) {
   }).then(r => (r && typeof r === "object" ? r : null));
 }
 
-/** Fichiers sonores déjà branchés dans « Sons du jeu » (sans doublon). */
-function sonsConnus() {
-  const R = reglagesSons();
-  return [...new Set(Object.values(R.evenements).flat())];
-}
-const nomFichier = s => decodeURIComponent(String(s).split("/").pop()).replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ");
-
-/** Joue un son chez certains utilisateurs seulement (ou tous). */
-function jouerPour(src, ids) {
-  if (!src) return;
-  if (!ids) return jouer(src, { tous: true });
-  const AH = foundry.audio?.AudioHelper ?? globalThis.AudioHelper;
-  const data = { src, volume: reglagesSons().volume, autoplay: true, loop: false };
-  try {
-    AH.play(data, false);
-    const autres = ids.filter(id => id !== game.user.id);
-    if (autres.length) AH.play(data, { recipients: autres });
-  } catch (e) { console.warn(`${ID} | son`, e); }
-}
-
 /* -------------------------------------------------------------------------
    🔔 Message de l'Ordinateur
    ----------------------------------------------------------------------- */
 export async function messageOrdinateur() {
   if (!mjSeul()) return null;
-  const sons = sonsConnus();
   const content = `
     <label class="pord-bloc"><span>${loc("PORD.Outils.Texte")}</span>
       <textarea name="texte" rows="4" placeholder="${loc("PORD.Outils.TexteAide")}" autofocus></textarea></label>
@@ -100,12 +78,8 @@ export async function messageOrdinateur() {
       <label class="pord-outil-radio"><input type="radio" name="pour" value="tous" checked> ${loc("PORD.Outils.PourTous")}</label>
       <label class="pord-outil-radio"><input type="radio" name="pour" value="choix"> ${loc("PORD.Outils.PourChoix")}</label>
       ${casesJoueurs()}</div>
-    <label class="pord-bloc"><span>${loc("PORD.Outils.Son")}</span>
-      <select name="son">
-        <option value="ding">${loc("PORD.Outils.SonCarillon")}</option>
-        <option value="">${loc("PORD.Outils.SonAucun")}</option>
-        ${sons.map(s => `<option value="${esc(s)}">${esc(nomFichier(s))}</option>`).join("")}
-      </select></label>
+    <label class="pord-outil-radio"><input type="checkbox" name="voix" checked> ${loc("PORD.Outils.Voix")}</label>
+    <label class="pord-outil-radio"><input type="checkbox" name="carillon" checked> ${loc("PORD.Outils.Carillon")}</label>
     <label class="pord-outil-radio"><input type="checkbox" name="alerte"> ${loc("PORD.Outils.Alerte")}</label>`;
   const res = await fenetre({ titre: loc("PORD.Outils.Message"), icone: "fa-solid fa-bell", content, ok: "PORD.Outils.Envoyer" });
   if (!res || !String(res.texte ?? "").trim()) return null;
@@ -115,11 +89,11 @@ export async function messageOrdinateur() {
   const content2 = `<div class="pord-carte pord-outil-message ${res.alerte ? "grave" : ""}">
     <div class="pord-evt-tete"><span class="pord-oeil-mini"></span><span>${loc("PORD.Evt.Communique")}</span></div>
     <div class="pord-outil-texte">${texte}</div></div>`;
-  const data = { speaker: ORDI(), content: content2, flags: { [ID]: { outil: "message" } } };
+  // Le son est joué par chaque destinataire à la réception (voix.mjs) : carillon puis lecture du texte.
+  const data = { speaker: ORDI(), content: content2,
+    flags: { [ID]: { outil: "message", texte: String(res.texte).trim(), voix: !!res.voix, carillon: !!res.carillon } } };
   let ids = null;
   if (joueurs) { ids = [...joueurs.map(u => u.id), ...game.users.filter(u => u.isGM).map(u => u.id)]; data.whisper = ids; }
-  const son = res.son === "ding" ? DING : res.son;
-  jouerPour(son, ids);
   return ChatMessage.create(data);
 }
 

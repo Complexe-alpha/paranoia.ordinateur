@@ -767,3 +767,17 @@ body.pord-theme.pord-clair #pord-bandeau { background: rgba(248,250,252,.94); co
 body.pord-theme.pord-clair .application:not(.sheet) .window-header .window-title,
 body.pord-theme.pord-clair .window-app:not(.sheet) .window-header .window-title,
 body.pord-theme.pord-clair .application:not(.sheet) .window-header .header-control { color: #fff; }
+
+/* 0.7.4 : boutons d'en-tête de TOUTES les fenêtres : pas de pavé gris, icône blanche. */
+body.pord-theme .window-header .header-control {
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+  --button-hover-background-color: transparent;
+  --button-hover-border-color: transparent;
+  --button-text-color: #fff;
+  --button-hover-text-color: #ffd27a;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+body.pord-theme .window-header .header-control:hover { color: #ffd27a; text-shadow: 0 0 6px rgba(255,210,122,.6); }

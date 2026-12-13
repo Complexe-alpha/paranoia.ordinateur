@@ -10,6 +10,11 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Version 0.7.4
+
+- « Message de l'Ordinateur » : l'Ordinateur lit le texte tapé à voix haute, chez toute la table ou seulement chez les joueurs cochés (et le MJ), après un carillon (option). Voix de synthèse du navigateur ; choix de la voix, vitesse et hauteur dans Paramètres du système > « Voix de l'Ordinateur ». Chaque participant peut couper la voix chez lui.
+- Boutons d'en-tête de toutes les fenêtres : plus de pavés gris.
+
 ## Version 0.7.3
 
 - Macros personnelles : une liste `"retirees": ["cle", …]` dans `paranoia-ordinateur-perso/macros/index.json` supprime ces macros du monde à l'ouverture, une seule fois ; elles ne sont plus jamais recréées.
