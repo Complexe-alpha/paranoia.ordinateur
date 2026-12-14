@@ -1,5 +1,5 @@
 // Fiche de Clarificateur (ActorSheetV2), habillage « terminal du Complexe Alpha ».
-import { ID, CHEMIN, ACCREDITATIONS, texteSeuil, borne } from "./commun.mjs";
+import { ID, CHEMIN, ACCREDITATIONS, texteSeuil, borne, texteBrut } from "./commun.mjs";
 import { libelles, STRUCTURE } from "./libelles.mjs";
 import { ouvrirJet } from "./jet.mjs";
 import { dialogueXP, dialogueClone } from "./dialogues.mjs";
@@ -118,9 +118,10 @@ export class FicheClarificateur extends HandlebarsApplicationMixin(ActorSheetV2)
         id: i.id, nom: i.name, img: i.img, niveau: i.system.level,
         acc: ACCREDITATIONS[i.system.clearance] ?? ACCREDITATIONS.rouge, assigne: i.system.assigned,
       })),
+      objectifsMission: texteBrut(s.missionObjectives), equipementMission: texteBrut(s.assignedGear),
       champsSecrets: ["secretSociety", "mutantPower", "secretObjective", "aliases", "secretSocietyFavors",
         "serviceGroupFavors", "treasonousGear", "evidence", "notes"].map(k => ({
-        k, label: game.i18n.localize(`PORD.Secret.${k}`), value: s.secrets[k],
+        k, label: game.i18n.localize(`PORD.Secret.${k}`), value: texteBrut(s.secrets[k]),
       })),
     });
     return ctx;

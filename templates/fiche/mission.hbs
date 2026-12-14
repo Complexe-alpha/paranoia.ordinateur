@@ -1,10 +1,10 @@
 <section class="tab pord-tab {{tab.cssClass}}" data-tab="mission" data-group="primary">
   <label class="pord-bloc">
     <span>{{localize "PORD.Mission.Objectifs"}}</span>
-    <textarea name="system.missionObjectives" rows="8" placeholder="{{localize 'PORD.Mission.ObjectifsAide'}}" {{#unless editable}}disabled{{/unless}}>{{system.missionObjectives}}</textarea>
+    <textarea name="system.missionObjectives" rows="8" placeholder="{{localize 'PORD.Mission.ObjectifsAide'}}" {{#unless editable}}disabled{{/unless}}>{{objectifsMission}}</textarea>
   </label>
   <label class="pord-bloc">
     <span>{{localize "PORD.Mission.Equipement"}}</span>
-    <textarea name="system.assignedGear" rows="6" placeholder="{{localize 'PORD.Mission.EquipementAide'}}" {{#unless editable}}disabled{{/unless}}>{{system.assignedGear}}</textarea>
+    <textarea name="system.assignedGear" rows="6" placeholder="{{localize 'PORD.Mission.EquipementAide'}}" {{#unless editable}}disabled{{/unless}}>{{equipementMission}}</textarea>
   </label>
 </section>
