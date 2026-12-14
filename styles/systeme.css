@@ -583,7 +583,7 @@ body.pord-clair #pord-bandeau {
   font-family: var(--ca-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
   color: var(--ca-red); background: var(--ca-voile); border-bottom: 1px solid var(--ca-line2);
 }
-.pord-evt-tete > span:not(.pord-oeil-mini):not(.pord-flex):not(.pord-evt-acc) { min-width: 0; line-height: 1.25; }
+.pord-evt-tete > span:not(.pord-oeil-mini):not(.pord-flex):not(.pord-evt-acc) { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
 .pord-evt-tete .pord-oeil-mini { flex: none; }
 .pord-evt-tete .pord-flex { flex: 1 1 0; min-width: 4px; }
 .pord-evt-acc { flex: none; white-space: nowrap; padding: 1px 7px; background: var(--acc); color: var(--acc-texte); font-family: var(--ca-gros); font-size: 13px; letter-spacing: 1.5px; line-height: 1.2; }
@@ -930,5 +930,6 @@ body.pord-theme .pord-carte .pord-actions button.pord-retourner:hover, body.pord
   text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
 }
 .pord-carte .pord-evt-tete i { color: #fff; }
-.pord-carte .pord-evt-tete .pord-evt-acc { border: 1px solid rgba(255, 255, 255, .85); text-shadow: none; }
+/* Pastille cernée de blanc pour ressortir sur le bandeau rouge */
+.pord-carte .pord-evt-tete .pord-evt-acc { border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); letter-spacing: 2px; text-shadow: 0 1px 1px rgba(0, 0, 0, .45); }
 body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-evt-tete { --tete: #a50f17; font-size: 12px; letter-spacing: 1px; border-bottom: 2px solid rgba(0, 0, 0, .3); }
