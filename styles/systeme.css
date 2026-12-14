@@ -183,7 +183,11 @@ body.pord-clair #pord-bandeau {
 }
 .pord input:disabled, .pord select:disabled, .pord textarea:disabled { opacity: .85; cursor: default; }
 .pord select option, .pord select optgroup { background: var(--ca-panel); color: var(--ca-ink); }
-.pord textarea { resize: vertical; line-height: 1.45; padding: 6px 8px; }
+.pord textarea { resize: vertical; line-height: 1.45; padding: 6px 8px; field-sizing: content; min-height: 3.2em; }
+.pord .pord-grille-secrets textarea { min-height: 5.5em; }
+.pord-tab textarea[name="system.missionObjectives"] { min-height: 11em; }
+.pord-tab textarea[name="system.assignedGear"] { min-height: 8em; }
+.pord-plombs textarea { min-height: 2.6em; }
 .pord button:where(:not(.header-control, .icon, .ui-control, [class*="fa-"])) {
   font-family: inherit;
   background: linear-gradient(180deg, var(--ca-bouton1), var(--ca-bouton2));
@@ -385,7 +389,7 @@ body.pord-clair #pord-bandeau {
 .pord .pord-bloc { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
 .pord .pord-bloc > span { font-family: var(--ca-titre); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ca-orange); }
 .pord .pord-bloc input:not([type="checkbox"], [type="radio"]) { height: 28px; }
-.pord-plombs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pord-plombs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .pord-grille-secrets { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 
 .pord-secret { background: repeating-linear-gradient(-45deg, rgba(125,16,21,.06) 0 14px, transparent 14px 28px); }
