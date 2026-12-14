@@ -12,7 +12,7 @@
    },
    "text": {
     "format": 1,
-    "content": "<h1>Paranoia : l'Ordinateur</h1>\n<p><strong>Système de jeu non officiel pour Foundry VTT. Il nécessite le livre de base du jeu de rôle Paranoia.</strong></p>\n<p>Projet de fans, non affilié à Mongoose Publishing ni aux auteurs de Paranoia. Aucun contenu officiel n'est inclus : ni règles, ni libellés de règles, ni scénarios, ni personnages, ni illustrations. Chaque MJ saisit ces contenus à partir de ses propres livres.</p>\n<h2>Ce que fait le système</h2>\n<ul>\n<li>Fiche de Clarificateur avec jauges cliquables (santé, étoiles, réserve, XP), numéro de clone et accréditation.</li>\n<li>Jet de compétence : NODE calculé (attribut + compétence + objet + modificateur − blessures), dé de l'Ordinateur, seuil d'attention selon les étoiles, carte de tchat.</li>\n<li>Thème « Complexe Alpha » pour toute l'interface (réglage par ordinateur).</li>\n<li>Version 0.2 : boutons sur les cartes de jet (Relancer, Dépenser 1 point de Réserve ; pour le MJ : +1 Réserve, +1 étoile, XP), annonces de l'Ordinateur dans le tchat, bouton Clone suivant, onglet Dossier (journal de surveillance), fiches claires ou sombres.</li>\n</ul>\n<h2>Qui fait quoi</h2>\n<ul>\n<li>Les joueurs gèrent leur Santé et leur Réserve, lancent les jets et peuvent passer au clone suivant.</li>\n<li>Le MJ (l'Ordinateur) seul change les étoiles, l'accréditation, les XP et le nombre de clones. Réglage « Les joueurs modifient eux-mêmes… » pour lever cette limite.</li>\n<li>Ce que coûte ou rapporte la Réserve dépend de vos règles : le système ne fait que tenir les comptes.</li>\n</ul>\n<h2>Pour commencer</h2>\n<ol>\n<li>Paramètres du jeu &gt; Configurer les paramètres &gt; Paranoia : l'Ordinateur &gt; <strong>Libellés du jeu</strong> : saisissez les noms d'attributs, de compétences et de statuts de votre livre, ou importez un fichier JSON préparé.</li>\n<li>Créez un acteur de type Clarificateur. Un nom de la forme Prénom-R-SEC-1 règle tout seul l'accréditation et le numéro de clone.</li>\n<li>Cliquez sur une compétence de la fiche pour lancer un jet.</li>\n</ol>\n<p>Code sous licence MIT. Polices sous SIL Open Font License (Oswald, Share Tech Mono, Bebas Neue, Orbitron).</p>"
+    "content": "<h1>Paranoia : l'Ordinateur</h1>\n<p><strong>Système de jeu non officiel pour Foundry VTT. Il nécessite le livre de base du jeu de rôle Paranoia.</strong></p>\n<p>Projet de fans, non affilié à Mongoose Publishing ni aux auteurs de Paranoia. Aucun contenu officiel n'est inclus : ni règles, ni libellés de règles, ni scénarios, ni personnages, ni illustrations. Chaque MJ saisit ces contenus à partir de ses propres livres.</p>\n<h2>Ce que fait le système</h2>\n<ul>\n<li>Fiche de Clarificateur avec jauges cliquables (santé, étoiles, réserve, XP), numéro de clone et accréditation.</li>\n<li>Jet de compétence : NODE calculé (attribut + compétence + objet + modificateur − blessures), dé de l'Ordinateur, seuil d'attention selon les étoiles, carte de tchat.</li>\n<li>Thème « Complexe Alpha » pour toute l'interface (réglage par ordinateur).</li>\n<li>Cartes de jet interactives (cliquer sur un dé le retourne contre 1 point de Réserve ; Dépenser 1 point de Réserve ; pour le MJ : +1 Réserve, +1 étoile, XP), annonces de l'Ordinateur dans le tchat, bouton Clone suivant, onglet Dossier (journal de surveillance), fiches claires ou sombres.</li>\n<li>Douze macros de l'Ordinateur, installées toutes seules pour le MJ : voir la page suivante, « Les macros de l'Ordinateur ».</li>\n</ul>\n<h2>Qui fait quoi</h2>\n<ul>\n<li>Les joueurs gèrent leur Santé et leur Réserve, lancent les jets et peuvent passer au clone suivant.</li>\n<li>Le MJ (l'Ordinateur) seul change les étoiles, l'accréditation, les XP et le nombre de clones. Réglage « Les joueurs modifient eux-mêmes… » pour lever cette limite.</li>\n<li>Ce que coûte ou rapporte la Réserve dépend de vos règles : le système ne fait que tenir les comptes.</li>\n</ul>\n<h2>Pour commencer</h2>\n<ol>\n<li>Paramètres du jeu &gt; Configurer les paramètres &gt; Paranoia : l'Ordinateur &gt; <strong>Libellés du jeu</strong> : saisissez les noms d'attributs, de compétences et de statuts de votre livre, ou importez un fichier JSON préparé.</li>\n<li>Créez un acteur de type Clarificateur. Un nom de la forme Prénom-R-SEC-1 règle tout seul l'accréditation et le numéro de clone.</li>\n<li>Cliquez sur une compétence de la fiche pour lancer un jet.</li>\n</ol>\n<p>Code sous licence MIT. Polices sous SIL Open Font License (Oswald, Share Tech Mono, Bebas Neue, Orbitron).</p>"
    },
    "sort": 0,
    "ownership": {
@@ -20,6 +20,291 @@
    },
    "flags": {},
    "_key": "!journal.pages!pordAideLireDabo.pordAidePage0001"
+  },
+  {
+   "_id": "pordAidePage0002",
+   "name": "Les macros de l'Ordinateur",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Guide des 12 macros de jeu livrées avec le système <strong>Paranoia : l'Ordinateur (non officiel)</strong> pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.</p>\n<blockquote>\n<p>Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les <strong>Libellés du jeu</strong>.</p>\n</blockquote>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Le dossier « Macros de l'Ordinateur » et la barre de macros\" src=\"systems/paranoia-ordinateur/images/aide/macro-dossier.webp\" /></p>\n<h3>Lire l'aide sans lancer de macro</h3>\n<p><strong>Attention :</strong> dans l'onglet Macros comme dans le compendium, <strong>cliquer sur une macro la lance</strong>. Pour lire ce que fait chacune, utilisez plutôt :</p>\n<ul>\n<li>le bouton <strong>Aide des macros</strong>, en haut de l'onglet Macros et en tête du compendium « Macros de l'Ordinateur » ;</li>\n<li>la macro <strong>❓ Aide des macros</strong> (elle ne fait qu'ouvrir ce guide) ;</li>\n<li>ou le compendium <strong>« Paranoia : l'Ordinateur · À lire d'abord »</strong>, page « Les macros de l'Ordinateur ».</li>\n</ul>\n<p>Si vous avez un guide personnel (voir la dernière section), le bouton vous propose de choisir entre ce guide-ci et le vôtre.</p>\n<h3>Où trouver les macros</h3>\n<ul>\n<li><strong>À l'ouverture du monde</strong>, le MJ reçoit tout seul le dossier <strong>« Macros de l'Ordinateur »</strong> dans l'onglet Macros (barre latérale). Rien à importer.</li>\n<li>Elles sont aussi dans le compendium <strong>« Paranoia : l'Ordinateur · Macros de l'Ordinateur »</strong>.</li>\n<li>Pour les lancer : glissez-les dans la barre de macros (en bas de l'écran), puis cliquez dessus ou appuyez sur le chiffre de la case.</li>\n</ul>\n<p>Ce que fait l'installation automatique :</p>\n<ul>\n<li>une macro <strong>supprimée</strong> n'est jamais recréée (pour la récupérer, glissez-la depuis le compendium) ;</li>\n<li>une macro <strong>modifiée à la main</strong> n'est jamais écrasée ;</li>\n<li>une macro <strong>intacte</strong> suit les mises à jour du système.</li>\n</ul>\n<p>Le réglage <strong>Paramètres du jeu &gt; Configurer les paramètres &gt; Paranoia : l'Ordinateur &gt; « Installer les macros automatiquement »</strong> coupe tout cela.</p>\n<h3>Donner une macro à un joueur</h3>\n<p>Les macros installées sont visibles du MJ seul. Trois d'entre elles servent aussi aux joueurs : <strong>Jet du personnage</strong>, <strong>Clone suivant</strong> et <strong>Note privée</strong>. Pour en donner une :</p>\n<ol>\n<li>Onglet Macros, clic droit sur la macro &gt; <strong>Configurer les droits</strong> &gt; donnez au joueur (ou à « Tous les joueurs ») le niveau <strong>Observateur</strong>.</li>\n<li>Vérifiez dans <strong>Paramètres du jeu &gt; Configurer les permissions</strong> que les joueurs ont le droit <strong>« Utiliser les macros de script »</strong>.</li>\n<li>Le joueur glisse la macro dans sa propre barre.</li>\n</ol>\n<p>Les neuf autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.</p>\n<h3>Tableau récapitulatif</h3>\n<table>\n<thead>\n<tr>\n<th>Macro</th>\n<th>Pour qui</th>\n<th>Ce qu'elle fait</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>🔔 Message de l'Ordinateur</td>\n<td>MJ</td>\n<td>Communiqué de l'Ordinateur dans le tchat, lu à voix haute, pour toute la table ou quelques joueurs</td>\n</tr>\n<tr>\n<td>📢 Bulletin de l'Ordinateur</td>\n<td>MJ</td>\n<td>Décret, avis de recherche, alerte… choisi dans une liste ou tiré au hasard, lu à voix haute</td>\n</tr>\n<tr>\n<td>⚖️ Récompense / sanction</td>\n<td>MJ</td>\n<td>XP, Réserve, étoiles et Santé de plusieurs Clarificateurs d'un coup, avec un motif</td>\n</tr>\n<tr>\n<td>🎖️ Corrections / Félicitations</td>\n<td>MJ</td>\n<td>Débriefing : décor de la salle, correction ou félicitation pour un Clarificateur, avec son effet sur la fiche</td>\n</tr>\n<tr>\n<td>💥 Désintégration</td>\n<td>MJ</td>\n<td>Animation plein écran « citoyen désintégré » avec bruit de laser, puis clone suivant</td>\n</tr>\n<tr>\n<td>☠️ Clone suivant</td>\n<td>MJ et joueurs</td>\n<td>Active le clone suivant d'un Clarificateur</td>\n</tr>\n<tr>\n<td>📊 Rapport rapide</td>\n<td>MJ</td>\n<td>Carte récapitulative des Clarificateurs (étoiles, Réserve, Santé, XP, clones)</td>\n</tr>\n<tr>\n<td>🔒 Note privée</td>\n<td>MJ et joueurs</td>\n<td>Message secret à certains Clarificateurs (modèles, cercle de surveillance), avec autodestruction</td>\n</tr>\n<tr>\n<td>📺 Messages vidéo de l'Ordinateur</td>\n<td>MJ</td>\n<td>Joue une de vos vidéos en plein écran chez les joueurs, puis la referme toute seule</td>\n</tr>\n<tr>\n<td>🎛️ Console de l'Ordinateur</td>\n<td>MJ</td>\n<td>Pupitre qui diffuse vos sons à toute la table</td>\n</tr>\n<tr>\n<td>🎲 Jet du personnage</td>\n<td>MJ et joueurs</td>\n<td>Le MJ demande un jet à un joueur (carte avec bouton « Lancer les dés ») ; le joueur ouvre sa fenêtre de jet</td>\n</tr>\n<tr>\n<td>📄 Importer des prétirés (PDF)</td>\n<td>MJ</td>\n<td>Crée les fiches de Clarificateurs à partir d'un PDF que vous possédez</td>\n</tr>\n<tr>\n<td>❓ Aide des macros</td>\n<td>MJ et joueurs</td>\n<td>Ouvre ce mode d'emploi</td>\n</tr>\n</tbody>\n</table>\n<p>Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les noms neutres des jauges de la fiche. Ils changent si vous les renommez dans les Libellés du jeu.</p>"
+   },
+   "sort": 200000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0002"
+  },
+  {
+   "_id": "pordAidePage0003",
+   "name": "🔔 Message de l'Ordinateur",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> faire parler l'Ordinateur. Le texte apparaît dans le tchat sous la signature « L'Ordinateur », dans un cadre « Communiqué de l'Ordinateur », et peut être lu à voix haute chez chaque destinataire.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Message de l'Ordinateur et communiqué publié\" src=\"systems/paranoia-ordinateur/images/aide/macro-message.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Texte</strong> : ce que dit l'Ordinateur. Les retours à la ligne sont gardés. Texte vide = rien n'est envoyé.</li>\n<li><strong>Pour qui</strong> : <em>Toute la table</em>, ou <em>Seulement les joueurs cochés</em> (message privé ; le MJ le reçoit toujours aussi). Il faut cocher au moins un joueur.</li>\n<li><strong>L'Ordinateur lit le message à voix haute</strong> : voix de synthèse du navigateur de chaque destinataire.</li>\n<li><strong>Carillon avant le message</strong> : le carillon du système retentit avant la lecture.</li>\n<li><strong>Message d'alerte (cadre rouge)</strong> : même communiqué, encadré de rouge, pour les annonces graves.</li>\n</ul>\n<p><strong>Exemple :</strong> « Citoyens, le briefing commence dans cinq minutes. Le retard est une forme de trahison. » pour toute la table, avec voix et carillon.</p>\n<p><strong>Bon à savoir :</strong></p>\n<ul>\n<li>La voix se règle dans <strong>Paramètres &gt; Paranoia : l'Ordinateur &gt; Voix de l'Ordinateur</strong> (voix, vitesse, hauteur, bouton d'essai). Le champ voix accepte une liste de préférences (« Eloise, Denise ») : la première voix trouvée sur l'ordinateur du joueur est utilisée. Dans Edge, les voix « Natural » sont les plus réussies.</li>\n<li>La voix peut donc varier d'un ordinateur à l'autre. Chaque participant peut la couper chez lui avec le réglage <strong>« Entendre la voix de l'Ordinateur »</strong>.</li>\n</ul>"
+   },
+   "sort": 300000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0003"
+  },
+  {
+   "_id": "pordAidePage0004",
+   "name": "📢 Bulletin de l'Ordinateur",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> ponctuer la partie de communiqués officiels : décrets absurdes, avis de recherche, alertes, bulletins du bonheur, rappels civiques. Le texte est choisi dans une liste (ou tiré au hasard), modifiable avant l'envoi, et peut être lu à voix haute.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Bulletin de l'Ordinateur et bulletin publié\" src=\"systems/paranoia-ordinateur/images/aide/macro-bulletin.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Genre</strong> : un des cinq genres, ou <em>Tous les genres</em> (le menu montre alors tous les textes à la suite).</li>\n<li><strong>Texte n°</strong> : ◀ et ▶ passent au texte précédent ou suivant, le menu montre le début de chaque texte, le compteur dit où vous en êtes (« 3 / 4 »). <strong>Au hasard</strong> tire un texte en évitant les derniers joués. Le bouton crayon ouvre la liste pour la modifier (voir <em>Vos propres textes</em> plus bas).</li>\n<li><strong>Titre de la carte</strong> et <strong>Texte</strong> : pré-remplis, modifiables avant l'envoi.</li>\n<li><strong>Pour qui</strong> : <em>Toute la table</em>, ou <em>Moi seul</em> pour relire la carte (et l'écouter) avant de la jouer.</li>\n<li><strong>Voix</strong> : lu à voix haute, carillon seulement, ou silencieux. C'est la même voix que le Message de l'Ordinateur.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> une alerte s'affiche dans un cadre rouge. Le système livre 4 textes par genre, originaux et volontairement neutres : remplacez-les par les vôtres.</p>"
+   },
+   "sort": 400000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0004"
+  },
+  {
+   "_id": "pordAidePage0005",
+   "name": "⚖️ Récompense / sanction",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> distribuer des points (ou en retirer) à un ou plusieurs Clarificateurs en une fois, avec un motif. Chaque Clarificateur reçoit une seule carte d'annonce qui résume tous ses changements.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Récompense / sanction et annonce dans le tchat\" src=\"systems/paranoia-ordinateur/images/aide/macro-recompense.webp\" /></p>\n<p><strong>Comment la lancer :</strong> sélectionnez d'abord les jetons concernés sur la scène (ils sont cochés d'office), ou cochez les Clarificateurs dans la fenêtre.</p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>XP</strong>, <strong>Réserve</strong>, <strong>Étoiles</strong>, <strong>Santé</strong> : un nombre positif est un gain, un négatif une perte. Les petits boutons (−50, +10, +1…) ajoutent leur valeur au champ. 0 = pas de changement.</li>\n<li><strong>Santé</strong> : −1 = une blessure de plus.</li>\n<li><strong>Étoiles</strong> : la 5e étoile clôt le dossier du clone ; la carte propose alors le bouton <em>Clone suivant</em>.</li>\n<li><strong>Motif</strong> : affiché sur la carte du tchat et noté dans l'onglet Dossier de la fiche.</li>\n</ul>\n<p><strong>Exemple :</strong> +50 XP et +1 étoile pour « Zèle exemplaire, mais question non autorisée ».</p>\n<p><strong>Bon à savoir :</strong> le système garde les valeurs dans leurs bornes (XP jamais négatifs, Réserve plafonnée à son maximum, étoiles de 0 à 5). Les mêmes boutons existent sur les cartes de jet et sur la fiche.</p>"
+   },
+   "sort": 500000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0005"
+  },
+  {
+   "_id": "pordAidePage0006",
+   "name": "🎖️ Corrections / Félicitations",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> animer le débriefing de fin de mission. Elle tire un <strong>décor</strong> pour la salle de débriefing, une <strong>correction</strong> (une sanction) ou une <strong>félicitation</strong> (une rare récompense) pour un Clarificateur, et peut appliquer tout de suite son effet à la fiche.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Corrections / Félicitations et félicitation annoncée\" src=\"systems/paranoia-ordinateur/images/aide/macro-corrections.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Tirer</strong> : <em>Décor</em>, <em>Correction</em> ou <em>Félicitation</em>.</li>\n<li><strong>Clarificateur</strong> (correction et félicitation) : celui du jeton sélectionné est choisi d'office.</li>\n<li><strong>Texte n°</strong> : même navigation que le Bulletin (◀ ▶, menu, compteur, <em>Au hasard</em>, crayon pour modifier la liste).</li>\n<li><strong>Effet sur la fiche</strong> : XP, Réserve et Étoiles, pré-remplis par le texte choisi et modifiables. <em>L'appliquer à la fiche</em> les applique après l'annonce, avec les mêmes règles que Récompense / sanction (bornes, 5e étoile, note dans le Dossier).</li>\n<li><strong>Pour qui</strong> : <em>Toute la table</em>, <em>En privé à ses joueurs (et au MJ)</em>, ou <em>Moi seul</em> (aperçu : rien n'est appliqué à la fiche).</li>\n<li><strong>Voix</strong> : silencieux par défaut ; lu à voix haute, la voix annonce « Félicitations : nom du clone » avant le texte.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> si personne ne possède la fiche, la carte privée n'est visible que du MJ, et une notification le signale.</p>"
+   },
+   "sort": 600000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0006"
+  },
+  {
+   "_id": "pordAidePage0007",
+   "name": "💥 Désintégration",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> marquer le coup quand l'Ordinateur élimine un Clarificateur : une animation plein écran (un rayon laser rouge balaie tout l'écran, qui rougit derrière lui, puis le nom du Clarificateur et « CITOYEN DÉSINTÉGRÉ » clignotent) s'affiche chez les destinataires pendant quatre secondes, avec un bruit de laser, et une carte reste dans le tchat.</p>\n<p><strong>Pour qui :</strong> MJ seul.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Désintégration et animation plein écran\" src=\"systems/paranoia-ordinateur/images/aide/macro-desintegration.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Clarificateur</strong> : celui qui est désintégré (le jeton sélectionné est proposé d'abord).</li>\n<li><strong>Motif</strong> : facultatif, écrit sous le nom sur la carte.</li>\n<li><strong>Pour</strong> : toute la table, ou vous seul pour un essai.</li>\n<li><strong>Bruit de laser chez les destinataires</strong> (coché d'office).</li>\n<li><strong>Ensuite, ouvrir la fenêtre du clone suivant</strong> (coché d'office) : une fois l'animation passée, la fenêtre de ☠️ Clone suivant s'ouvre pour ce Clarificateur. Vous pouvez encore l'annuler.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> l'animation se ferme d'un clic ou avec Échap. La macro ne touche pas à la fiche : seul le clone suivant, si vous le validez, la change.</p>"
+   },
+   "sort": 700000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0007"
+  },
+  {
+   "_id": "pordAidePage0008",
+   "name": "☠️ Clone suivant",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> quand un Clarificateur meurt, activer son clone suivant : numéro de clone +1, jauges remises à neuf, nom mis à jour, carte « Clone n° X activé » dans le tchat.</p>\n<p><strong>Pour qui :</strong> MJ et joueurs (un joueur ne peut le faire que pour son propre Clarificateur).</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Clone suivant et annonce du nouveau clone\" src=\"systems/paranoia-ordinateur/images/aide/macro-clone.webp\" /></p>\n<p><strong>Comment la lancer :</strong></p>\n<ul>\n<li>avec un ou plusieurs jetons sélectionnés : la fenêtre s'ouvre pour chacun ;</li>\n<li>sans sélection, le MJ choisit les Clarificateurs dans une liste ;</li>\n<li>sans sélection, un joueur agit sur son personnage (celui qui lui est attribué dans la configuration du joueur).</li>\n</ul>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Remettre Santé au maximum</strong> et <strong>Remettre Réserve au maximum</strong> (cochées d'office).</li>\n<li><strong>Mettre à jour le numéro à la fin du nom</strong> : « …-2 » devient « …-3 ».</li>\n<li><strong>Étoiles</strong> (MJ seul) : les garder, ou les remettre à une valeur de 0 à 4.</li>\n<li><strong>Motif</strong> : la cause du décès, facultative, notée sur la carte et dans le Dossier.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> quand tous les clones du dossier sont utilisés, la macro le signale et ne fait rien. Le nombre de clones se règle sur la fiche. Le même bouton existe sur la fiche et sur la carte d'un Clarificateur qui vient de recevoir sa 5e étoile.</p>"
+   },
+   "sort": 800000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0008"
+  },
+  {
+   "_id": "pordAidePage0009",
+   "name": "📊 Rapport rapide",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> faire le point en un coup d'œil. Une carte par Clarificateur montre son accréditation, ses étoiles et ce que regarde l'Ordinateur, sa Réserve, sa Santé, ses XP et ses clones.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Rapport rapide et carte du rapport\" src=\"systems/paranoia-ordinateur/images/aide/macro-rapport.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Clarificateurs</strong> : les jetons sélectionnés sont cochés ; sans sélection, tous le sont.</li>\n<li><strong>Pour qui</strong> :</li>\n<li><em>Moi seul</em> : le rapport n'est visible que du MJ (pratique en pleine partie) ;</li>\n<li><em>Toute la table</em> : une seule carte publique ;</li>\n<li><em>Chacun sa carte, en privé</em> : chaque joueur reçoit seulement la carte de son Clarificateur (le MJ les voit toutes).</li>\n</ul>\n<p><strong>Bon à savoir :</strong> un Clarificateur à 5 étoiles est marqué comme prédécédé sur le rapport.</p>"
+   },
+   "sort": 900000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0009"
+  },
+  {
+   "_id": "pordAidePage0010",
+   "name": "🔒 Note privée",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> envoyer un message secret à un ou plusieurs Clarificateurs, qui peut s'effacer tout seul. Idéal pour les objectifs secrets, les rumeurs, les messages de société secrète et la méfiance entre coéquipiers.</p>\n<p><strong>Pour qui :</strong> MJ et joueurs.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Note privée, note reçue et récapitulatif du cercle\" src=\"systems/paranoia-ordinateur/images/aide/macro-note.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Destinataires</strong> : cochez les Clarificateurs (les jetons sélectionnés sont cochés d'office). Chacun reçoit <strong>sa propre carte</strong>, visible par ses joueurs, le MJ et l'expéditeur. Entre parenthèses : le joueur qui possède la fiche, ou <em>sans joueur</em>.</li>\n<li><strong>Modèle</strong> : <em>Texte libre</em>, <em>Cercle : tu as surpris {X}</em>, <em>Ta société secrète te contacte</em>, <em>Rumeur : {Y} a parlé de toi</em>, <em>L'Ordinateur te parle à toi seul</em>. Choisir un modèle remplit le message ; <strong>Autre</strong> propose une autre formulation ; le crayon (MJ) modifie la liste du modèle.</li>\n<li><strong>De la part de</strong> : <em>Expéditeur inconnu</em>, <em>Ta société secrète</em> (le nom écrit dans la case Société secrète de la Face cachée de la fiche, sinon « Ta société secrète »), <em>L'Ordinateur</em>, <em>Autre</em> (nom à taper à côté) ou <em>Moi</em>.</li>\n<li><strong>Message</strong> : modifiable. <strong>{X}</strong> devient le Clarificateur suivant parmi les destinataires cochés (le dernier renvoie au premier), <strong>{Y}</strong> un autre Clarificateur au hasard.</li>\n<li><strong>Carillon chez le destinataire</strong> et <strong>Autodestruction</strong> : <em>Jamais</em>, ou après 30 s, 60 s (par défaut), 120 s ou 300 s.</li>\n<li><strong>Cercle de surveillance</strong> (bouton, MJ) : chaque Clarificateur coché (sinon tous ceux qui ont un joueur) reçoit une note anonyme lui disant qu'il a surpris le suivant à le surveiller. L'ordre est tiré au hasard ; vous recevez seul le récapitulatif « A → B → C → A ».</li>\n</ul>\n<p><strong>Bon à savoir :</strong> si la page est rechargée pendant le compte à rebours, le MJ efface les notes expirées à la reconnexion suivante. Une note entre joueurs reste lisible par le MJ : l'Ordinateur voit tout.</p>"
+   },
+   "sort": 1000000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0010"
+  },
+  {
+   "_id": "pordAidePage0011",
+   "name": "Vos propres textes (Bulletin, Corrections, Note privée)",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Le crayon à côté de chaque liste ouvre la fenêtre <strong>Modifier la liste</strong> :</p>\n<ul>\n<li><strong>un texte par ligne</strong> ; les lignes vides sont ignorées ;</li>\n<li>corrections et félicitations : l'effet se met après une barre verticale, par exemple <code>Amende pour bavardage. | -10 xp, +1 étoile</code> (mots reconnus : <em>xp</em>, <em>réserve</em>, <em>étoile</em>, et les noms de vos Libellés du jeu) ;</li>\n<li>notes : <code>{X}</code> et <code>{Y}</code> comme ci-dessus ;</li>\n<li>bulletins, corrections, félicitations : un <strong>enregistrement</strong> à vous peut remplacer la voix du navigateur, après une autre barre : <code>Amende pour bavardage. | -10 xp | son: mes-sons/amende.mp3</code> (chemin dans Data). Il est joué quand la voix est sur « L'Ordinateur le lit à voix haute » et que le texte n'a pas été modifié ; l'annonce de la fiche reste alors muette, pour ne pas entendre deux voix ;</li>\n<li><strong>Enregistrer</strong> : votre liste remplace celle du système, dans ce monde seulement ; <strong>Textes d'origine</strong> remet celle du système.</li>\n</ul>\n<p>Pour retrouver vos listes dans tous vos mondes, ajoutez-les au fichier personnel <code>Data/paranoia-ordinateur-perso/reglages.json</code> sous la clé <code>\"banque\"</code> (voir le README) : elles sont reprises à l'ouverture de tout monde qui n'a pas encore ses propres listes. Avec <code>\"version\": 2</code> (puis 3…) dans <code>\"banque\"</code>, une nouvelle version du fichier remplace aussi les listes déjà enregistrées.</p>"
+   },
+   "sort": 1100000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0011"
+  },
+  {
+   "_id": "pordAidePage0012",
+   "name": "📺 Messages vidéo de l'Ordinateur",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> projeter vos propres courtes vidéos (annonce, alerte, propagande…) en plein écran chez les joueurs, avec leur son. La vidéo se ferme toute seule à la fin.</p>\n<p><strong>Pour qui :</strong> MJ seul.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Messages vidéo de l'Ordinateur\" src=\"systems/paranoia-ordinateur/images/aide/macro-videos.webp\" /></p>\n<p><strong>La première fois :</strong> cliquez sur <strong>Choisir…</strong> et indiquez le dossier (dans Data) où sont rangées vos vidéos .mp4 ou .webm. Le choix est gardé pour ce monde. Pour une vignette, déposez à côté une image de même nom (souriez.webp pour souriez.mp4) ; sinon, le nom du fichier s'affiche.</p>\n<p><strong>Ensuite :</strong></p>\n<ul>\n<li><strong>Texte de la carte du tchat</strong> : facultatif, pour ceux qui n'ont pas le son.</li>\n<li><strong>Pour</strong> : toute la table, ou vous seul pour un essai.</li>\n<li>Un clic sur une vignette lance la vidéo. La fenêtre reste ouverte pour la suivante ; <strong>Fermer</strong> la referme.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> la vidéo se ferme à la fin, d'un clic ou avec Échap, et au plus tard après deux minutes. Son volume suit celui des Sons du jeu. Le système ne fournit aucune vidéo : ce sont les vôtres.</p>"
+   },
+   "sort": 1200000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0012"
+  },
+  {
+   "_id": "pordAidePage0013",
+   "name": "🎛️ Console de l'Ordinateur",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> un pupitre de sons pour le MJ. Il affiche les fichiers audio d'un dossier de votre choix et les diffuse à toute la table d'un clic : répliques de l'Ordinateur, annonces, bruitages.</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"La Console de l'Ordinateur\" src=\"systems/paranoia-ordinateur/images/aide/macro-console.webp\" /></p>\n<p><strong>Comment la lancer :</strong> la macro, le raccourci <strong>Ctrl+Maj+O</strong>, ou <strong>Paramètres &gt; Paranoia : l'Ordinateur &gt; Console de l'Ordinateur</strong>.</p>\n<p><strong>Dans la console :</strong></p>\n<ul>\n<li><strong>Bouton dossier</strong> : choisissez un dossier de vos données Foundry qui contient des fichiers audio (mp3, ogg, wav, flac, webm, m4a, opus). Chaque <strong>sous-dossier</strong> devient un onglet.</li>\n<li><strong>Clic sur un son</strong> : diffusé à toute la table.</li>\n<li><strong>Casque</strong> : écouté chez vous seul, pour vérifier avant de diffuser.</li>\n<li><strong>Flèches</strong> : relire le dossier après y avoir ajouté des fichiers.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> le système ne fournit aucun son à part le carillon : enregistrez ou choisissez les vôtres. Le dossier choisi est gardé pour le monde ; on peut aussi le changer dans <strong>Sons du jeu</strong>, où l'on relie des sons aux événements (étoile gagnée, XP, clone…).</p>"
+   },
+   "sort": 1300000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0013"
+  },
+  {
+   "_id": "pordAidePage0014",
+   "name": "🎲 Jet du personnage",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> pour un joueur, ouvrir la fenêtre de jet de son Clarificateur sans ouvrir sa fiche. Pour le MJ, <strong>demander un jet</strong> à un joueur : il reçoit dans son tchat une carte avec un seul bouton, « Lancer les dés ».</p>\n<p><strong>Pour qui :</strong> MJ et joueurs (le MJ obtient la fenêtre « Demander un jet », le joueur la fenêtre de jet).</p>\n<h3>Le MJ demande un jet</h3>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre Demander un jet, carte reçue par le joueur et verdict secret\" src=\"systems/paranoia-ordinateur/images/aide/macro-demande.webp\" /></p>\n<ol>\n<li>Choisissez le <strong>Clarificateur</strong> (le jeton sélectionné est proposé d'abord).</li>\n<li>Cliquez sur une <strong>compétence</strong> dans la grille, présentée comme l'onglet Compétences de la fiche (le NODE de chaque compétence est affiché). Comme sur la fiche : un clic sur un <strong>Attribut</strong> l'arme, la compétence cliquée ensuite l'utilise ; un re-clic sur l'Attribut = jet sur l'Attribut seul.</li>\n<li>Choisissez si besoin l'<strong>Objet</strong> de son équipement (un pistolet laser, par exemple) : son niveau s'ajoute au NODE, affiché en direct dans la grille. Réglez la <strong>Difficulté</strong> (<em>?</em> si aucune), le <strong>Modificateur</strong>, et choisissez <strong>Qui voit le résultat</strong> : <em>toute la table</em> (par défaut) ou <em>secret</em> (le joueur et le MJ seulement), et cochez si besoin <strong>Montrer la difficulté au joueur</strong>.</li>\n<li><strong>Demander au joueur</strong> : une carte privée (au joueur et au MJ) apparaît dans son tchat, avec le bouton <strong>Lancer les dés</strong>. Le joueur n'a rien d'autre à faire : un clic, les dés partent, la carte de résultat s'affiche et la demande est marquée « Jet lancé ». <strong>Lancer moi-même</strong> lance le jet tout de suite à sa place.</li>\n</ol>\n<p><strong>Résultat public (par défaut) :</strong> la carte du jet est vue de toute la table, et chaque joueur peut y retourner un dé contre 1 point de Réserve. En mode secret, seuls le joueur et le MJ la voient (donc eux seuls peuvent y dépenser de la Réserve). <strong>Difficulté non montrée :</strong> la carte n'annonce aucun verdict ; le MJ reçoit en privé un <strong>Verdict secret</strong> (réussi ou échec, calculé avant tout dé retourné par la Réserve).</p>\n<h3>Le joueur lance un jet lui-même</h3>\n<p><strong>Comment la lancer :</strong> sélectionnez le jeton du Clarificateur, ou laissez la macro prendre le personnage attribué au joueur. Sinon : « Sélectionnez le jeton d'un Clarificateur. »</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre de jet\" src=\"systems/paranoia-ordinateur/images/aide/macro-jet.webp\" /></p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Carte de résultat : dés verts = réussites, dé rouge = dé de l'Ordinateur, un dé retourné\" src=\"systems/paranoia-ordinateur/images/aide/macro-jet-carte.webp\" /></p>\n<p><strong>Options de la fenêtre :</strong></p>\n<ul>\n<li><strong>Changer d'Attribut ou de Compétence</strong> : la macro ouvre la fenêtre sur le premier attribut ; dépliez cette partie pour choisir l'attribut et la compétence.</li>\n<li><strong>Objet utilisé</strong> : un objet de l'équipement ajoute son niveau.</li>\n<li><strong>Modificateur</strong> (−10 à +10) et <strong>Saut d'initiative</strong>.</li>\n<li><strong>Difficulté</strong> : <em>?</em> si elle n'est pas annoncée, sinon 1 à 5 ; la carte dit alors « Réussi » ou « Échec ».</li>\n<li><strong>Jet discret</strong> : visible du lanceur et du MJ seulement.</li>\n<li>L'encadré du bas montre le <strong>NODE</strong> calculé (attribut + compétence + objet + modificateur − blessures − saut d'initiative), le nombre de dés lancés et la valeur à partir de laquelle le dé de l'Ordinateur vous remarque (selon les étoiles).</li>\n</ul>\n<p><strong>Sur la carte de résultat :</strong></p>\n<ul>\n<li>le dé de l'Ordinateur est encadré en rouge ; s'il atteint le seuil, la carte affiche « L'Ordinateur vous a vu » ;</li>\n<li><strong>cliquer sur un dé</strong> le retourne (réussite ↔ échec) contre 1 point de Réserve, choisi par celui qui paie (un MJ doit être connecté) ;</li>\n<li>les dés de 5 ou 6 sont en <strong>vert</strong> (réussites) ; les autres sont des échecs ; le grand nombre sous les dés est le total de réussites ;</li>\n<li><strong>un seul bouton</strong> sur la carte, <strong>Réserve −1 · retourner un dé</strong> : il ouvre une fenêtre où l'on choisit le dé et qui paie. Cliquer directement sur un dé fait la même chose. La Réserve ne se dépense que de cette façon ; le MJ donne XP, Réserve et étoiles avec la macro ⚖️ Récompense / sanction.</li>\n</ul>\n<p><strong>Bon à savoir :</strong> sur la fiche, le jet se lance en deux clics : un clic sur un Attribut, puis sur n'importe quelle Compétence. Les macros que vous écrivez peuvent présélectionner un choix : <code>game.system.api.ouvrirJet(actor, { attribut: \"violence\", competence: \"guns\" })</code>.</p>"
+   },
+   "sort": 1400000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0014"
+  },
+  {
+   "_id": "pordAidePage0015",
+   "name": "📄 Importer des prétirés (PDF)",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>À quoi elle sert :</strong> créer les fiches de Clarificateurs prétirés à partir d'un PDF que vous possédez (livre ou supplément contenant des feuilles de personnage remplies).</p>\n<p><strong>Pour qui :</strong> MJ.</p>\n<p><img style=\"max-width:100%;border:1px solid #8a96a0\" alt=\"Fenêtre d'import de PDF\" src=\"systems/paranoia-ordinateur/images/aide/macro-pdf.webp\" /></p>\n<p><strong>Comment la lancer :</strong> la macro, ou le bouton <strong>Importer un PDF</strong> en haut de l'onglet Acteurs.</p>\n<p><strong>Étapes :</strong></p>\n<ol>\n<li><strong>Choisir le PDF…</strong> : le fichier est lu sur votre ordinateur, rien n'est envoyé nulle part.</li>\n<li>Le système liste les Clarificateurs trouvés, avec leurs pages. Décochez ceux que vous ne voulez pas.</li>\n<li>Options :</li>\n<li><strong>Dossier des acteurs</strong> : « Prétirés » par défaut (vide = aucun dossier) ;</li>\n<li><strong>Mettre à jour les fiches qui existent déjà sous le même nom</strong> ;</li>\n<li><strong>Reprendre les noms des attributs et compétences du PDF</strong> : seulement ceux encore neutres dans vos Libellés du jeu.</li>\n<li><strong>Importer</strong> : nom, compétences, groupe de service, plombs, XP, réserve, équipement attribué, face cachée et notes sont repris.</li>\n</ol>\n<p><strong>Bon à savoir :</strong> le système ne contient aucun texte des livres : il reconnaît les feuilles à leur structure. Si aucune feuille n'est reconnue, un message le dit. Un livre sans feuille remplie (fiche vierge seulement) ne donne rien.</p>"
+   },
+   "sort": 1500000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0015"
+  },
+  {
+   "_id": "pordAidePage0016",
+   "name": "Pour aller plus loin : écrire vos propres macros",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Toutes ces macros sont de courts scripts qui appellent les outils du système. Vous pouvez les recopier et les adapter :</p>\n<table>\n<thead>\n<tr>\n<th>Appel</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>game.system.api.outils.messageOrdinateur()</code></td>\n<td>Fenêtre Message de l'Ordinateur</td>\n</tr>\n<tr>\n<td><code>game.system.api.outils.recompense()</code></td>\n<td>Fenêtre Récompense / sanction</td>\n</tr>\n<tr>\n<td><code>game.system.api.outils.cloneSuivant()</code></td>\n<td>Clone suivant</td>\n</tr>\n<tr>\n<td><code>game.system.api.outils.rapport()</code></td>\n<td>Rapport rapide</td>\n</tr>\n<tr>\n<td><code>game.system.api.outils.notePrivee()</code></td>\n<td>Note privée</td>\n</tr>\n<tr>\n<td><code>game.system.api.outils.ouvrirConsole()</code></td>\n<td>Console de l'Ordinateur</td>\n</tr>\n<tr>\n<td><code>game.system.api.ouvrirJet(actor, { attribut, competence })</code></td>\n<td>Fenêtre de jet</td>\n</tr>\n<tr>\n<td><code>game.system.api.importerPdf()</code></td>\n<td>Import de PDF</td>\n</tr>\n</tbody>\n</table>\n<p>Toutes passent par les règles du système (bornes, droits du MJ, annonces dans le tchat), comme la fiche.</p>\n<p><strong>Macros personnelles :</strong> déposez un fichier <code>Data/paranoia-ordinateur-perso/macros/index.json</code> (et vos fichiers <code>.js</code> à côté) pour recevoir vos propres macros dans un dossier à part à chaque ouverture de monde. Le format est décrit dans le <a href=\"https://github.com/complexe-alpha/paranoia.ordinateur/blob/main/README.md\">README</a> (version 0.4.0 et 0.7.3).</p>\n<p><strong>Guide de vos macros personnelles :</strong> ajoutez dans ce même <code>index.json</code> une ligne <code>\"guide\": \"guide.json\"</code>, et à côté un fichier <code>guide.json</code> :</p>\n<pre><code class=\"language-json\">{ &quot;titre&quot;: &quot;Mes macros : mode d'emploi&quot;,\n  &quot;pages&quot;: [ { &quot;nom&quot;: &quot;Ma macro&quot;, &quot;html&quot;: &quot;&lt;p&gt;Ce qu'elle fait…&lt;/p&gt;&quot; } ] }\n</code></pre>\n<p>À l'ouverture du monde, le système en fait un journal du monde (visible du MJ seul), réécrit à chaque changement du fichier. Le bouton <strong>Aide des macros</strong> propose alors les deux guides.</p>"
+   },
+   "sort": 1600000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!pordAideLireDabo.pordAidePage0016"
   }
  ],
  "folder": null,

@@ -12,11 +12,16 @@ import { dialogueXP, dialogueClone, dialogueAccreditation } from "./dialogues.mj
 import { SCHEMA, enregistrerReglageSchema, migrerMonde, schemaDuMonde } from "./migration.mjs";
 import * as regles from "./regles.mjs";
 import { appliquerReglagesPerso } from "./perso.mjs";
-import { outils, nettoyerNotes } from "./outils-mj.mjs";
+import { outils } from "./outils-mj.mjs";
+import { nettoyerNotes } from "./outils-textes.mjs";
+import { enregistrerBanque } from "./banque.mjs";
+import { enregistrerVideos } from "./outils-spectacle.mjs";
+import { suivreDemandes } from "./outils-jet.mjs";
 import { enregistrerMacros, installerMacros } from "./macros.mjs";
 import { ouvrirImportPdf } from "./import-pdf.mjs";
 import { enregistrerVoix, parler } from "./voix.mjs";
 import { enregistrerEffets, montrerEffet } from "./effets.mjs";
+import { brancherAide, ouvrirAide, installerGuidePerso } from "./aide.mjs";
 import { enregistrerSons, ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur } from "./sons.mjs";
 
 Hooks.once("init", () => {
@@ -26,7 +31,7 @@ Hooks.once("init", () => {
     annoncer, dialogueXP, dialogueClone, dialogueAccreditation,
     migrerMonde, schema: SCHEMA, schemaDuMonde, regles,
     ouvrirConsole, jouer, sonPour, FenetreSons, ConsoleOrdinateur,
-    outils, installerMacros, parler, montrerEffet, importerPdf: ouvrirImportPdf,
+    outils, installerMacros, parler, montrerEffet, importerPdf: ouvrirImportPdf, ouvrirAide,
   };
 
   // Classe d'acteur maison : toutes les règles mécaniques passent par elle
@@ -63,10 +68,14 @@ Hooks.once("init", () => {
     scope: "world", config: true, type: Boolean, default: false,
   });
   brancherTchat();
+  suivreDemandes();
   enregistrerSons();
+  enregistrerBanque();
+  enregistrerVideos();
   try { enregistrerVoix(); } catch (e) { console.error(`${ID} | voix`, e); }
   try { enregistrerEffets(); } catch (e) { console.error(`${ID} | effets`, e); }
   enregistrerMacros();
+  brancherAide();
   // Bouton « Importer un PDF » dans l'onglet Acteurs (MJ)
   Hooks.on("renderActorDirectory", (app, html) => {
     if (!game.user.isGM) return;
@@ -113,6 +122,7 @@ Hooks.once("ready", async () => {
     try { await migrerMonde(); } catch (e) { console.error(`${ID} | migration`, e); }
     try { await appliquerReglagesPerso(); } catch (e) { console.error(`${ID} | réglages perso`, e); }
     try { await installerMacros(); } catch (e) { console.error(`${ID} | macros`, e); }
+    try { await installerGuidePerso(); } catch (e) { console.error(`${ID} | guide perso`, e); }
     nettoyerNotes();
   }
   if (game.user.isGM && !game.settings.get(ID, "avertissementVu")) {

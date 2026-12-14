@@ -49,6 +49,7 @@ export function appliquerTheme() {
   surveillerAncienTheme();
   document.body.classList.toggle("pord-theme", lire("theme") !== false);
   document.body.classList.toggle("pord-clair", paletteEffective() === "clair");
+  document.body.classList.toggle("pord-tchat-sombre", lire("tchat") === "sombre");
   majBandeau();
 }
 
@@ -65,6 +66,11 @@ export function enregistrerTheme() {
     name: "PORD.Theme.Palette", hint: "PORD.Theme.PaletteAide",
     scope: "client", config: true, type: String, default: "clair", onChange: appliquerTheme,
     choices: { auto: "PORD.Theme.PaletteAuto", sombre: "PORD.Theme.PaletteSombre", clair: "PORD.Theme.PaletteClair" },
+  });
+  game.settings.register(ID, "tchat", {
+    name: "PORD.Theme.Tchat", hint: "PORD.Theme.TchatAide",
+    scope: "client", config: true, type: String, default: "clair", onChange: appliquerTheme,
+    choices: { clair: "PORD.Theme.TchatClair", sombre: "PORD.Theme.TchatSombre" },
   });
   Hooks.on("clientSettingChanged", key => { if (key === "core.uiConfig") appliquerTheme(); });
   window.matchMedia?.("(prefers-color-scheme: light)").addEventListener?.("change", appliquerTheme);

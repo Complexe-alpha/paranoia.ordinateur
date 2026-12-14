@@ -2,7 +2,7 @@
  "_id": "pordMacroPdf0000",
  "name": "📄 Importer des prétirés (PDF)",
  "type": "script",
- "img": "icons/svg/book.svg",
+ "img": "systems/paranoia-ordinateur/images/macros/pdf.webp",
  "command": "// 📄 Importer des prétirés depuis un PDF que vous possédez — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.importerPdf) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.importerPdf();\n",
  "scope": "global",
  "sort": 800000,

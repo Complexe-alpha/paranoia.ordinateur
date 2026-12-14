@@ -179,6 +179,6 @@ export class ActeurParanoia extends Actor {
     super._onUpdate(changed, options, userId);
     const ev = options.pordEvenements?.[this.id];
     if (userId !== game.user.id || !ev?.length || options.pordSilence) return;
-    annoncer(this, ev, options.pord?.raison ?? "");
+    annoncer(this, ev, options.pord?.raison ?? "", { muet: !!options.pord?.muet });
   }
 }

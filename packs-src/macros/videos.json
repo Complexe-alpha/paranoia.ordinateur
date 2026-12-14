@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroVideos0",
+ "name": "📺 Messages vidéo de l'Ordinateur",
+ "type": "script",
+ "img": "systems/paranoia-ordinateur/images/macros/videos.webp",
+ "command": "// 📺 Messages vidéo de l'Ordinateur — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.messagesVideo();\n",
+ "scope": "global",
+ "sort": 120000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "videos"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroVideos0"
+}

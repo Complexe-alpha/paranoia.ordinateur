@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroAide000",
+ "name": "❓ Aide des macros",
+ "type": "script",
+ "img": "systems/paranoia-ordinateur/images/macros/aide.webp",
+ "command": "// ❓ Aide des macros : ouvre le mode d'emploi des macros (celles du système et, s'il existe, votre guide personnel).\nconst api = game.system.api;\nif (!api?.ouvrirAide) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.ouvrirAide();\n",
+ "scope": "global",
+ "sort": 50000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "aide"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroAide000"
+}

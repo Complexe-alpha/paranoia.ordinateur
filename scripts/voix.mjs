@@ -1,5 +1,5 @@
 // Voix de l'Ordinateur : synthèse vocale du navigateur de chaque participant.
-// Un « Message de l'Ordinateur » marqué voix est lu à voix haute chez ceux qui le voient
+// Un message des outils du MJ marqué voix (Message, Bulletin, Corrections) est lu à voix haute chez ceux qui le voient
 // (toute la table, ou seulement les joueurs visés et le MJ), après le carillon si demandé.
 import { ID, DING, loc, esc } from "./commun.mjs";
 import { jouer } from "./sons.mjs";
@@ -121,7 +121,8 @@ export function enregistrerVoix() {
   // Chaque participant qui reçoit le message l'entend (le tchat décide déjà qui le voit).
   Hooks.on("createChatMessage", msg => {
     const f = msg.flags?.[ID];
-    if (f?.outil !== "message" || !(f.voix || f.carillon)) return;
+    // Message, bulletin, débriefing (voix et/ou carillon) ; note privée (carillon seul)
+    if (!f || !(f.voix || f.carillon)) return;
     if (!msg.visible) return;
     annonceVocale({ texte: f.texte, carillon: !!f.carillon, voix: !!f.voix });
   });

@@ -6,9 +6,106 @@
 
 Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer un système > champ « URL du manifeste » :
 
-`https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/system.json`
+`https://raw.githubusercontent.com/complexe-alpha/paranoia.ordinateur/main/system.json`
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
+
+## Démarrer en 5 minutes
+
+1. **Installer** : voir ci-dessus, puis créer un monde avec ce système et l'ouvrir en tant que MJ.
+2. **Premier jet** : onglet Macros, macro **🎲 Jet du personnage**. Choisissez un attribut puis une compétence, ou demandez le jet à un joueur.
+3. **Messages de l'Ordinateur** : macros **Bulletin**, **Corrections / Félicitations** et **Note privée**. Elles contiennent des textes d'exemple ; le crayon « Modifier la liste » permet de mettre les vôtres.
+4. **Aide** : le bouton **Aide des macros** (haut de l'onglet Macros) explique chaque macro, sans la lancer.
+
+### Vidéos et sons : à apporter soi-même
+
+Le système ne contient que le bruit de la Désintégration. Les macros **Messages vidéo** et **Console de l'Ordinateur** lisent les fichiers d'un dossier de votre choix.
+
+Pour y mettre des fichiers, sans quitter Foundry :
+1. Ouvrez la macro, puis cliquez sur **Choisir…**.
+2. Dans la fenêtre, cliquez sur **Data**, puis sur l'icône « créer un dossier » et nommez-le `mes-videos` (ou `mes-sons`).
+3. Entrez dans ce dossier et utilisez **Upload** (flèche vers le haut) pour y envoyer vos fichiers `.mp4` ou `.webm` (ou `.mp3`, `.ogg` pour les sons). Une image du même nom (`souriez.webp` pour `souriez.mp4`) sert de vignette.
+4. Validez : les vidéos apparaissent en vignettes.
+
+**Dix vidéos d'exemple** (en français, avec voix) sont proposées à part : [extras/videos-exemples.zip](extras/videos-exemples.zip). Dézippez le fichier dans le dossier `Data` de Foundry (il crée `mes-videos`), puis choisissez ce dossier dans la macro. Elles sont facultatives.
+
+## Mode d'emploi des macros
+
+Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
+
+## Version 0.11.4
+
+- Demander un jet : choix de l'**objet** du Clarificateur (son niveau s'ajoute au NODE affiché dans la grille ; le nom de l'objet figure sur la carte envoyée au joueur).
+- Le texte « Toute la table (…) » reprend le nom de la jauge choisi dans vos Libellés du jeu.
+
+## Version 0.11.3
+
+- Carte de jet : le bouton **Réserve −1 · retourner un dé** est de retour (rouge, bien visible) et fait ce qu'il dit : il ouvre le choix du dé à retourner et de qui paie. Cliquer sur un dé marche toujours.
+
+## Version 0.11.2
+
+- Carte de jet plus claire : dés plus grands, **réussites (5 ou 6) en vert**, rappel de la règle sous le total, phrase d'aide sur le retournement d'un dé.
+- Carte de jet : les boutons +1 Réserve, +1 étoile et XP disparaissent ; le seul bouton, **Réserve −1 · retourner un dé**, ouvre le choix du dé et du payeur (cliquer sur un dé marche toujours). XP, Réserve et étoiles se donnent avec la macro Récompense / sanction.
+
+## Version 0.11.0
+
+- **🎲 Jet du personnage**, côté MJ : fenêtre **Demander un jet** (grille des attributs et compétences comme sur la fiche, difficulté, modificateur). Le joueur reçoit dans son tchat une carte privée avec un bouton **Lancer les dés** ; difficulté facultativement cachée, avec verdict secret envoyé au MJ ; la demande est marquée « Jet lancé » après le jet. Bouton **Lancer moi-même** pour le MJ. Côté joueur, la macro ouvre toujours sa fenêtre de jet.
+- Résultat du jet demandé : **toute la table** (par défaut, chacun peut y dépenser de la Réserve) ou **secret** (joueur et MJ seulement).
+- Demander un jet : choix de l'**objet** de l'équipement du Clarificateur (son niveau s'ajoute au NODE).
+- `game.system.api.outils.demanderJet()` pour vos propres macros.
+- Les jets de compétence sont toujours **publics** (sauf case « Jet discret » de la fenêtre du joueur), quel que soit le mode de jet de Foundry : chacun peut y dépenser de la Réserve.
+
+## Version 0.10.4
+
+- Tchat clair plus contrasté : titres des cartes en bandeau plein (rouge ; vert pour une félicitation, bleu pour un décor, noir et jaune pour une note privée), nom de l'expéditeur en rouge, cartes blanches cernées.
+
+## Version 0.10.3
+
+- Tchat **clair** par défaut en palette claire, comme le reste de l'interface (Complexe propre et hygiénique) ; le rouge et les couleurs des cartes ressortent. Réglage par ordinateur **Tchat : Clair / Sombre** pour retrouver le fond noir.
+
+## Version 0.10.2
+
+- Boutons de choix **carrés** (comme les cases à cocher), plus faciles à viser : toute l'étiquette est cliquable et le choix coché est surligné.
+- Bulletin, Corrections / Félicitations : une ligne de la banque peut porter son enregistrement (`| son: dossier/fichier.mp3`), joué à la place de la voix du navigateur si le texte n'est pas modifié. Corrections / Félicitations lit le texte à voix haute par défaut, et l'annonce de la fiche qui suit reste muette quand l'Ordinateur vient de parler.
+- `"banque"` du fichier perso : `"version"` pour remplacer les listes déjà enregistrées.
+
+## Version 0.10.1
+
+- 💥 Désintégration plus marquée : rayon laser vertical sur toute la hauteur qui balaie l'écran, la page rougit derrière lui, deux éclairs, nom en grand et titre qui clignote.
+
+## Version 0.10.0 (désintégration, vidéos)
+
+- **💥 Désintégration** : animation plein écran originale (rayon, éclairs, nom du Clarificateur et « CITOYEN DÉSINTÉGRÉ ») chez les destinataires pendant 4 secondes, bruit de laser original (`sounds/zap.ogg`), carte dans le tchat, puis fenêtre du clone suivant (facultative).
+- **📺 Messages vidéo de l'Ordinateur** : vos vidéos .mp4 / .webm en plein écran chez les joueurs, avec leur son ; elles se ferment toutes seules à la fin (ou d'un clic, Échap, au plus tard 2 minutes). Dossier choisi une fois par monde (ou `"videos": { "dossier": "…" }` dans `reglages.json`), vignette = image de même nom. Aucune vidéo fournie.
+- Les effets plein écran (`api.montrerEffet`, drapeau `effet`) acceptent maintenant une vidéo en plus d'une image.
+
+## Version 0.9.0 (bulletins, débriefing, notes privées)
+
+- Deux nouvelles macros : **📢 Bulletin de l'Ordinateur** (décrets, avis de recherche, alertes, bulletins du bonheur, rappels civiques) et **🎖️ Corrections / Félicitations** (débriefing : décor de la salle, correction ou félicitation avec son effet XP / Réserve / Étoiles appliqué à la fiche).
+- **🔒 Note privée** refaite : une carte par Clarificateur, modèles (cercle, société secrète, rumeur, l'Ordinateur) avec les jokers `{X}` et `{Y}`, expéditeur au choix, carillon, et bouton **Cercle de surveillance** (chacun surprend le suivant, ordre tiré au hasard, récapitulatif pour le MJ).
+- Choix du texte : ◀ ▶, menu, compteur « 3 / 4 », tirage au hasard qui évite les derniers joués. Voix : celle du Message de l'Ordinateur (voix du navigateur), chez chaque destinataire.
+- Banque de textes courte, originale et neutre, que chaque MJ remplace par la sienne (bouton crayon > Modifier la liste ; un texte par ligne, effet après « | »). Les listes sont enregistrées dans le monde ; le fichier personnel `reglages.json` accepte aussi `"banque": { "bulletin.decret": ["…"], "correction": ["Texte | -10 xp"], … }` (listes : `bulletin.decret`, `bulletin.avis`, `bulletin.alerte`, `bulletin.bonheur`, `bulletin.rappel`, `decor`, `correction`, `felicitation`, `note.cercle`, `note.societe`, `note.rumeur`, `note.ordi`).
+- Revue du code : les briques communes des fenêtres d'outils sont dans `outils-ui.mjs` (plus de copie), gains et pertes appliqués par une seule fonction pour Récompense et Corrections.
+
+## Version 0.8.3 (aide des macros)
+
+- Bouton **Aide des macros** en haut de l'onglet Macros et en tête du compendium des macros (avec l'avertissement « cliquer sur une macro la lance »), et nouvelle macro **❓ Aide des macros** : ils ouvrent le mode d'emploi sans lancer de macro.
+- Guide de vos macros personnelles : `"guide": "guide.json"` dans `paranoia-ordinateur-perso/macros/index.json` (format `{ titre, pages: [{ nom, html }] }`) devient un journal du monde réservé au MJ, mis à jour quand le fichier change. Le bouton d'aide propose alors les deux guides.
+- Macros installées : une macro dont Foundry a retiré le saut de ligne final est bien reconnue comme intacte (elle suit les mises à jour).
+
+## Version 0.8.2 (nouvelle adresse du dépôt)
+
+- Le dépôt a déménagé dans l'organisation GitHub `complexe-alpha` : adresses du manifeste, du téléchargement et des signalements mises à jour. L'ancienne adresse redirige vers la nouvelle, « Mettre à jour » suffit.
+
+## Version 0.8.1 (mode d'emploi des macros)
+
+- Guide des macros : [docs/macros.md](docs/macros.md) sur GitHub, et 10 nouvelles pages dans le journal du compendium « À lire d'abord » (une par macro, avec captures).
+- Page « À lire d'abord » remise à jour (retournement des dés au lieu de l'ancien bouton Relancer).
+
+## Version 0.8.0 (icônes des macros)
+
+- Nouvelles icônes en couleur pour les macros du compendium (style clinique : tuile blanche, trait graphite, œil rouge, bande de couleur d'accréditation par famille). Dessins originaux, dans `images/macros/`.
+- Les macros déjà copiées dans le monde et jamais modifiées à la main reçoivent la nouvelle icône à l'ouverture suivante (relancer le monde, pas F5).
 
 ## Version 0.7.9 (revue du code)
 

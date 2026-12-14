@@ -15,10 +15,18 @@ export const DOSSIER_PERSO = "paranoia-ordinateur-perso/macros";
 export function decision(source, existante, dejaInstallee) {
   if (!existante) return dejaInstallee ? "rien" : "creer";
   const f = existante.flags?.[ID] ?? {};
-  const intacte = f.empreinte && f.empreinte === empreinte(existante.command);
+  // 0.8.1 : Foundry enlève le saut de ligne final du code d'une macro ; avant 0.8.1, l'empreinte
+  // notée était celle du fichier brut. Les deux formes valent donc « intacte ».
+  const cmd = String(existante.command ?? "");
+  const intacte = !!f.empreinte && [empreinteCode(cmd), empreinte(cmd), empreinte(`${cmd}\n`)].includes(f.empreinte);
   if (!intacte) return "rien";
-  if (empreinte(source.command) === f.empreinte && source.name === existante.name && (source.img ?? "") === (existante.img ?? "")) return "rien";
+  if (empreinteCode(source.command) === empreinteCode(cmd) && source.name === existante.name && (source.img ?? "") === (existante.img ?? "")) return "rien";
   return "maj";
+}
+
+/** Empreinte du code d'une macro tel que Foundry l'enregistre (espaces au début et à la fin retirés). */
+export function empreinteCode(code) {
+  return empreinte(String(code ?? "").trim());
 }
 
 async function dossier(nom, parent = null, cle) {
@@ -41,7 +49,7 @@ async function installer(sources, racine, prefixeCle) {
     if (src.sousDossier) parent = sousDossiers[src.sousDossier] ??= await dossier(src.sousDossier, racine, `${prefixeCle}/${src.sousDossier}`);
     const data = {
       name: src.name, type: "script", img: src.img || "icons/svg/dice-target.svg", command: src.command,
-      flags: { [ID]: { cle, empreinte: empreinte(src.command) } },
+      flags: { [ID]: { cle, empreinte: empreinteCode(src.command) } },
     };
     try {
       if (quoi === "creer") { await Macro.create({ ...data, folder: parent.id }); bilan.crees++; }

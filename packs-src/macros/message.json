@@ -2,7 +2,7 @@
  "_id": "pordMacroMessage",
  "name": "🔔 Message de l'Ordinateur",
  "type": "script",
- "img": "icons/svg/sound.svg",
+ "img": "systems/paranoia-ordinateur/images/macros/message.webp",
  "command": "// 🔔 Message de l'Ordinateur — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.messageOrdinateur();\n",
  "scope": "global",
  "sort": 100000,

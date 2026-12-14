@@ -2,7 +2,7 @@
   "id": "paranoia-ordinateur",
   "title": "Paranoia : l'Ordinateur (non officiel)",
   "description": "Système de jeu non officiel pour Foundry VTT, inspiré du jeu de rôle Paranoia. Fournit uniquement la mécanique et l'interface (fiche de Clarificateur, jet avec dé de l'Ordinateur, thème Complexe Alpha). Aucun contenu officiel n'est inclus : nécessite le livre de base, dont chaque MJ saisit lui-même règles, libellés, personnages et scénarios. Non affilié à Mongoose Publishing ni aux auteurs de Paranoia.",
-  "version": "0.7.9",
+  "version": "0.11.4",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -82,8 +82,8 @@
       ]
     }
   ],
-  "url": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur",
-  "manifest": "https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/system.json",
-  "download": "https://raw.githubusercontent.com/pascalvandammemf-pv/paranoia.ordinateur/main/dist/paranoia-ordinateur.zip",
-  "bugs": "https://github.com/pascalvandammemf-pv/paranoia.ordinateur/issues"
+  "url": "https://github.com/complexe-alpha/paranoia.ordinateur",
+  "manifest": "https://raw.githubusercontent.com/complexe-alpha/paranoia.ordinateur/main/system.json",
+  "download": "https://raw.githubusercontent.com/complexe-alpha/paranoia.ordinateur/main/dist/paranoia-ordinateur.zip",
+  "bugs": "https://github.com/complexe-alpha/paranoia.ordinateur/issues"
 }

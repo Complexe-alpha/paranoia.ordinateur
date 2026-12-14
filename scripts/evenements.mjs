@@ -3,6 +3,7 @@
 import { ID, CHEMIN, ACCREDITATIONS, loc, fmt } from "./commun.mjs";
 import { ETOILES_MAX } from "./regles.mjs";
 import { evenementSonore, sonPour, jouer } from "./sons.mjs";
+import { evaluer } from "./logique-jet.mjs";
 
 const signe = n => (n > 0 ? `+${n}` : `${n}`.replace("-", "−"));
 
@@ -77,10 +78,11 @@ function ligne(e, actor, L) {
 }
 
 /** Publie la carte d'annonce de l'Ordinateur pour une liste d'événements. */
-export async function annoncer(actor, evs, raison = "") {
+export async function annoncer(actor, evs, raison = "", { muet = false } = {}) {
   const mode = (() => { try { return game.settings.get(ID, "annonces"); } catch { return "tous"; } })();
   if (!evs?.length) return null;
-  const son = sonPour(evenementSonore(evs));
+  // muet : la carte sans son (un outil vient déjà de faire parler l'Ordinateur)
+  const son = muet ? null : sonPour(evenementSonore(evs));
   if (mode === "aucune") { jouer(son, { tous: true }); return null; }
   const L = game.system.api.libelles();
   // Un changement de clone englobe la remise à zéro de la Réserve
@@ -129,18 +131,13 @@ function acteurDuMessage(message) {
 async function agir(message, bouton) {
   const actor = acteurDuMessage(message);
   if (!actor) return ui.notifications.warn(loc("PORD.Evt.ActeurIntrouvable"));
-  const { dialogueXP, dialogueClone } = await import("./dialogues.mjs");
-  const titre = message.content ? (new DOMParser().parseFromString(message.content, "text/html").querySelector(".pord-carte-titre")?.textContent ?? "") : "";
+  const { dialogueClone } = await import("./dialogues.mjs");
   bouton.disabled = true;
   try {
     switch (bouton.dataset.pordAction) {
-      case "depenser":
-        await actor.depenserAplomb(1, { raison: titre });
-        break;
-      case "gagner": await actor.gagnerAplomb(1, { raison: titre }); break;
-      case "etoile": await actor.ajouterEtoile(1, { raison: titre }); break;
-      case "xp": await dialogueXP(actor, { raison: titre }); break;
       case "clone": await dialogueClone(actor); break;
+      case "retourner": await demanderRetournement(message); break;
+      case "lancer-demande": await (await import("./outils-jet.mjs")).lancerDemande(message, actor); break;
     }
   } finally {
     bouton.disabled = false;
@@ -196,20 +193,26 @@ function payeursPossibles(user, acteurJet) {
   return liste.sort((x, y) => ordre(x) - ordre(y) || x.name.localeCompare(y.name));
 }
 
-async function demanderRetournement(message, index) {
+/** Retourne un dé de la carte contre 1 point de Réserve. `index` : dé cliqué ; null (bouton de la carte) = le choisir dans la fenêtre. */
+async function demanderRetournement(message, index = null) {
   const acteurJet = acteurDuMessage(message);
   const payeurs = payeursPossibles(game.user, acteurJet).filter(a => a.system.moxie.value > 0);
   const L = game.system.api.libelles();
   if (!payeurs.length) return ui.notifications.warn(fmt("PORD.Retour.Aucun", { champ: L.champs.moxie }));
   const j = message.flags[ID].jet;
-  const v = index < j.normaux.length ? j.normaux[index] : j.ordi;
+  const faces = evaluer(j.node, j.normaux, j.ordi, j.seuil, j.retournes ?? []).des;
+  const choixDe = index === null
+    ? `<label class="pord-bloc"><span>${loc("PORD.Retour.Quel")}</span><select name="de">${faces.map(d =>
+        `<option value="${d.i}">${d.ordi ? loc("PORD.Retour.DeOrdi") : fmt("PORD.Retour.DeN", { n: d.i + 1 })} : ${d.v} (${loc(d.ok ? "PORD.Retour.Reussite" : "PORD.Retour.Echec")})</option>`).join("")}</select></label>`
+    : "";
+  const v = index === null ? "" : (index < j.normaux.length ? j.normaux[index] : j.ordi);
   const options = payeurs.map(a => `<option value="${a.uuid}">${foundry.utils.escapeHTML?.(a.name) ?? a.name} (${a.system.moxie.value})</option>`).join("");
   const res = await foundry.applications.api.DialogV2.wait({
     window: { title: fmt("PORD.Retour.Titre", { champ: L.champs.moxie }), icon: "fa-solid fa-rotate" },
     classes: ["pord", "pord-dialogue-mini"],
     position: { width: 380 },
-    content: `<div class="pord-mini-form"><p class="pord-aide">${fmt("PORD.Retour.Question", { v, champ: L.champs.moxie })}</p>
-      <label class="pord-bloc"><span>${loc("PORD.Retour.Payeur")}</span><select name="payeur">${options}</select></label></div>`,
+    content: `<div class="pord-mini-form"><p class="pord-aide">${fmt(index === null ? "PORD.Retour.QuestionChoix" : "PORD.Retour.Question", { v, champ: L.champs.moxie })}</p>
+      ${choixDe}<label class="pord-bloc"><span>${loc("PORD.Retour.Payeur")}</span><select name="payeur">${options}</select></label></div>`,
     rejectClose: false,
     buttons: [
       { action: "ok", label: "PORD.Retour.Valider", icon: "fa-solid fa-rotate", default: true,
@@ -218,6 +221,7 @@ async function demanderRetournement(message, index) {
     ],
   });
   if (!res || typeof res !== "object") return;
+  if (index === null) index = Number(res.de);
   const demande = { type: "retourner", messageId: message.id, index, payeur: res.payeur, userId: game.user.id };
   if (game.user.isGM) return appliquerRetournement(demande);
   if (!game.users.activeGM) return ui.notifications.warn(loc("PORD.Retour.PasDeMJ"));

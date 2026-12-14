@@ -1,0 +1,18 @@
+{
+ "_id": "pordMacroDesint0",
+ "name": "💥 Désintégration",
+ "type": "script",
+ "img": "systems/paranoia-ordinateur/images/macros/desintegration.webp",
+ "command": "// 💥 Désintégration — macro du système « Paranoia : l'Ordinateur ».\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.desintegration();\n",
+ "scope": "global",
+ "sort": 320000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "desintegration"
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroDesint0"
+}

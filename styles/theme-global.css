@@ -695,12 +695,18 @@ body.pord-theme.pord-clair .application:not(.sheet) {
 body.pord-theme.pord-clair .pord-mj { color: #b0111a; }
 /* 0.6.0 : bouton d'import PDF dans l'onglet Acteurs */
 .pord-import-pdf { flex: 1 1 100%; }
+/* 0.8.1 : aide des macros (onglet Macros et compendium des macros du système) */
+.pord-aide-macros { flex: 1 1 100%; }
+.pord-aide-bandeau { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; padding: 8px 10px;
+  border-left: 4px solid #c4182b; background: #fff4d6; color: #2a2a2a; }
+.pord-aide-bandeau p { margin: 0; font-size: 13px; }
+.pord-aide-bandeau i { color: #c4182b; }
 
-/* ---------- 0.7.0 : en palette claire, le tchat reste SOMBRE (fond noir, messages clairs) ---------- */
-body.pord-theme.pord-clair #chat,
-body.pord-theme.pord-clair #chat-notifications,
-body.pord-theme.pord-clair .chat-popout,
-body.pord-theme.pord-clair #sidebar .chat-sidebar {
+/* ---------- 0.7.0 : en palette claire, le tchat reste SOMBRE (fond noir, messages clairs) si le réglage « Tchat » le demande (0.10.3) ---------- */
+body.pord-theme.pord-clair.pord-tchat-sombre #chat,
+body.pord-theme.pord-clair.pord-tchat-sombre #chat-notifications,
+body.pord-theme.pord-clair.pord-tchat-sombre .chat-popout,
+body.pord-theme.pord-clair.pord-tchat-sombre #sidebar .chat-sidebar {
   --ca-bg: #0d0f12;
   --ca-panel: #15181c;
   --ca-panel2: #1d2126;
@@ -733,9 +739,9 @@ body.pord-theme.pord-clair #sidebar .chat-sidebar {
   --button-border-color: var(--ca-line);
   color: var(--ca-ink);
 }
-body.pord-theme.pord-clair #chat,
-body.pord-theme.pord-clair #sidebar .chat-sidebar { background: var(--ca-scan), var(--ca-bg); }
-body.pord-theme.pord-clair #chat .pord-mj { color: #ff7b7b; }
+body.pord-theme.pord-clair.pord-tchat-sombre #chat,
+body.pord-theme.pord-clair.pord-tchat-sombre #sidebar .chat-sidebar { background: var(--ca-scan), var(--ca-bg); }
+body.pord-theme.pord-clair.pord-tchat-sombre #chat .pord-mj { color: #ff7b7b; }
 
 /* ---------- 0.7.0 : interface claire, fenêtres et barre latérale ---------- */
 body.pord-theme.pord-clair .application:not(.sheet),
