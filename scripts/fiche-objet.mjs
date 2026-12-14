@@ -1,5 +1,5 @@
 // Fiche d'équipement (ItemSheetV2), même habillage que la fiche de Clarificateur.
-import { CHEMIN, ACCREDITATIONS } from "./commun.mjs";
+import { CHEMIN, ACCREDITATIONS, texteBrut } from "./commun.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -21,7 +21,8 @@ export class FicheEquipement extends HandlebarsApplicationMixin(ItemSheetV2) {
     const ctx = await super._prepareContext(options);
     const s = this.item.system;
     return Object.assign(ctx, {
-      item: this.item, system: s, editable: this.isEditable,
+      item: this.item, system: s,
+      description: texteBrut(s.description), succes: texteBrut(s.success), trahison: texteBrut(s.treason), editable: this.isEditable,
       acc: ACCREDITATIONS[s.clearance] ?? ACCREDITATIONS.rouge,
       accreditations: Object.entries(ACCREDITATIONS).map(([k, a]) => ({ k, label: a.label, choisi: k === s.clearance })),
     });

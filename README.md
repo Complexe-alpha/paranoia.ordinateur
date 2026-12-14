@@ -35,6 +35,11 @@ Pour y mettre des fichiers, sans quitter Foundry :
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.11.5
+
+- Cartes du tchat : le badge d'accréditation (ROUGE, ULTRAVIOLET…) ne passe plus à la ligne ; le bandeau « Communiqué de l'Ordinateur » est plus lisible (texte blanc plus gros et gras sur rouge foncé, interlignage, trait de séparation).
+- Fiches : les balises HTML (`<p>…</p>`) qui apparaissaient dans les champs secrets, la mission et les objets sont retirées à l'affichage.
+
 ## Version 0.11.4
 
 - Demander un jet : choix de l'**objet** du Clarificateur (son niveau s'ajoute au NODE affiché dans la grille ; le nom de l'objet figure sur la carte envoyée au joueur).

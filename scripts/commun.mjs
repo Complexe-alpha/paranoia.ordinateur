@@ -48,6 +48,14 @@ export const borne = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0
 /* ---- Petits outils partagés ---- */
 export const loc = k => game.i18n.localize(k);
 export const fmt = (k, d) => game.i18n.format(k, d);
+// Texte brut pour les zones de saisie : retire les balises HTML (<p>, <br>…) venues d'un import ou d'un collage.
+export function texteBrut(s) {
+  const t = String(s ?? "");
+  if (!/<\/?[a-z][^>]*>/i.test(t)) return t;
+  const d = document.createElement("div");
+  d.innerHTML = t.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+  return d.textContent.replace(/\n{3,}/g, "\n\n").trim();
+}
 export const esc = s => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 /** Valeurs d'un formulaire (DialogV2, ApplicationV2). */
 export const lireFormulaire = form => new foundry.applications.ux.FormDataExtended(form).object;
