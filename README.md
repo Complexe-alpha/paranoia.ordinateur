@@ -10,6 +10,25 @@ Dans Foundry VTT (v13 ou v14) : écran d'accueil > Systèmes de jeu > Installer 
 
 Puis créez un monde avec le système « Paranoia : l'Ordinateur (non officiel) ». Les noms des attributs et compétences sont neutres au départ : saisissez ceux de votre livre (Paramètres > Libellés du jeu) ou importez un PDF de prétirés que vous possédez (onglet Acteurs > Importer un PDF).
 
+## Démarrer en 5 minutes
+
+1. **Installer** : voir ci-dessus, puis créer un monde avec ce système et l'ouvrir en tant que MJ.
+2. **Premier jet** : onglet Macros, macro **🎲 Jet du personnage**. Choisissez un attribut puis une compétence, ou demandez le jet à un joueur.
+3. **Messages de l'Ordinateur** : macros **Bulletin**, **Corrections / Félicitations** et **Note privée**. Elles contiennent des textes d'exemple ; le crayon « Modifier la liste » permet de mettre les vôtres.
+4. **Aide** : le bouton **Aide des macros** (haut de l'onglet Macros) explique chaque macro, sans la lancer.
+
+### Vidéos et sons : à apporter soi-même
+
+Le système ne contient que le bruit de la Désintégration. Les macros **Messages vidéo** et **Console de l'Ordinateur** lisent les fichiers d'un dossier de votre choix.
+
+Pour y mettre des fichiers, sans quitter Foundry :
+1. Ouvrez la macro, puis cliquez sur **Choisir…**.
+2. Dans la fenêtre, cliquez sur **Data**, puis sur l'icône « créer un dossier » et nommez-le `mes-videos` (ou `mes-sons`).
+3. Entrez dans ce dossier et utilisez **Upload** (flèche vers le haut) pour y envoyer vos fichiers `.mp4` ou `.webm` (ou `.mp3`, `.ogg` pour les sons). Une image du même nom (`souriez.webp` pour `souriez.mp4`) sert de vignette.
+4. Validez : les vidéos apparaissent en vignettes.
+
+**Dix vidéos d'exemple** (en français, avec voix) sont proposées à part : [extras/videos-exemples.zip](extras/videos-exemples.zip). Dézippez le fichier dans le dossier `Data` de Foundry (il crée `mes-videos`), puis choisissez ce dossier dans la macro. Elles sont facultatives.
+
 ## Mode d'emploi des macros
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
