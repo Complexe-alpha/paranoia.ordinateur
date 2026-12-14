@@ -925,11 +925,11 @@ body.pord-theme .pord-carte .pord-actions button.pord-retourner:hover, body.pord
 /* Texte plus gros et gras, blanc sur rouge foncé, badge d'accréditation jamais coupé. */
 .pord-carte .pord-evt-tete {
   flex-wrap: nowrap; gap: 6px; padding: 5px 8px;
-  font-family: var(--ca-corps, inherit); font-size: 12px; font-weight: 700; letter-spacing: 1px; line-height: 1.25;
+  font-family: var(--ca-titre); font-size: 13px; font-weight: 500; letter-spacing: 1.2px; line-height: 1.25;
   color: #fff; background: #8f0e15; border-bottom: 2px solid #5e090e;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  -webkit-font-smoothing: antialiased;
 }
 .pord-carte .pord-evt-tete i { color: #fff; }
 /* Pastille cernée de blanc pour ressortir sur le bandeau rouge */
-.pord-carte .pord-evt-tete .pord-evt-acc { border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); letter-spacing: 2px; text-shadow: 0 1px 1px rgba(0, 0, 0, .45); }
-body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-evt-tete { --tete: #a50f17; font-size: 12px; letter-spacing: 1px; border-bottom: 2px solid rgba(0, 0, 0, .3); }
+.pord-carte .pord-evt-tete .pord-evt-acc { border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); font-family: var(--ca-titre); font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-shadow: none; }
+body.pord-clair:not(.pord-tchat-sombre) :is(#chat, #chat-notifications, .chat-popout) .pord-evt-tete { --tete: #a50f17; font-size: 13px; font-weight: 500; letter-spacing: 1.2px; border-bottom: 2px solid rgba(0, 0, 0, .3); }
