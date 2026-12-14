@@ -29,6 +29,8 @@ Pour y mettre des fichiers, sans quitter Foundry :
 
 **Dix vidéos d'exemple** (en français, avec voix) sont proposées à part : [extras/videos-exemples.zip](extras/videos-exemples.zip). Dézippez le fichier dans le dossier `Data` de Foundry (il crée `mes-videos`), puis choisissez ce dossier dans la macro. Elles sont facultatives.
 
+**Trente-cinq répliques de l'Ordinateur** (voix française, courtes : accueil, alerte, amende, récompense, clone…) sont aussi proposées à part : [extras/sons-exemples.zip](extras/sons-exemples.zip). Même méthode : dézippez dans `Data` (il crée `mes-sons`), puis indiquez ce dossier dans la **Console de l'Ordinateur**. Facultatif aussi.
+
 ## Mode d'emploi des macros
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
