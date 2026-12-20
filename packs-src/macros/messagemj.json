@@ -1,0 +1,19 @@
+{
+ "_id": "pordMacroMsgMJ000",
+ "name": "📨 Message au MJ",
+ "type": "script",
+ "img": "systems/paranoia-ordinateur/images/macros/messagemj.webp",
+ "command": "// 📨 Message au MJ — macro du système « Paranoia : l'Ordinateur ».\n// Ouvre une fenêtre pour chuchoter un message au MJ seul (question, action secrète, rapport de trahison…).\nconst api = game.system.api;\nif (!api?.outils) return ui.notifications.warn(\"Cette macro demande le système « Paranoia : l'Ordinateur ».\");\nreturn api.outils.messageMJ();\n",
+ "scope": "global",
+ "sort": 450000,
+ "flags": {
+  "paranoia-ordinateur": {
+   "cle": "messagemj",
+   "joueurs": true
+  }
+ },
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!macros!pordMacroMsgMJ000"
+}

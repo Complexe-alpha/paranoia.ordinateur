@@ -417,5 +417,19 @@
   "PORD.Retour.DeOrdi": "Computer's die",
   "PORD.Retour.Reussite": "success",
   "PORD.Retour.Echec": "failure",
-  "PORD.Retour.QuestionChoix": "Choose the die to flip: a success becomes a failure, a failure becomes a success. Cost: 1 point of {champ}."
+  "PORD.Retour.QuestionChoix": "Choose the die to flip: a success becomes a failure, a failure becomes a success. Cost: 1 point of {champ}.",
+  "PORD.MessageMJ.Nom": "Message to the GM",
+  "PORD.MessageMJ.Titre": "Confidential message for the GM",
+  "PORD.MessageMJ.Intro": "This message is a whisper: only the GM will read it (other players see nothing). The Computer thanks you for your vigilance.",
+  "PORD.MessageMJ.Objet": "Subject",
+  "PORD.MessageMJ.Objets.question": "A question for the GM",
+  "PORD.MessageMJ.Objets.action": "A secret action",
+  "PORD.MessageMJ.Objets.trahison": "A treason report",
+  "PORD.MessageMJ.Objets.confidence": "A confidence",
+  "PORD.MessageMJ.Objets.libre": "Something else",
+  "PORD.MessageMJ.Urgent": "Urgent: ring the chime for the GM",
+  "PORD.MessageMJ.UrgentMot": "URGENT",
+  "PORD.MessageMJ.Signe": "Signed: {nom}.",
+  "PORD.MessageMJ.Envoye": "Message sent to the GM, in full confidentiality.",
+  "PORD.MessageMJ.MJAbsent": "The GM is not connected: they will see your message when they return."
 }

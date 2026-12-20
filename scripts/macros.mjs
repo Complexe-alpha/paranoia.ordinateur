@@ -52,7 +52,11 @@ async function installer(sources, racine, prefixeCle) {
       flags: { [ID]: { cle, empreinte: empreinteCode(src.command) } },
     };
     try {
-      if (quoi === "creer") { await Macro.create({ ...data, folder: parent.id }); bilan.crees++; }
+      if (quoi === "creer") {
+        // Macro destinée aux joueurs (flag « joueurs ») : visible et lançable par tous dès sa création
+        const droits = src.joueurs ? { ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER } } : {};
+        await Macro.create({ ...data, ...droits, folder: parent.id }); bilan.crees++;
+      }
       else { await existante.update(data); bilan.maj++; }
       installees.add(cle);
     } catch (e) { console.error(`${ID} | macro ${src.name}`, e); }
@@ -85,7 +89,7 @@ async function sourcesSysteme() {
   const pack = game.packs.get(`${ID}.macros`);
   if (!pack) return [];
   const docs = await pack.getDocuments();
-  return docs.map(m => ({ cle: m.flags?.[ID]?.cle ?? m.id, name: m.name, img: m.img, command: m.command, ordre: m.sort ?? 0 }))
+  return docs.map(m => ({ cle: m.flags?.[ID]?.cle ?? m.id, name: m.name, img: m.img, command: m.command, ordre: m.sort ?? 0, joueurs: !!m.flags?.[ID]?.joueurs }))
     .sort((a, b) => a.ordre - b.ordre);
 }
 

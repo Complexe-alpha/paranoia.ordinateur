@@ -328,3 +328,44 @@ export function nettoyerNotes() {
     else setTimeout(() => m.delete().catch(() => null), t - now);
   }
 }
+
+/* -------------------------------------------------------------------------
+   📨 Message au MJ : le joueur chuchote au MJ seul (question, action secrète, rapport de trahison…)
+   ----------------------------------------------------------------------- */
+const OBJETS_MJ = ["question", "action", "trahison", "confidence", "libre"];
+
+/** Clarificateur qui « parle » : jeton sélectionné, sinon personnage du joueur (null si aucun). */
+function expediteurMJ() {
+  const a = canvas?.tokens?.controlled?.[0]?.actor ?? game.user.character;
+  return a?.type === "clarificateur" ? a : null;
+}
+
+export async function messageMJ() {
+  const acteur = expediteurMJ();
+  const content = `
+    <p class="pord-aide">${loc("PORD.MessageMJ.Intro")}</p>
+    <label class="pord-bloc"><span>${loc("PORD.MessageMJ.Objet")}</span>
+      <select name="objet">${OBJETS_MJ.map(o => `<option value="${o}">${loc(`PORD.MessageMJ.Objets.${o}`)}</option>`).join("")}</select></label>
+    <label class="pord-bloc"><span>${loc("PORD.Note.Message")}</span><textarea name="texte" rows="5" autofocus></textarea></label>
+    <div class="pord-outil-ligne"><label class="pord-outil-radio"><input type="checkbox" name="urgent"> ${loc("PORD.MessageMJ.Urgent")}</label></div>
+    <p class="pord-aide">${fmt("PORD.MessageMJ.Signe", { nom: acteur?.name ?? game.user.name })}</p>`;
+  const res = await fenetre({ titre: loc("PORD.MessageMJ.Nom"), icone: "fa-solid fa-envelope", content, ok: "PORD.Outils.Envoyer", largeur: 520 });
+  if (!res) return null;
+  const texte = String(res.texte ?? "").trim();
+  if (!texte) return ui.notifications.warn(loc("PORD.Outils.TexteVide"));
+  const objet = OBJETS_MJ.includes(res.objet) ? res.objet : "libre";
+  const de = acteur ? `${game.user.name} (${acteur.name})` : game.user.name;
+  const msg = await ChatMessage.create({
+    speaker: { alias: loc("PORD.Note.Chiffre") },
+    whisper: [...new Set([...idsMJ(), game.user.id])],
+    content: carte({
+      classe: "pord-outil-note", icone: "fa-solid fa-envelope", titre: loc("PORD.MessageMJ.Titre"),
+      sous: `${fmt("PORD.Note.DeQui", { nom: de })} · ${loc(`PORD.MessageMJ.Objets.${objet}`)}${res.urgent ? ` · ${loc("PORD.MessageMJ.UrgentMot")}` : ""}`,
+      corps: br(texte),
+    }),
+    flags: { [ID]: { outil: "messagemj", carillon: !!res.urgent } },
+  });
+  if (game.users.some(u => u.isGM && u.active)) ui.notifications.info(loc("PORD.MessageMJ.Envoye"));
+  else ui.notifications.warn(loc("PORD.MessageMJ.MJAbsent"));
+  return msg;
+}

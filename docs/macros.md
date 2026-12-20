@@ -1,6 +1,6 @@
 # Les macros de l'Ordinateur
 
-Guide des 12 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
+Guide des 13 macros de jeu livrées avec le système **Paranoia : l'Ordinateur (non officiel)** pour Foundry VTT (v13 et v14). Il s'adresse aux MJ et aux testeurs qui installent le système.
 
 > Les captures viennent d'une maquette du système (vraies fenêtres et vraies cartes, autour d'une interface Foundry simplifiée). Les noms d'attributs et de compétences y sont neutres (« Attribut 1 », « Compétence 4.2 ») : chez vous, ce sont ceux que vous avez saisis dans les **Libellés du jeu**.
 
@@ -32,13 +32,13 @@ Le réglage **Paramètres du jeu > Configurer les paramètres > Paranoia : l'Ord
 
 ### Donner une macro à un joueur
 
-Les macros installées sont visibles du MJ seul. Trois d'entre elles servent aussi aux joueurs : **Jet du personnage**, **Clone suivant** et **Note privée**. Pour en donner une :
+Les macros installées sont visibles du MJ seul. Quatre d'entre elles servent aussi aux joueurs : **Message au MJ**, **Jet du personnage**, **Clone suivant** et **Note privée**. **Message au MJ** est donnée d'office à tous les joueurs à sa création. Pour donner une des autres :
 
 1. Onglet Macros, clic droit sur la macro > **Configurer les droits** > donnez au joueur (ou à « Tous les joueurs ») le niveau **Observateur**.
 2. Vérifiez dans **Paramètres du jeu > Configurer les permissions** que les joueurs ont le droit **« Utiliser les macros de script »**.
 3. Le joueur glisse la macro dans sa propre barre.
 
-Les neuf autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
+Les autres sont réservées au MJ : lancées par un joueur, elles affichent « Réservé au MJ. » et ne font rien.
 
 ## Tableau récapitulatif
 
@@ -51,6 +51,7 @@ Les neuf autres sont réservées au MJ : lancées par un joueur, elles affichent
 | 💥 Désintégration | MJ | Animation plein écran « citoyen désintégré » avec bruit de laser, puis clone suivant |
 | ☠️ Clone suivant | MJ et joueurs | Active le clone suivant d'un Clarificateur |
 | 📊 Rapport rapide | MJ | Carte récapitulative des Clarificateurs (étoiles, Réserve, Santé, XP, clones) |
+| 📨 Message au MJ | Joueurs (et MJ) | Le joueur chuchote un message au MJ seul : question, action secrète, rapport de trahison, confidence |
 | 🔒 Note privée | MJ et joueurs | Message secret à certains Clarificateurs (modèles, cercle de surveillance), avec autodestruction |
 | 📺 Messages vidéo de l'Ordinateur | MJ | Joue une de vos vidéos en plein écran chez les joueurs, puis la referme toute seule |
 | 🎛️ Console de l'Ordinateur | MJ | Pupitre qui diffuse vos sons à toute la table |
@@ -200,6 +201,21 @@ Dans ce guide, « Réserve », « Santé », « Étoiles » et « XP » sont les
 
 **Bon à savoir :** un Clarificateur à 5 étoiles est marqué comme prédécédé sur le rapport.
 
+## 📨 Message au MJ
+
+**À quoi elle sert :** permettre à un joueur d'écrire au MJ **en secret**, sans que les autres joueurs voient quoi que ce soit : une question, une action secrète, un rapport de trahison, une confidence.
+
+**Pour qui :** joueurs (le MJ peut l'essayer).
+
+**Options de la fenêtre :**
+
+- **Objet** : *Une question pour le MJ*, *Une action secrète*, *Un rapport de trahison*, *Une confidence* ou *Autre chose*. L'objet s'affiche sur la carte.
+- **Message** : le texte à envoyer.
+- **Urgent** : fait sonner le carillon chez le MJ (et chez vous, en confirmation).
+- La carte est **signée** automatiquement : nom du joueur, et son Clarificateur (jeton sélectionné, sinon personnage du joueur).
+
+**Bon à savoir :** c'est un chuchotement du tchat, visible seulement du MJ et de l'expéditeur. Si le MJ n'est pas connecté, il le verra à son retour. La macro est donnée à tous les joueurs à sa création ; chaque joueur la glisse ensuite dans sa barre de macros. Il faut que les joueurs aient le droit « Utiliser les macros de script » (Paramètres du jeu > Configurer les permissions).
+
 ## 🔒 Note privée
 
 **À quoi elle sert :** envoyer un message secret à un ou plusieurs Clarificateurs, qui peut s'effacer tout seul. Idéal pour les objectifs secrets, les rumeurs, les messages de société secrète et la méfiance entre coéquipiers.
@@ -344,6 +360,7 @@ Toutes ces macros sont de courts scripts qui appellent les outils du système. V
 | `game.system.api.outils.cloneSuivant()` | Clone suivant |
 | `game.system.api.outils.rapport()` | Rapport rapide |
 | `game.system.api.outils.notePrivee()` | Note privée |
+| `game.system.api.outils.messageMJ()` | Message au MJ |
 | `game.system.api.outils.ouvrirConsole()` | Console de l'Ordinateur |
 | `game.system.api.ouvrirJet(actor, { attribut, competence })` | Fenêtre de jet |
 | `game.system.api.importerPdf()` | Import de PDF |

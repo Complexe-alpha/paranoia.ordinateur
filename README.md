@@ -35,6 +35,10 @@ Pour y mettre des fichiers, sans quitter Foundry :
 
 Le guide des macros de l'Ordinateur (à quoi elles servent, comment les lancer, options, captures) : [docs/macros.md](docs/macros.md). Dans Foundry : bouton **Aide des macros** en haut de l'onglet Macros, ou compendium « À lire d'abord ». Attention, cliquer sur une macro la lance.
 
+## Version 0.12.0
+
+- Nouvelle macro **📨 Message au MJ**, pour les joueurs : un chuchotement au MJ seul (question, action secrète, rapport de trahison, confidence), signé automatiquement, avec option « urgent » (carillon chez le MJ). Elle est donnée d'office à tous les joueurs à sa création.
+
 ## Version 0.11.6
 
 - Fiche du Clarificateur, onglet « Face cachée » : les champs « Plomb trahison » et « Plomb violence » sont maintenant des zones de texte qui s'agrandissent pour montrer tout le texte (redimensionnables). Il en va de même des autres zones de texte de la fiche (secrets, mission, objets). Aucune donnée n'est modifiée.
