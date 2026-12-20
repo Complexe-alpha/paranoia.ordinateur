@@ -417,5 +417,19 @@
   "PORD.Retour.DeOrdi": "Dé de l'Ordinateur",
   "PORD.Retour.Reussite": "réussite",
   "PORD.Retour.Echec": "échec",
-  "PORD.Retour.QuestionChoix": "Choisissez le dé à retourner : une réussite devient un échec, un échec devient une réussite. Coût : 1 point de {champ}."
+  "PORD.Retour.QuestionChoix": "Choisissez le dé à retourner : une réussite devient un échec, un échec devient une réussite. Coût : 1 point de {champ}.",
+  "PORD.MessageMJ.Nom": "Message au MJ",
+  "PORD.MessageMJ.Titre": "Message confidentiel pour le MJ",
+  "PORD.MessageMJ.Intro": "Ce message est un chuchotement : seul le MJ le lira (les autres joueurs ne verront rien). L'Ordinateur vous remercie de votre vigilance.",
+  "PORD.MessageMJ.Objet": "Objet",
+  "PORD.MessageMJ.Objets.question": "Une question pour le MJ",
+  "PORD.MessageMJ.Objets.action": "Une action secrète",
+  "PORD.MessageMJ.Objets.trahison": "Un rapport de trahison",
+  "PORD.MessageMJ.Objets.confidence": "Une confidence",
+  "PORD.MessageMJ.Objets.libre": "Autre chose",
+  "PORD.MessageMJ.Urgent": "Urgent : faire sonner le carillon chez le MJ",
+  "PORD.MessageMJ.UrgentMot": "URGENT",
+  "PORD.MessageMJ.Signe": "Signé : {nom}.",
+  "PORD.MessageMJ.Envoye": "Message transmis au MJ, en toute confidentialité.",
+  "PORD.MessageMJ.MJAbsent": "Le MJ n'est pas connecté : il verra votre message à son retour."
 }
